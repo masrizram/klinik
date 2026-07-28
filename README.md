@@ -9,16 +9,23 @@ awal penyakit gigi & mulut berdasarkan gejala yang dipilih, menggunakan metode
 
 ## Struktur Folder
 
-```
-KPRJ/
+```text
+klinik/
+├── assets/            # CSS & JavaScript front-end + vendor lokal (Tailwind, DaisyUI, dll)
+│   ├── css/style.css
+│   ├── js/            # JS dipisah per modul (admin-<fitur>.js) agar mudah dibaca
+│   └── vendor/        # Library pihak ketiga (offline, tanpa CDN)
 ├── config/            # Konfigurasi pusat (koneksi, error handler, konstanta)
-│   └── config.php     # APP_URL, kredensial DB, TIMEZONE, error log
+│   ├── config.php     # APP_URL, kredensial DB, TIMEZONE, error log
+│   └── keywords.php   # Pemetaan keyword anamnesis -> gejala
+├── docs/              # Dokumen skripsi (bab, UML, flowchart) — di-host di GitHub Pages
 ├── includes/          # Komponen tampilan yang dipakai ulang (header, navbar, sidebar, footer)
 │   ├── header.php
 │   ├── navbar.php
 │   ├── sidebar.php
 │   ├── footer.php
 │   └── functions.php  # Fungsi bantuan (URL, CSRF, escape, export, dll)
+├── logs/              # Log error (tidak bisa diakses publik)
 ├── modules/           # Logika aplikasi, dikelompokkan berdasarkan fitur
 │   ├── libraries/     # Kelas inti (Database, Auth, Session, ExpertEngine)
 │   ├── auth/          # Login, logout, ganti password
@@ -33,14 +40,12 @@ KPRJ/
 │       ├── users/     #   pengguna   -> index.php + ajax.php
 │       └── reports/   #   laporan
 │   Tiap modul punya `views/index.view.php` (HTML render) dipisah dari `index.php` (prep data).
-├── assets/            # CSS & JavaScript front-end
-│   ├── css/style.css
-│   └── js/             # JS dipisah per modul (admin-<fitur>.js) agar mudah dibaca
+├── scripts/           # Skrip bantuan (dump DB, cek data, unduh vendor)
 ├── uploads/           # File unggahan (gambar penyakit, dll)
-├── logs/              # Log error (tidak bisa diakses publik)
-├── docs/              # Dokumen skripsi (bab, UML, flowchart) — di-host di GitHub Pages
 ├── index.php          # Beranda / landing page
-└── database.sql       # Struktur & data awal database
+├── .htaccess          # Aturan server & security headers
+├── database.sql       # Struktur & data awal database
+└── README.md
 ```
 
 > **Catatan pola admin**: `index.php` hanya menangani render halaman (GET),

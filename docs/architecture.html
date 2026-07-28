@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arsitektur Sistem - KPRJ DentalExpert</title>
+<style>
+  :root{--brand:#0d6efd;--ink:#1f2d3d;--muted:#6c757d;--bg:#f5f7fb;--card:#fff;--line:#e3e8ef}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  header{background:linear-gradient(135deg,var(--brand),#6610f2);color:#fff;padding:32px 24px;text-align:center}
+  header h1{margin:0 0 6px;font-size:1.7rem}
+  header p{margin:0;opacity:.92}
+  .wrap{max-width:860px;margin:0 auto;padding:30px 20px 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:0 1px 3px rgba(16,24,40,.05)}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin:18px 0 8px;font-size:14px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:14px;height:14px;border-radius:3px;display:inline-block}
+  h3.sec{margin:28px 0 12px;color:var(--brand)}
+  ul{margin:8px 0;padding-left:20px}
+  li{margin:6px 0}
+  code{background:#eef2f7;padding:1px 6px;border-radius:5px;font-size:13px}
+  .meta{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
+  a.back{display:inline-block;margin-top:18px;color:var(--brand);text-decoration:none;font-weight:600}
+  a.back:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<header>
+  <h1>Arsitektur Sistem KPRJ</h1>
+  <p>Sistem Pakar Diagnosis Penyakit Gigi &amp; Mulut — Forward Chaining</p>
+</header>
+<div class="wrap">
+
+  <div class="card">
+    <svg viewBox="0 0 820 430" width="100%" role="img" aria-label="Diagram arsitektur KPRJ">
+      <defs>
+        <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+          <path d="M0,0 L8,3 L0,6 Z" fill="#475569"/>
+        </marker>
+      </defs>
+
+      <!-- Client -->
+      <rect x="20" y="180" width="130" height="70" rx="10" fill="#e7f1ff" stroke="#0d6efd"/>
+      <text x="85" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="#0d6efd">Browser</text>
+      <text x="85" y="228" text-anchor="middle" font-size="11" fill="#475569">User / Pasien</text>
+
+      <!-- index.php -->
+      <rect x="200" y="40" width="150" height="60" rx="10" fill="#fff" stroke="#6610f2"/>
+      <text x="275" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="#6610f2">index.php</text>
+      <text x="275" y="83" text-anchor="middle" font-size="10.5" fill="#475569">Beranda / Landing</text>
+
+      <!-- expert module -->
+      <rect x="200" y="130" width="150" height="60" rx="10" fill="#fff" stroke="#0d6efd"/>
+      <text x="275" y="155" text-anchor="middle" font-size="12" font-weight="700" fill="#0d6efd">modules/expert</text>
+      <text x="275" y="173" text-anchor="middle" font-size="10.5" fill="#475569">diagnose / result</text>
+
+      <!-- admin module -->
+      <rect x="200" y="220" width="150" height="60" rx="10" fill="#fff" stroke="#0d6efd"/>
+      <text x="275" y="245" text-anchor="middle" font-size="12" font-weight="700" fill="#0d6efd">modules/admin</text>
+      <text x="275" y="263" text-anchor="middle" font-size="10.5" fill="#475569">CRUD + Diagnosis</text>
+
+      <!-- auth module -->
+      <rect x="200" y="310" width="150" height="60" rx="10" fill="#fff" stroke="#0d6efd"/>
+      <text x="275" y="335" text-anchor="middle" font-size="12" font-weight="700" fill="#0d6efd">modules/auth</text>
+      <text x="275" y="353" text-anchor="middle" font-size="10.5" fill="#475569">login / logout</text>
+
+      <!-- libraries -->
+      <rect x="410" y="120" width="170" height="200" rx="10" fill="#f8f9ff" stroke="#6f42c1"/>
+      <text x="495" y="142" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6f42c1">modules/libraries</text>
+      <text x="495" y="168" text-anchor="middle" font-size="11" fill="#475569">Auth · Session</text>
+      <text x="495" y="186" text-anchor="middle" font-size="11" fill="#475569">Database (PDO)</text>
+      <text x="495" y="204" text-anchor="middle" font-size="11" font-weight="700" fill="#6f42c1">ExpertEngine</text>
+      <text x="495" y="222" text-anchor="middle" font-size="10.5" fill="#475569">loadKnowledgeBase()</text>
+      <text x="495" y="240" text-anchor="middle" font-size="10.5" fill="#475569">diagnose()</text>
+      <text x="495" y="258" text-anchor="middle" font-size="10.5" fill="#475569">analyzeAnamnesis()</text>
+      <text x="495" y="276" text-anchor="middle" font-size="10.5" fill="#475569">buildContradictionMap()</text>
+      <text x="495" y="300" text-anchor="middle" font-size="10" fill="#6c757d">config/config.php</text>
+
+      <!-- DB -->
+      <rect x="640" y="170" width="150" height="100" rx="10" fill="#e9f7ef" stroke="#198754"/>
+      <text x="715" y="200" text-anchor="middle" font-size="12.5" font-weight="700" fill="#198754">MySQL</text>
+      <text x="715" y="220" text-anchor="middle" font-size="10.5" fill="#475569">klinik_gigi</text>
+      <text x="715" y="238" text-anchor="middle" font-size="10" fill="#475569">symptoms · diseases</text>
+      <text x="715" y="254" text-anchor="middle" font-size="10" fill="#475569">rules · rule_symptoms</text>
+
+      <!-- arrows -->
+      <line x1="150" y1="215" x2="198" y2="215" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <line x1="350" y1="70" x2="408" y2="150" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow)"/>
+      <line x1="350" y1="160" x2="408" y2="180" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow)"/>
+      <line x1="350" y1="250" x2="408" y2="220" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow)"/>
+      <line x1="350" y1="340" x2="408" y2="270" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow)"/>
+      <line x1="580" y1="220" x2="638" y2="220" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+    </svg>
+
+    <div class="legend">
+      <span><span class="sw" style="background:#e7f1ff"></span> Presentasi (View)</span>
+      <span><span class="sw" style="background:#f8f9ff"></span> Logika &amp; Engine</span>
+      <span><span class="sw" style="background:#e9f7ef"></span> Penyimpanan (DB)</span>
+    </div>
+  </div>
+
+  <h3 class="sec">Alur Singkat</h3>
+  <ul>
+    <li><strong>Request masuk</strong> ke <code>index.php</code> atau modul (<code>expert/</code>, <code>admin/</code>, <code>auth/</code>).</li>
+    <li>Modul memanggil <strong>libraries</strong>: <code>Auth</code> &amp; <code>Session</code> (otorisasi), <code>Database</code> (PDO), dan <code>ExpertEngine</code> (inferensi).</li>
+    <li><code>ExpertEngine::diagnose()</code> memuat basis pengetahuan (gejala, penyakit, aturan) lalu menjalankan <strong>Forward Chaining</strong> dengan weighted partial matching + threshold adaptif.</li>
+    <li>Hasil diagnosis dibaca dari / ditulis ke <strong>MySQL</strong> (<code>klinik_gigi</code>).</li>
+    <li><code>config/config.php</code> menjadi pusat konfigurasi (APP_URL, kredensial DB, error handler, CSRF via <code>functions.php</code>).</li>
+  </ul>
+
+  <a class="back" href="index.html">← Kembali ke indeks dokumentasi</a>
+  <div class="meta">Diagram divalidasi sesuai struktur aktual KPRJ (modules/libraries, ExpertEngine.php, config/config.php).</div>
+</div>
+</body>
+</html>
