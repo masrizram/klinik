@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../config/config.php';
 require_once __DIR__ . '/../../modules/libraries/Auth.php';
 require_once __DIR__ . '/../../modules/libraries/Session.php';
 
