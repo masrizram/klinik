@@ -148,8 +148,8 @@
   <h2 style="text-align:center">DAFTAR ISI</h2>
   <ol>
     <li><a href="#b1">BAB I &mdash; PENDAHULUAN</a>
-      <ol type="a"><li>Latar Belakang</li><li>Rumusan Masalah</li><li>Tujuan Penelitian</li>
-      <li>Batasan Masalah</li><li>Manfaat Penelitian</li></ol></li>
+      <ol type="a"><li>Latar Belakang</li><li>Identifikasi Masalah</li><li>Batasan Masalah</li>
+      <li>Rumusan Masalah</li><li>Tujuan Penelitian</li><li>Manfaat Penelitian</li></ol></li>
     <li><a href="#b2">BAB II &mdash; TINJAUAN PUSTAKA</a>
       <ol type="a"><li>Sistem Pakar</li><li>Forward Chaining</li><li>Weighted Partial Matching</li>
       <li>MySQL &amp; PHP</li><li>Penelitian Terkait</li></ol></li>
@@ -214,7 +214,7 @@
 <!-- ============ BAB I & II ============ -->
 <div class="page" id="b1">
 <h1 class="judul-bab">BAB I<br>PENDAHULUAN</h1>
-<h2>1.1 Latar Belakang</h2>
+<h2>A. Latar Belakang</h2>
 <p>Perkembangan teknologi informasi semakin pesat seiring dengan bertambahnya kebutuhan setiap
 individu di berbagai bidang, seperti pendidikan, bisnis, perbankan, komunikasi, dan tentunya
 kedokteran. Dengan perkembangan teknologi saat ini, siapapun dapat berkomunikasi serta menerima
@@ -263,7 +263,34 @@ belakang masalah tersebut, penulis tertarik untuk mengambil pokok bahasan skrips
 &ldquo;Aplikasi Sistem Pakar Untuk Mendiagnosa Penyakit Gigi dan Mulut Menggunakan Metode
 Forward Chaining Berbasis Web&rdquo;.</p>
 
-<h2>1.2 Rumusan Masalah</h2>
+<h2>B. Identifikasi Masalah</h2>
+<p>Berdasarkan uraian latar belakang, dapat diidentifikasi beberapa permasalahan yang melatarbelakangi
+penelitian ini:</p>
+<ol>
+  <li>Masyarakat umum kesulitan mengenali gejala awal penyakit gigi dan mulut serta membedakan
+      jenis penyakit yang memiliki gejala saling tumpang tindih, sehingga penanganan sering
+      tertunda hingga kondisi memburuk.</li>
+  <li>Akses konsultasi pertama ke dokter gigi belum merata, baik karena kendala jarak, biaya,
+      maupun waktu, sehingga dibutuhkan media konsultasi dini yang lebih ekonomis dan mudah diakses.</li>
+  <li>Klinik Gigi KPRJ Abdullah &amp; Apotek Nabilah belum memiliki sistem bantu berbasis komputer
+      untuk skrining awal, pendokumentasian diagnosis, serta pengelolaan data pasien dan antrian
+      secara terstruktur.</li>
+  <li>Belum tersedianya basis pengetahuan yang terstruktur (penyakit, gejala, dan aturan) yang
+      dapat dijadikan mesin inferensi bagi sistem pakar diagnosis gigi dan mulut.</li>
+</ol>
+
+<h2>C. Batasan Masalah</h2>
+<ol>
+  <li>Penelitian difokuskan pada 14 penyakit gigi dan mulut yang telah terdefinisi dalam basis
+      data <code>klinik_gigi</code>.</li>
+  <li>Proses diagnosis menggunakan pendekatan <em>weighted partial matching</em> dengan ambang
+      batas adaptif: 70% untuk aturan 2 gejala dan 55% untuk aturan &ge;3 gejala.</li>
+  <li>Aplikasi dikembangkan menggunakan PHP (PDO), MySQL, dan antarmuka berbasis Tailwind CSS,
+      DaisyUI, serta komponen Nexus.</li>
+  <li>Sistem merupakan alat bantu skrining awal dan bukan pengganti diagnosis dokter gigi secara profesional.</li>
+</ol>
+
+<h2>D. Rumusan Masalah</h2>
 <ol>
   <li>Bagaimana merancang dan mengimplementasikan sistem pakar diagnosis penyakit gigi dan mulut
       menggunakan metode Forward Chaining berbasis web?</li>
@@ -273,7 +300,7 @@ Forward Chaining Berbasis Web&rdquo;.</p>
       diagnosis pakar (dokter gigi)?</li>
 </ol>
 
-<h2>1.3 Tujuan Penelitian</h2>
+<h2>E. Tujuan Penelitian</h2>
 <ol>
   <li>Membangun aplikasi sistem pakar diagnosis penyakit gigi dan mulut berbasis web dengan
       metode Forward Chaining.</li>
@@ -281,24 +308,23 @@ Forward Chaining Berbasis Web&rdquo;.</p>
   <li>Menguji sistem untuk memastikan hasil diagnosis sesuai dengan pakar.</li>
 </ol>
 
-<h2>1.4 Batasan Masalah</h2>
+<h2>F. Manfaat Penelitian</h2>
+<h3>F.1 Bagi UNINDRA</h3>
 <ol>
-  <li>Penelitian difokuskan pada 14 penyakit gigi dan mulut yang telah terdefinisi dalam basis
-      data <code>klinik_gigi</code>.</li>
-  <li>Proses diagnosis menggunakan pendekatan <em>weighted partial matching</em> dengan ambang
-      batas adaptif: 70% untuk aturan 2 gejala dan 55% untuk aturan &ge;3 gejala.</li>
-  <li>Aplikasi dikembangkan menggunakan PHP (PDO), MySQL, dan antarmuka berbasis Tailwind CSS,
-      DaisyUI, serta komponen Nexus.</li>
+  <li>Menjadi kontribusi karya ilmiah mahasiswa Program Studi Teknik Informatika, Fakultas Teknik
+      dan Ilmu Komputer, Universitas Indraprasta PGRI (UNINDRA) di bidang kecerdasan buatan.</li>
+  <li>Menjadi referensi dan bahan ajar mengenai penerapan metode <em>Forward Chaining</em> pada
+      sistem pakar kesehatan.</li>
+  <li>Menambah repositori penelitian institusi terkait pengembangan aplikasi berbasis web.</li>
 </ol>
-
-<h2>1.5 Manfaat Penelitian</h2>
+<h3>F.2 Bagi Klinik KPRJ Abdullah &amp; Apotek Nabilah</h3>
 <ol>
-  <li><strong>Bagi masyarakat/pasien:</strong> memperoleh diagnosis awal dan edukasi penyakit
-      gigi dan mulut secara mandiri.</li>
-  <li><strong>Bagi klinik (KPRJ Abdullah):</strong> mempermudah dokter dalam pendokumentasian
-      diagnosis, manajemen pasien, antrian, dan laporan.</li>
-  <li><strong>Bagi akademisi:</strong> menjadi referensi penerapan Forward Chaining pada sistem
-      pakar kesehatan gigi.</li>
+  <li>Membantu klinik dalam skrining awal penyakit gigi dan mulut sehingga pasien lebih cepat
+      mendapat arahan penanganan.</li>
+  <li>Mempermudah dokter dan admin dalam pendokumentasian diagnosis, manajemen pasien, antrian,
+      dan pembuatan laporan secara terstruktur.</li>
+  <li>Memberikan media edukasi bagi pasien mengenai gejala, penyebab, serta cara penanganan dan
+      pencegahan penyakit gigi dan mulut.</li>
 </ol>
 
 <h1 class="judul-bab" id="b2">BAB II<br>TINJAUAN PUSTAKA</h1>
