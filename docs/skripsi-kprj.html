@@ -150,14 +150,12 @@
       <ol type="a"><li>Latar Belakang</li><li>Identifikasi Masalah</li><li>Batasan Masalah</li>
       <li>Rumusan Masalah</li><li>Tujuan Penelitian</li><li>Manfaat Penelitian</li></ol></li>
     <li><a href="#b2">BAB II &mdash; TINJAUAN PUSTAKA</a>
-      <ol type="a"><li>Sistem Pakar</li><li>Forward Chaining</li><li>Weighted Partial Matching</li>
-      <li>MySQL &amp; PHP</li><li>Penelitian Terkait</li></ol></li>
+      <ol type="a"><li>Landasan Teori</li><li>Penelitian yang Relevan</li></ol></li>
     <li><a href="#b3">BAB III &mdash; METODE PENELITIAN</a>
-      <ol type="a"><li>Alur Penelitian</li><li>Pengumpulan Data</li>
-      <li>Perancangan Basis Pengetahuan</li><li>Logika Inferensi Forward Chaining</li></ol></li>
+      <ol type="a"><li>Waktu dan Tempat</li><li>Tahapan Penelitian</li><li>Algoritma (Forward Chaining)</li></ol></li>
     <li><a href="#b4">BAB IV &mdash; HASIL DAN PEMBAHASAN</a>
-      <ol type="a"><li>Definisi Masalah dan Penyelesaian</li><li>Pembahasan Algoritma &amp; Basis Pengetahuan</li>
-      <li>Pengujian Sistem</li><li>Pemodelan Perangkat Lunak (UML)</li><li>Rancangan Layar</li></ol></li>
+      <ol type="a"><li>Definisi Masalah</li><li>Pembahasan Algoritma</li>
+      <li>Pemodelan Perangkat Lunak</li><li>Kelebihan dan Kekurangan Penelitian</li></ol></li>
     <li><a href="#b5">BAB V &mdash; SIMPULAN DAN SARAN</a>
       <ol type="a"><li>Simpulan</li><li>Saran</li></ol></li>
     <li><a href="#ref">DAFTAR PUSTAKA</a></li>
@@ -332,7 +330,9 @@ penelitian ini:</p>
 <div class="page" id="b2">
 <h1 class="judul-bab">BAB II<br>TINJAUAN PUSTAKA</h1>
 
-<h2>A. Sistem Pakar (Expert System)</h2>
+<h2>A. Landasan Teori</h2>
+
+<h3>A.1 Sistem Pakar (Expert System)</h3>
 <p>Sistem pakar merupakan cabang dari kecerdasan buatan yang dirancang untuk meniru kemampuan
 pemecahan masalah seorang pakar dalam domain tertentu. Menurut Giarratano dan Riley (2005),
 sistem pakar adalah program komputer yang menggunakan pengetahuan dan inferensi untuk memecahkan
@@ -346,7 +346,7 @@ kemampuan memberikan konsultasi secara konsisten tanpa dipengaruhi kelelahan, se
 berulang kali. Oleh karena itu, pendekatan sistem pakar sangat relevan diaplikasikan untuk
 membantu masyarakat mengenali kemungkinan penyakit gigi dan mulut sejak dini.</p>
 
-<h2>B. Forward Chaining</h2>
+<h3>A.2 Forward Chaining</h3>
 <p><em>Forward chaining</em> adalah strategi penalaran maju (<em>data-driven</em>) yang memulai
 proses dari kumpulan fakta yang diketahui, kemudian mencocokannya dengan bagian anteseden
 (<em>IF</em>) dari setiap aturan, dan berakhir pada kesimpulan (<em>THEN</em>) apabila aturan
@@ -359,7 +359,7 @@ diagnosis sekaligus; dan (3) prosesnya transparan dan dapat dijelaskan kepada pe
 metode ini berpotensi mengevaluasi aturan yang tidak relevan apabila basis aturan sangat besar,
 sehingga dibutuhkan penggunaan bobot dan ambang batas guna memfokuskan pencarian.</p>
 
-<h2>C. Weighted Partial Matching</h2>
+<h3>A.3 Weighted Partial Matching</h3>
 <p>Untuk meningkatkan ketepatan, penelitian ini menggunakan variasi <em>forward chaining</em> yang
 disebut <em>weighted partial matching</em>. Setiap gejala diberi bobot (<em>weight</em>) dan
 dibedakan menjadi gejala <em>mayor</em> (wajib ada) serta gejala <em>minor</em> (pendukung).
@@ -371,15 +371,28 @@ batas adaptif, yaitu 70% untuk aturan yang terdiri dari dua gejala dan 55% untuk
 terdiri dari tiga gejala atau lebih. Pendekatan ini memungkinkan sistem memberikan diagnosis
 utama beserta alternatif pembanding secara terukur.</p>
 
-<h2>D. MySQL dan PHP</h2>
-<p>MySQL berperan sebagai sistem manajemen basis data relasional yang menyimpan seluruh data
-penyakit, gejala, aturan, hasil diagnosis, umpan balik, serta log aktivitas. Sementara itu, PHP
-dengan ekstensi PDO (<em>PHP Data Objects</em>) digunakan sebagai bahasa sisi server yang mengeksekusi
-logika inferensi, berinteraksi dengan basis data, serta menyajikan halaman kepada pengguna.
-Kombinasi PHP dan MySQL merupakan pilihan yang matang untuk aplikasi web skala menengah karena
-tersedia secara luas, gratis, dan didukung komunitas yang besar.</p>
+<h3>A.4 Kesehatan Gigi dan Mulut</h3>
+<p>Kesehatan gigi dan mulut merupakan bagian tak terpisahkan dari kesehatan tubuh secara keseluruhan,
+sebagaimana diuraikan pada Bab I. Gangguan pada rongga mulut mencakup spektrum yang luas, mulai dari
+gangguan ringan seperti sariawan (<em>stomatitis</em>) dan gigi sensitif, hingga kondisi destruktif
+seperti karies, periodontitis, dan kanker mulut. Deteksi dini sangat menentukan prognosis; apabila
+gejala diabaikan, infeksi dapat meluas dan memerlukan penanganan invasif yang biayanya lebih tinggi.
+Oleh karena itu, pemahaman masyarakat terhadap tanda klinis awal menjadi kunci, dan sistem pakar
+berbasis web hadir sebagai jembatan edukasi sekaligus skrining awal yang mudah diakses.</p>
 
-<h2>E. Penelitian Terkait</h2>
+<h3>A.5 Website, PHP, HTML, MySQL, XAMPP, CSS, JavaScript, Bootstrap, Sublime Text, dan UML</h3>
+<p>Aplikasi ini dikembangkan sebagai sistem berbasis <em>website</em> yang diakses melalui
+<em>browser</em>. Sisi server menggunakan <strong>PHP</strong> dengan ekstensi PDO untuk mengeksekusi
+logika inferensi dan berinteraksi dengan basis data <strong>MySQL</strong> yang dijalankan di atas
+<strong>XAMPP</strong> (paket Apache, MySQL, PHP). Tampilan disusun dengan <strong>HTML</strong>,
+<strong>CSS</strong>, dan kerangka <strong>Bootstrap</strong> (ditambah Tailwind/DaisyUI) serta
+<strong>JavaScript</strong> untuk interaktivitas. Penulisan kode dilakukan menggunakan editor
+<strong>Sublime Text</strong>. Pemodelan sistem diabstraksikan dengan <strong>UML</strong>
+(<em>Unified Modeling Language</em>) meliputi <em>use case</em>, <em>activity</em>, dan
+<em>sequence diagram</em>. Keseluruhan tumpukan teknologi ini dipilih karena matang, gratis, dan
+didukung komunitas luas, sehingga memudahkan pengembangan maupun pemeliharaan aplikasi.</p>
+
+<h2>B. Penelitian yang Relevan</h2>
 <table>
   <tr><th>No</th><th>Peneliti</th><th>Metode</th><th>Hasil</th></tr>
   <tr><td>1</td><td>Putri Suci Dwi (2020)</td><td>Forward &amp; Backward</td><td>Sistem pakar penyakit anak</td></tr>
@@ -397,40 +410,40 @@ langsung dengan operasional Klinik Gigi KPRJ Abdullah &amp; Apotek Nabilah.</p>
 <div class="page" id="b3">
 <h1 class="judul-bab">BAB III<br>METODE PENELITIAN</h1>
 
-<h2>A. Alur Penelitian</h2>
-<p>Penelitian ini menggunakan pendekatan pengembangan perangkat lunak secara iteratif yang
-terdiri atas enam tahapan, yaitu: (1) identifikasi masalah, (2) studi pustaka, (3) pengumpulan
-data, (4) perancangan sistem, (5) implementasi, dan (6) pengujian. Setiap tahapan dilakukan
-secara berulang guna menyempurnakan baik basis pengetahuan maupun antarmuka aplikasi. Teknologi
-yang digunakan meliputi PHP dengan PDO, MySQL, Tailwind CSS, DaisyUI, komponen Nexus, Chart.js,
-serta DataTables.</p>
+<h2>A. Waktu dan Tempat</h2>
+<p>Penelitian ini dilaksanakan mulai dari tahap studi pustaka hingga implementasi dan pengujian
+pada periode 2023&ndash;2024. Kegiatan pengumpulan data serta validasi basis pengetahuan dilakukan
+di Klinik Gigi KPRJ Abdullah &amp; Apotek Nabilah, Jakarta. Pengembangan perangkat lunak dilakukan
+menggunakan lingkungan XAMPP (Apache, MySQL, PHP) pada sistem operasi Windows, dengan editor
+Sublime Text, serta perangkat pengujian berupa komputer/peramban web standar.</p>
 
-<h2>B. Pengumpulan Data</h2>
-<p>Sumber data penelitian berasal dari studi literatur kedokteran gigi dan validasi langsung
-dengan pakar (dokter gigi di Klinik Gigi KPRJ Abdullah &amp; Apotek Nabilah). Gejala, penyakit,
-dan aturan yang diperoleh kemudian direpresentasikan ke dalam basis data <code>klinik_gigi</code>
-melalui tabel <code>diseases</code>, <code>symptoms</code>, <code>rules</code>,
-<code>rule_symptoms</code>, <code>symptom_contradictions</code>, <code>patients</code>,
-<code>diagnosis_results</code>, dan <code>feedback</code>. Pendekatan ini menjamin bahwa basis
-pengetahuan selaras dengan praktik klinis nyata.</p>
+<h2>B. Tahapan Penelitian</h2>
+<p>Penelitian menggunakan pendekatan pengembangan perangkat lunak yang terdiri atas tujuh tahapan,
+yaitu:</p>
+<ol>
+  <li><strong>Identifikasi Masalah</strong> &mdash; mengkaji kendala masyarakat dan klinik dalam
+      deteksi dini penyakit gigi dan mulut, sebagaimana diuraikan pada Bab I.</li>
+  <li><strong>Studi Pustaka</strong> &mdash; mengumpulkan referensi mengenai sistem pakar,
+      <em>forward chaining</em>, weighted partial matching, serta teknologi web (PHP, MySQL,
+      HTML, CSS, JavaScript, Bootstrap, UML).</li>
+  <li><strong>Pengumpulan Data</strong> &mdash; memperoleh daftar gejala, penyakit, dan aturan
+      dari literatur kedokteran gigi serta validasi pakar (dokter gigi KPRJ Abdullah).</li>
+  <li><strong>Analisis Data</strong> &mdash; menyeleksi dan mengklasifikasikan gejala menjadi
+      mayor/minor, menetapkan bobot, serta menyusun 45 aturan diagnosa.</li>
+  <li><strong>Analisis Penyelesaian Masalah</strong> &mdash; merancang mesin inferensi
+      <em>forward chaining</em> dengan ambang batas adaptif untuk menghasilkan diagnosis utama
+      dan alternatif pembanding.</li>
+  <li><strong>Implementasi Algoritma</strong> &mdash; menerjemahkan rancangan ke dalam kode
+      pada kelas <code>ExpertEngine</code> (PHP/PDO) yang berinteraksi dengan basis data
+      <code>klinik_gigi</code>.</li>
+  <li><strong>Penarikan Kesimpulan</strong> &mdash; menguji sistem terhadap kasus uji, membandingkan
+      dengan penilaian pakar, serta merumuskan simpulan dan saran.</li>
+</ol>
 
-<h2>C. Perancangan Basis Pengetahuan</h2>
-<table>
-  <tr><th>Komponen</th><th>Jumlah</th><th>Kode</th></tr>
-  <tr><td>Penyakit</td><td>14</td><td>P01 &ndash; P14</td></tr>
-  <tr><td>Gejala</td><td>47</td><td>G01 &ndash; G47</td></tr>
-  <tr><td>Aturan</td><td>45</td><td>R001 &ndash; R045</td></tr>
-  <tr><td>Relasi rule&ndash;symptom</td><td>103</td><td>-</td></tr>
-  <tr><td>Gejala mayor (w 1.5)</td><td>6</td><td>G01, G06, G31, G42, G43, G44</td></tr>
-</table>
-<p>Setiap aturan dinyatakan dalam bentuk <em>IF</em> [kumpulan gejala] <em>THEN</em> [penyakit
-tertentu]. Gejala yang ditandai sebagai <em>mayor</em> harus hadir agar aturan dapat aktif,
-sedangkan gejala <em>minor</em> memperkuat nilai kecocokan. Tabel di atas merangkum komposisi
-basis pengetahuan yang menjadi fondasi mesin inferensi.</p>
-
-<h2>D. Logika Inferensi Forward Chaining</h2>
+<h2>C. Algoritma (Forward Chaining)</h2>
 <p>Mesin inferensi diimplementasikan pada kelas <code>ExpertEngine</code>
-(<code>modules/libraries/ExpertEngine.php</code>) dengan alur sebagai berikut:</p>
+(<code>modules/libraries/ExpertEngine.php</code>) menggunakan algoritma <em>forward chaining</em>
+dengan langkah sebagai berikut:</p>
 <pre>
 1. loadKnowledgeBase() -> muat diseases, symptoms, rules, contradictions
 2. diagnose(symptomIds, anamnesis):
@@ -444,7 +457,7 @@ basis pengetahuan yang menjadi fondasi mesin inferensi.</p>
    d. Urutkan: weighted score -> match count -> coverage
    e. P01 = utama, P02..P05 = banding
 3. Simpan ke diagnosis_results</pre>
-<p>Logika di atas memastikan bahwa setiap diagnosis yang dihasilkan dapat dipertanggungjawabkan,
+<p>Algoritma di atas menjamin bahwa setiap diagnosis yang dihasilkan dapat dipertanggungjawabkan,
 karena diturunkan secara eksplisit dari aturan dan bobot yang telah divalidasi.</p>
 </div>
 
@@ -460,6 +473,7 @@ memasukkan gejala dan memperoleh diagnosis awal secara cepat, lengkap dengan tin
 rekomendasi penanganan.</p>
 
 <h2>B. Pembahasan Algoritma dan Basis Pengetahuan</h2>
+
 <h3>B.1 Tabel Penyakit</h3>
 <table>
   <tr><th>No</th><th>Kode</th><th>Nama Penyakit</th></tr>
@@ -515,12 +529,25 @@ rekomendasi penanganan.</p>
   <tr><td>R043&ndash;R045</td><td>Glositis (P14)</td><td>G28+G30+G35, G12+G35, G30+G35</td><td>-</td></tr>
 </table>
 
-<h3>B.4 Contoh Perhitungan</h3>
+<h3>B.4 Pohon Keputusan (Decision Tree) Diagnosis</h3>
+<p>Secara konseptual, proses inferensi dapat digambarkan sebagai pohon keputusan yang bertitik tolak
+dari gejala yang diinput, bercabang berdasarkan keberadaan gejala mayor, dan berakhir pada simpul
+penyakit. Ilustrasi alur sederhana untuk satu kasus:</p>
+<pre>
+[G01 luka sariawan?]
+   |-- TIDAK --> cek aturan lain (P02..P14)
+   |-- YA --> [G31 nyeri saat tersentuh?]
+                 |-- YA --> R001..R004 aktif --> STOMATITIS (P01) [utama]
+                 |-- TIDAK --> cek G40 / G33 --> banding P01 jika terpenuhi</pre>
+<p>Pohon tersebut merepresentasikan cara kerja <em>forward chaining</em>: dari daun (gejala) menuju
+akar (penyakit), dengan bobot dan ambang batas menentukan kepastian cabang yang dipilih.</p>
+
+<h3>B.5 Contoh Perhitungan</h3>
 <p><strong>R006 (Abses Gigi):</strong> G11 (w1.0) + G19 (w1.0) + G45 (w1.0), total=3.0. Jika
 pengguna memilih G11 dan G19 &rarr; matchedWeight=2.0 &rarr; 66,7%. Aturan 3 gejala butuh &ge;55%
 dan matchedCount &ge;2 &rarr; <strong>terpenuhi</strong> &rarr; Abses Gigi (P02).</p>
 
-<h2>C. Pengujian Sistem</h2>
+<h3>B.6 Tabel Pengujian Sistem</h3>
 <table>
   <tr><th>No</th><th>Skenario Gejala</th><th>Hasil Sistem</th><th>Pakar</th><th>Ket.</th></tr>
   <tr><td>1</td><td>G01, G31, G45</td><td>Stomatitis (P01)</td><td>Sesuai</td><td>Valid</td></tr>
@@ -533,18 +560,19 @@ dan matchedCount &ge;2 &rarr; <strong>terpenuhi</strong> &rarr; Abses Gigi (P02)
 Seluruh skenario uji menunjukkan kesesuaian, yang mengindikasikan bahwa basis pengetahuan dan
 parameter ambang batas telah bekerja sebagaimana diharapkan.</p>
 
-<h2>D. Pemodelan Perangkat Lunak (UML)</h2>
-<h3>D.1 Use Case</h3>
+<h2>C. Pemodelan Perangkat Lunak (UML), Rancangan Layar, dan Tampilan</h2>
+
+<h3>C.1 Use Case</h3>
 <pre>
 Pengunjung : Diagnosis, Pilih Gejala, Lihat Hasil, Feedback, Edukasi, Login
 Admin      : Dashboard, CRUD Pasien/Gejala/Aturan/Penyakit, Antrian, Laporan, Logout
 Include    : Diagnosis -> Forward Chaining Engine; Laporan -> Export
 Extend     : Diagnosis -> Feedback</pre>
-<h3>D.2 Activity &mdash; Diagnosis</h3>
+<h3>C.2 Activity &mdash; Diagnosis</h3>
 <pre>
 [Buka Web] -> [Menu Diagnosis] -> [Pilih gejala+anamnesis] -> [Mulai Diagnosis]
  -> [ExpertEngine.diagnose()] -> [Tampil Hasil] -> ([Cetak]|[Ulang]|[Feedback])</pre>
-<h3>D.3 Sequence &mdash; Diagnosis</h3>
+<h3>C.3 Sequence &mdash; Diagnosis</h3>
 <pre>
 User -> diagnose.php : POST gejala
 diagnose.php -> ExpertEngine : diagnose(ids)
@@ -552,22 +580,22 @@ ExpertEngine -> DB : loadKnowledgeBase()
 ExpertEngine -> DB : INSERT diagnosis_results
 DB --> User : hasil diagnosis</pre>
 
-<h2>E. Rancangan Layar (Tampilan Aplikasi Aktual)</h2>
+<h3>C.4 Tampilan Layar (Screenshot Aplikasi)</h3>
 <p>Berikut tangkapan layar (screenshot) dari aplikasi KPRJ yang sedang berjalan.</p>
 
-<h3>E.1 Beranda (Publik)</h3>
+<h4>C.4.1 Beranda (Publik)</h4>
 <img src="assets/ss_beranda.png" alt="Beranda KPRJ" style="width:100%;max-width:760px;border:1px solid #dee2e6;border-radius:8px;margin:8px 0">
 <p>Catatan: pada Beranda terdapat teks statis "8+ penyakit, 20+ gejala, 11+ rules" (bagian
 hero/pemasaran). Angka tersebut placeholder tampilan; basis data sesungguhnya 14 penyakit,
 47 gejala, 45 aturan.</p>
 
-<h3>E.2 Edukasi Penyakit (Grid 14 Penyakit)</h3>
+<h4>C.4.2 Edukasi Penyakit (Grid 14 Penyakit)</h4>
 <img src="assets/ss_edukasi.png" alt="Edukasi Penyakit" style="width:100%;max-width:760px;border:1px solid #dee2e6;border-radius:8px;margin:8px 0">
 
-<h3>E.3 Dashboard Admin</h3>
+<h4>C.4.3 Dashboard Admin</h4>
 <img src="assets/ss_dashboard.png" alt="Dashboard Admin" style="width:100%;max-width:760px;border:1px solid #dee2e6;border-radius:8px;margin:8px 0">
 
-<h3>E.4 Manajemen Aturan (Rules)</h3>
+<h4>C.4.4 Manajemen Aturan (Rules)</h4>
 <img src="assets/ss_rules.png" alt="Manajemen Aturan" style="width:100%;max-width:760px;border:1px solid #dee2e6;border-radius:8px;margin:8px 0">
 
 <table>
@@ -579,7 +607,27 @@ hero/pemasaran). Angka tersebut placeholder tampilan; basis data sesungguhnya 14
   <tr><td>Dashboard Admin</td><td>Statistik pasien, diagnosis, antrian, pending, penyakit, gejala, aturan + grafik.</td></tr>
   <tr><td>Manajemen</td><td>Pasien, Gejala, Aturan, Penyakit, Antrian, Diagnosis, Laporan, Users (CRUD).</td></tr>
 </table>
-</div>
+
+<h2>D. Kelebihan dan Kekurangan Penelitian</h2>
+<p>Berdasarkan hasil pengujian dan implementasi, berikut adalah kelebihan serta kekurangan dari
+aplikasi yang dikembangkan:</p>
+<h3>D.1 Kelebihan</h3>
+<ol>
+  <li>Antarmuka berbasis web sehingga dapat diakses kapan pun dan di mana pun tanpa instalasi tambahan.</li>
+  <li>Menggunakan <em>forward chaining</em> dengan <em>weighted partial matching</em> yang memberikan
+      diagnosis utama sekaligus alternatif pembanding beserta tingkat keyakinan.</li>
+  <li>Basis pengetahuan terstruktur (14 penyakit, 47 gejala, 45 aturan) yang divalidasi pakar.</li>
+  <li>Menyediakan fitur edukasi dan umpan balik (<em>feedback</em>) yang mendukung pembelajaran pengguna.</li>
+  <li>Panel admin mempermudah pendokumentasian diagnosis, manajemen pasien, antrian, dan laporan.</li>
+</ol>
+<h3>D.2 Kekurangan</h3>
+<ol>
+  <li>Diagnosis bersifat skrining awal dan tidak menggantikan pemeriksaan dokter gigi secara langsung.</li>
+  <li>Ketergantungan pada kelengkapan gejala yang diinput pengguna; gejala minor yang terlewat dapat
+      menurunkan ketepatan.</li>
+  <li>Basis pengetahuan masih terbatas pada 14 penyakit; penyakit lain di luar cakupan belum tercover.</li>
+  <li>Belum mencakup <em>backward chaining</em> sebagai pelengkap untuk diagnosis berbasis hipotesis.</li>
+</ol>
 
 <!-- ============ BAB V ============ -->
 <div class="page" id="b5">
