@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Use Case Diagram - DentalExpert</title>
+<style>
+  :root{
+    --brand:#0d6efd; --brand-d:#0b5ed7; --ink:#1f2d3d; --muted:#6c757d;
+    --bg:#f5f7fb; --card:#fff; --line:#e3e8ef; --code-bg:#0d1117; --code-ink:#e6edf3;
+    --guest:#0d6efd; --admin:#7048e8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);
+       background:var(--bg);line-height:1.65;font-size:16px}
+  header.hero{background:linear-gradient(135deg,#0d6efd,#6610f2);color:#fff;padding:38px 24px}
+  header.hero h1{margin:0 0 6px;font-size:1.9rem}
+  header.hero p{margin:0;opacity:.92}
+  .wrap{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin:22px 0;
+        box-shadow:0 1px 3px rgba(16,24,40,.05)}
+  h2{margin-top:0;color:var(--brand-d);border-bottom:2px solid var(--line);padding-bottom:8px}
+  h3{color:#344054;margin-top:24px}
+  pre{background:var(--code-bg);color:var(--code-ink);padding:18px;border-radius:10px;overflow:auto;
+      font-family:"Cascadia Code",Consolas,Monaco,monospace;font-size:12.5px;line-height:1.4;white-space:pre}
+  table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:#eef2ff;color:#1d2b53;font-weight:600}
+  tr:nth-child(even) td{background:#fafbff}
+  .actor{display:inline-block;padding:4px 12px;border-radius:8px;font-weight:600;color:#fff;font-size:14px}
+  .a-guest{background:var(--guest)}
+  .a-admin{background:var(--admin)}
+  .pill{display:inline-block;background:#e7f5ff;color:#1971c2;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:600}
+  .ok{background:#e8f7ee;border-left:4px solid #198754;padding:12px 16px;border-radius:8px;margin:16px 0}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.cols{grid-template-columns:1fr}}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
+  @media print{body{background:#fff;font-size:12px}header.hero{background:var(--brand)!important;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}.card{box-shadow:none;break-inside:avoid}
+    pre{white-space:pre-wrap;font-size:9.5px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>Use Case Diagram</h1>
+  <p>Sistem Pakar Diagnosis Penyakit Gigi &amp; Mulut — DentalExpert</p>
+</header>
+<div class="wrap">
+
+<div class="card">
+  <h2>Aktor</h2>
+  <p><span class="actor a-guest">Pengunjung (Pasien)</span> — User yang belum login, dapat mengakses fitur publik.</p>
+  <p><span class="actor a-admin">Admin / Dokter</span> — User yang sudah login, dapat mengelola sistem.</p>
+  <div class="ok">Dokumen ini telah divalidasi sesuai aplikasi aktual: fitur <em>Feedback</em> tersedia
+  (<code>modules/expert/feedback.php</code> + tabel <code>feedback</code>), dan seluruh use case admin
+  sesuai dengan modul di <code>modules/admin/*</code>.</div>
+</div>
+
+<div class="card">
+  <h2>Use Case: Pengunjung (Tanpa Login)</h2>
+<pre>
+┌─────────────────────────────────────────────────────┐
+│                  SISTEM PAKAR GIGI                   │
+│                                                      │
+│  ┌──────────────────────────────────────────────┐   │
+│  │              PENGUNJUNG (GUEST)               │   │
+│  └──────────────────────────────────────────────┘   │
+│         │          │           │                    │
+│         ▼          ▼           ▼                    │
+│  ┌──────────┐ ┌────────┐ ┌──────────┐              │
+│  │ Diagnosis│ │Edukasi │ │  Login   │              │
+│  │ Penyakit │ │Penyakit│ │  Admin   │              │
+│  └────┬─────┘ └────────┘ └──────────┘              │
+│       │                                             │
+│       ▼                                             │
+│  ┌──────────┐                                       │
+│  │  Pilih   │                                       │
+│  │  Gejala  │──► Forward Chaining Engine            │
+│  └────┬─────┘                                       │
+│       ▼                                             │
+│  ┌──────────┐                                       │
+│  │  Lihat   │                                       │
+│  │  Hasil   │                                       │
+│  │Diagnosis │                                       │
+│  └────┬─────┘                                       │
+│       ▼                                             │
+│  ┌──────────┐                                       │
+│  │  Beri    │                                       │
+│  │ Feedback │                                       │
+│  └──────────┘                                       │
+└─────────────────────────────────────────────────────┘
+</pre>
+  <h3>Detail Use Case Pengunjung</h3>
+  <table>
+    <tr><th>Use Case</th><th>Deskripsi</th><th>Prekondisi</th><th>Postkondisi</th></tr>
+    <tr><td>Diagnosis Penyakit</td><td>Memilih gejala dan mendapatkan hasil diagnosis</td><td>Tidak ada</td><td>Hasil diagnosis ditampilkan</td></tr>
+    <tr><td>Pilih Gejala</td><td>Memilih minimal 2 gejala dari daftar</td><td>Membuka halaman diagnosis</td><td>Gejala terseleksi</td></tr>
+    <tr><td>Lihat Hasil Diagnosis</td><td>Melihat hasil diagnosis utama &amp; banding</td><td>Proses diagnosis selesai</td><td>Informasi penyakit, solusi, pencegahan</td></tr>
+    <tr><td>Beri Feedback</td><td>Memberikan rating dan komentar <span class="pill">tersedia</span></td><td>Diagnosis selesai</td><td>Feedback tersimpan</td></tr>
+    <tr><td>Edukasi Penyakit</td><td>Melihat informasi penyakit gigi</td><td>Tidak ada</td><td>Informasi penyakit ditampilkan</td></tr>
+    <tr><td>Login Admin</td><td>Masuk ke panel administrasi</td><td>Tidak ada</td><td>Redirect ke dashboard admin</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Use Case: Admin / Dokter (Login)</h2>
+<pre>
+┌─────────────────────────────────────────────────────────────┐
+│                      SISTEM PAKAR GIGI                       │
+│  ┌──────────────────────────────────────────────────────┐   │
+│  │                 ADMIN / DOKTER                        │   │
+│  └──────────────────────────────────────────────────────┘   │
+│  Dashboard │ Pasien │ Gejala │ Aturan │ Penyakit │ Antrian │
+│  Laporan   │ Logout                                          │
+└─────────────────────────────────────────────────────────────┘
+</pre>
+  <h3>Detail Use Case Admin</h3>
+  <table>
+    <tr><th>Use Case</th><th>Deskripsi</th><th>CRUD</th></tr>
+    <tr><td>Dashboard</td><td>Melihat statistik dan grafik</td><td>Read</td></tr>
+    <tr><td>Manajemen Pasien</td><td>Mengelola data pasien</td><td>Create, Read, Update, Delete</td></tr>
+    <tr><td>Manajemen Gejala</td><td>Mengelola data gejala</td><td>Create, Read, Update, Delete</td></tr>
+    <tr><td>Manajemen Aturan</td><td>Mengelola aturan diagnosa</td><td>Create, Read, Update, Delete</td></tr>
+    <tr><td>Manajemen Penyakit</td><td>Mengelola data penyakit</td><td>Create, Read, Update, Delete</td></tr>
+    <tr><td>Manajemen Antrian</td><td>Mengelola antrian pasien</td><td>Read, Update (status)</td></tr>
+    <tr><td>Laporan</td><td>Melihat dan mengekspor laporan</td><td>Read</td></tr>
+    <tr><td>Logout</td><td>Mengakhiri sesi admin</td><td>-</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Relasi Use Case</h2>
+<pre>
+┌─────────────────┐       ┌─────────────────┐
+│   PENGUNJUNG    │       │  ADMIN/DOCTOR   │
+│                 │       │                 │
+│ - Diagnosis     │       │ - Dashboard     │
+│ - Edukasi       │       │ - CRUD Pasien   │
+│ - Login         │──────►│ - CRUD Gejala   │
+│ - Feedback      │       │ - CRUD Aturan   │
+└─────────────────┘       │ - CRUD Penyakit │
+                          │ - Antrian       │
+                          │ - Laporan       │
+                          │ - Logout        │
+                          └─────────────────┘
+</pre>
+  <h3>Include Relationships</h3>
+  <ul>
+    <li><strong>Diagnosis</strong> → <em>include</em> → <strong>Forward Chaining Engine</strong></li>
+    <li><strong>Laporan</strong> → <em>include</em> → <strong>Export (CSV/PDF)</strong></li>
+    <li><strong>Manajemen Aturan</strong> → <em>include</em> → <strong>Validasi Rule</strong></li>
+  </ul>
+  <h3>Extend Relationships</h3>
+  <ul>
+    <li><strong>Diagnosis</strong> → <em>extend</em> → <strong>Feedback</strong> (opsional setelah diagnosis)</li>
+    <li><strong>Manajemen Pasien</strong> → <em>extend</em> → <strong>Cetak Data Pasien</strong></li>
+  </ul>
+</div>
+
+</div>
+<footer>DentalExpert · Use Case Diagram · Generated from docs/use-case-diagram.md</footer>
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagram Alur Kerja Forward Chaining - DentalExpert</title>
+<style>
+  :root{
+    --brand:#0d6efd; --brand-d:#0b5ed7; --ink:#1f2d3d; --muted:#6c757d;
+    --bg:#f5f7fb; --card:#fff; --line:#e3e8ef; --code-bg:#0d1117; --code-ink:#e6edf3;
+    --mayor:#d6336c; --ok:#198754; --warn:#fd7e14;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);
+       background:var(--bg);line-height:1.65;font-size:16px}
+  header.hero{background:linear-gradient(135deg,var(--brand),#6610f2);color:#fff;padding:38px 24px}
+  header.hero h1{margin:0 0 6px;font-size:1.9rem}
+  header.hero p{margin:0;opacity:.92}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin:22px 0;
+        box-shadow:0 1px 3px rgba(16,24,40,.05)}
+  h2{margin-top:0;color:var(--brand-d);border-bottom:2px solid var(--line);padding-bottom:8px}
+  h3{color:#344054;margin-top:26px}
+  .note{background:#fff8e6;border-left:4px solid var(--warn);padding:12px 16px;border-radius:8px;margin:16px 0}
+  .ok{background:#e8f7ee;border-left:4px solid var(--ok);padding:12px 16px;border-radius:8px;margin:16px 0}
+  pre{background:var(--code-bg);color:var(--code-ink);padding:18px;border-radius:10px;overflow:auto;
+      font-family:"Cascadia Code",Consolas,Monaco,monospace;font-size:13px;line-height:1.4;white-space:pre}
+  table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14.5px}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:#eef2ff;color:#1d2b53;font-weight:600}
+  tr:nth-child(even) td{background:#fafbff}
+  .badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600}
+  .b-mayor{background:#ffe3ec;color:var(--mayor)}
+  .b-p01{background:#e7f5ff;color:#1971c2}
+  ul,ol{padding-left:22px}
+  .toc{columns:2;column-gap:30px;font-size:14.5px}
+  .toc a{color:var(--brand-d);text-decoration:none}
+  .toc a:hover{text-decoration:underline}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
+  @media print{
+    body{background:#fff;font-size:12px}
+    header.hero{background:var(--brand)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .card{box-shadow:none;break-inside:avoid}
+    pre{white-space:pre-wrap;font-size:10px}
+    .toc{columns:1}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>Diagram Alur Kerja Forward Chaining</h1>
+  <p>Sistem Pakar Diagnosis Penyakit Gigi &amp; Mulut — DentalExpert</p>
+</header>
+<div class="wrap">
+
+<div class="card">
+  <h2>Daftar Isi</h2>
+  <div class="toc">
+    <a href="#def">1. Definisi</a><br>
+    <a href="#flow">2. Alur Kerja Forward Chaining</a><br>
+    <a href="#algo">3. Detail Matching Algorithm</a><br>
+    <a href="#ex">4. Contoh Perhitungan</a><br>
+    <a href="#dfd">5. Data Flow Diagram</a><br>
+    <a href="#comp">6. Komponen Utama</a><br>
+    <a href="#matrix">7. Decision Matrix</a>
+  </div>
+</div>
+
+<div class="card" id="def">
+  <h2>Definisi</h2>
+  <p><strong>Forward Chaining</strong> adalah metode inferensi dalam sistem pakar yang melakukan penalaran
+  dari fakta (gejala) menuju kesimpulan (penyakit). Metode ini bekerja secara <strong>data-driven</strong>,
+  dimulai dari data yang tersedia (gejala yang dipilih user) lalu mencocokkan dengan aturan (<em>rules</em>)
+  untuk mencapai diagnosis.</p>
+  <div class="note"><strong>Catatan aplikasi aktual (DentalExpert):</strong> Knowledge base terdiri dari
+  <strong>14 penyakit</strong> (P01–P14), <strong>45 aturan</strong> (R001–R045), dan <strong>47 gejala</strong>
+  (G01–G47). Inferensi dijalankan oleh <code>modules/libraries/ExpertEngine.php</code>.</div>
+</div>
+
+<div class="card" id="flow">
+  <h2>Alur Kerja Forward Chaining</h2>
+<pre>
+                              START
+                                │
+                                ▼
+                   ┌─────────────────────────┐
+                   │  User Memilih Gejala    │
+                   │  (minimal 2 gejala)     │
+                   └────────────┬────────────┘
+                                │
+                                ▼
+                   ┌─────────────────────────┐
+                   │  Input Anamnesis        │
+                   │  (opsional)             │
+                   └────────────┬────────────┘
+                                │
+                                ▼
+                   ┌─────────────────────────────┐
+                   │  Analisis Anamnesis         │
+                   │  Ekstrak gejala dari teks   │
+                   │  (keyword matching)         │
+                   └────────────┬────────────────┘
+                                │
+                                ▼
+                   ┌─────────────────────────────────┐
+                   │  Validasi Kontradiksi Gejala    │
+                   │  Cek apakah ada gejala yang     │
+                   │  saling bertentangan            │
+                   └────────────┬────────────────────┘
+                                │
+                                ▼
+            ┌──────────────────────────────────────┐
+            │      FORWARD CHAINING ENGINE         │
+            │                                      │
+            │  ┌────────────────────────────────┐   │
+            │  │ Iterasi Setiap Rule (R001-R045)│   │
+            │  └────────────┬───────────────────┘   │
+            │               │                        │
+            │               ▼                        │
+            │  ┌────────────────────────────────┐   │
+            │  │ Ambil gejala dari rule         │   │
+            │  └────────────┬───────────────────┘   │
+            │               │                        │
+            │               ▼                        │
+            │  ┌────────────────────────────────┐   │
+            │  │ Cek: Apakah gejala MAYOR       │   │
+            │  │ dari rule semuanya terpenuhi?  │───┼──► TIDAK → Skip Rule
+            │  └────────────┬───────────────────┘   │
+            │               │ YA                     │
+            │               ▼                        │
+            │  ┌────────────────────────────────┐   │
+            │  │ Hitung Weighted Match:         │   │
+            │  │ (Bobot cocok / Total bobot)    │   │
+            │  │ × 100%                         │   │
+            │  └────────────┬───────────────────┘   │
+            │               │                        │
+            │               ▼                        │
+            │  ┌────────────────────────────────┐   │
+            │  │ Cek Threshold Adaptif:         │   │
+            │  │ - Rule 2 gejala  → ≥ 70%      │   │
+            │  │ - Rule ≥3 gejala → ≥ 55%      │   │
+            │  │ DAN Minimal 2 gejala cocok?    │───┼──► TIDAK → Skip Rule
+            │  └────────────┬───────────────────┘   │
+            │               │ YA                     │
+            │               ▼                        │
+            │  ┌────────────────────────────────┐   │
+            │  │ Rule TERPENUHI!                │   │
+            │  │ Tambahkan penyakit ke hasil    │   │
+            │  └────────────┬───────────────────┘   │
+            │               │                        │
+            │               ▼                        │
+            │  ┌────────────────────────────────┐   │
+            │  │ Lanjut ke rule berikutnya      │   │
+            │  └────────────┬───────────────────┘   │
+            │               │                        │
+            └───────────────┼────────────────────────┘
+                            │
+                            ▼
+            ┌──────────────────────────────────────┐
+            │  Filter Hasil dengan Kontradiksi     │
+            │  Hapus penyakit dengan gejala yang   │
+            │  saling kontradiktif                 │
+            └────────────┬─────────────────────────┘
+                            │
+                            ▼
+            ┌──────────────────────────────────────┐
+            │  Urutkan Hasil:                      │
+            │  1. Best Weighted Score (tertinggi)  │
+            │  2. Match Count (terbanyak)          │
+            │  3. Total Coverage (tertinggi)       │
+            └────────────┬─────────────────────────┘
+                            │
+                            ▼
+            ┌──────────────────────────────────────┐
+            │  Tentukan:                           │
+            │  - Diagnosis Utama (peringkat 1)     │
+            │  - Diagnosis Banding (peringkat 2-5) │
+            └────────────┬─────────────────────────┘
+                            │
+                            ▼
+                   ┌─────────────────────────┐
+                   │  TAMPILKAN HASIL        │
+                   │  - Nama Penyakit        │
+                   │  - Persentase Kecocokan │
+                   │  - Deskripsi            │
+                   │  - Solusi               │
+                   │  - Pencegahan           │
+                   │  - Aturan Terpenuhi     │
+                   │  - Diagnosis Banding    │
+                   └─────────────────────────┘
+                            │
+                            ▼
+                   ┌─────────────────────────┐
+                   │  Simpan ke Database     │
+                   │  diagnosis_results      │
+                   └─────────────────────────┘
+                            │
+                            ▼
+                           END
+</pre>
+</div>
+
+<div class="card" id="algo">
+  <h2>Detail Forward Chaining Matching Algorithm</h2>
+  <h3>Weighted Match Calculation</h3>
+<pre>
+For each rule:
+    totalWeight   = SUM(weight of all symptoms in rule)
+    matchedWeight = SUM(weight of matched symptoms)
+    matchPercentage = (matchedWeight / totalWeight) × 100%
+
+Kondisi Rule Terpenuhi:
+    1. ALL mayor symptoms MUST be matched
+       (if rule has mayor symptoms)
+    2. Threshold adaptif:
+         - matchPercentage >= 70%  untuk rule 2 gejala
+         - matchPercentage >= 55%  untuk rule >= 3 gejala
+    3. matchedCount >= 2 (atau >= 1 jika totalSymptoms = 1)
+</pre>
+  <div class="note"><strong>Penjelasan threshold adaptif:</strong> Rule dengan hanya 2 gejala menuntut
+  kecocokan hampir sempurna (≥ 70%, secara efektif 2/2 = 100%) agar tidak terjadi
+  <em>false positive</em>. Rule dengan ≥ 3 gejala cukup ≥ 55% (mis. 2/3 ≈ 66,7% sudah dianggap kuat).
+  Gejala MAYOR tetap wajib terpenuhi. Ini menekan <em>false-negative</em> tanpa menambah
+  <em>false-positive</em> secara berarti.</div>
+</div>
+
+<div class="card" id="ex">
+  <h2>Contoh Perhitungan</h2>
+  <h3>Rule R006 (Abses Gigi)</h3>
+  <p>Deskripsi aktual: <em>"Abses - nyeri tekan + bengkak + demam"</em></p>
+  <ul>
+    <li>G011 (Bibir tampak bengkak) - minor weight=1.0</li>
+    <li>G019 (Gigi terasa sakit atau berdenyut) - minor weight=1.0</li>
+    <li>G045 (Terjadi demam) - minor weight=1.0</li>
+    <li>Total Weight = 3.0</li>
+  </ul>
+  <p><strong>Skenario: User memilih G011 dan G019</strong></p>
+  <ul>
+    <li>matchedWeight = 1.0 + 1.0 = 2.0</li>
+    <li>All mayor matched? YA (rule ini tidak punya gejala mayor)</li>
+    <li>matchPercentage = (2.0 / 3.0) × 100% = 66,7%</li>
+    <li>matchedCount = 2</li>
+    <li><span class="badge b-mayor">Rule terpenuhi!</span> (66,7% ≥ threshold 55% untuk rule 3 gejala) → Diagnosis → Abses Gigi (P02)</li>
+  </ul>
+
+  <h3>Rule R001 (Stomatitis)</h3>
+  <p>Deskripsi aktual: <em>"Stomatitis - luka putih + nyeri + demam"</em></p>
+  <ul>
+    <li>G001 (Luka oval/bulat putih/kuning dengan tepi merah) - <strong>mayor</strong> weight=1.5</li>
+    <li>G031 (Luka nyeri saat tersentuh) - <strong>mayor</strong> weight=1.5</li>
+    <li>G045 (Terjadi demam) - minor weight=1.0</li>
+    <li>Total Weight = 4.0</li>
+  </ul>
+  <p><strong>Skenario: User memilih G045 dan G019 saja</strong></p>
+  <ul>
+    <li>All mayor matched? <strong>TIDAK</strong> (G001 dan G031 tidak terpenuhi)</li>
+    <li><span class="badge b-p01">Rule langsung di-skip</span> (gejala mayor wajib).</li>
+  </ul>
+</div>
+
+<div class="card" id="dfd">
+  <h2>Data Flow Diagram</h2>
+<pre>
+┌──────────┐    ┌──────────┐    ┌──────────┐
+│ Database │───►│ Expert   │───►│ Session  │
+│ (MySQL)  │    │ Engine   │    │ (PHP)    │
+└──────────┘    └──────────┘    └──────────┘
+     │               ▲               │
+     │               │               │
+     ▼               │               ▼
+┌──────────┐    ┌──────────┐    ┌──────────┐
+│ Symptoms │    │ Diagnose │    │ Result   │
+│ Rules    │    │ .php     │    │ .php     │
+│ Diseases │    │ (Form)   │    │ (View)   │
+└──────────┘    └──────────┘    └──────────┘
+</pre>
+</div>
+
+<div class="card" id="comp">
+  <h2>Komponen Utama Forward Chaining</h2>
+  <h3>1. Knowledge Base (Database <code>klinik_gigi</code>)</h3>
+  <ul>
+    <li>Tabel <code>diseases</code> - 14 penyakit (P01–P14)</li>
+    <li>Tabel <code>symptoms</code> - 47 gejala (G01–G47) dengan bobot &amp; tipe</li>
+    <li>Tabel <code>rules</code> - 45 aturan diagnosa (R001–R045)</li>
+    <li>Tabel <code>rule_symptoms</code> - Relasi aturan ke gejala</li>
+    <li>Tabel <code>symptom_contradictions</code> - Pasangan gejala yang saling kontradiktif</li>
+  </ul>
+  <h3>2. Inference Engine (<code>modules/libraries/ExpertEngine.php</code>)</h3>
+  <ul>
+    <li><code>loadKnowledgeBase()</code> - Memuat basis pengetahuan</li>
+    <li><code>diagnose()</code> - Proses Forward Chaining utama</li>
+    <li><code>analyzeAnamnesis()</code> - Ekstraksi gejala dari teks anamnesis</li>
+  </ul>
+  <h3>3. Working Memory (Session / <code>diagnosis_results</code>)</h3>
+  <ul>
+    <li>Menyimpan gejala yang dipilih user</li>
+    <li>Menyimpan hasil diagnosis sementara</li>
+    <li>Menyimpan informasi pasien</li>
+  </ul>
+</div>
+
+<div class="card" id="matrix">
+  <h2>Decision Matrix</h2>
+  <table>
+    <tr><th>Kondisi</th><th>Aturan</th></tr>
+    <tr><td>Gejala Mayor</td><td>ALL must match</td></tr>
+    <tr><td>Threshold</td><td>70% (2 gejala) / 55% (≥3 gejala)</td></tr>
+    <tr><td>Min Match</td><td>≥ 2 gejala</td></tr>
+    <tr><td>Kontradiksi</td><td>Jika ada → hapus</td></tr>
+  </table>
+  <div class="ok">Dokumen ini telah divalidasi sesuai dengan kode aplikasi DentalExpert (ExpertEngine.php &amp; klinik_gigi.sql).</div>
+</div>
+
+</div>
+<footer>DentalExpert · Dokumentasi Forward Chaining · Generated from docs/forward-chaining-flow.md</footer>
+</body>
+</html>

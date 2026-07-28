@@ -1,0 +1,6 @@
+disease_code,disease_name,description,solution,prevention,is_active
+P15,Karies Ortodontik,Kerusakan gigi akibat perawatan kawat gigi atau braces,Perbaikan restorasi dan kontrol rutin,Higiene mulut yang baik saat menggunakan kawat gigi,1
+P16,Abrasi Okklusi,Keausan gigi akibat gesekan antar gigi (bruxism),Occlusal splint dan restorasi,Gunakan night guard jika grinding gigi,1
+P17,Pulpitis,Peradangan pada pulpa gigi akibat infeksi atau trauma,Perawatan saluran akar (root canal),Jaga kebersihan mulut dan hindari trauma gigi,1
+P18,Perikoronitis,Peradangan pada jaringan sekitar gigi yang belum muncul (gingsul),Pencabutan gigi yang tertahan atau operasi,Kontrol rutin ke dokter gigi,1
+P19,Leukoplakia,Bercak putih pada selaput lendir mulut yang tidak dapat dihapus,Menghindari iritan dan pemantauan rutin,Hindari rokok dan alkohol,1

@@ -1,0 +1,27 @@
+# File sistem / OS
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Log & file sensitif
+/logs/*.log
+/logs/error.log
+
+# Upload dinamis (tidak di-commit)
+/uploads/*
+!/uploads/.gitkeep
+
+# Vendor (jika nanti pakai Composer)
+/vendor/
+
+# Backup hasil refactor (bukan bagian aplikasi)
+/.bak_improve/
+/.bak_split/
+/.bak_js/
+/.bak_portable/
+/.bak_views/
+/.bak_cdn/
+
+# Environment lokal
+.env
+*.local

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skripsi KPRJ - DentalExpert (Bab I–V)</title>
+<style>
+  :root{--brand:#0d6efd;--ink:#1f2d3d;--muted:#6c757d;--bg:#fff;--line:#dee2e6}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Times New Roman",Times,serif;color:var(--ink);background:var(--bg);
+       line-height:1.9;font-size:13pt}
+  .page{max-width:820px;margin:0 auto;padding:48px 56px}
+  .cover{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+         text-align:center;page-break-after:always}
+  .cover .uni{font-size:13pt;margin-bottom:40px}
+  .cover h1{font-size:18pt;font-weight:bold;margin:0 0 10px;line-height:1.5}
+  .cover .sub{font-size:13pt;margin-top:24px;font-style:italic}
+  .cover .nm{margin-top:60px;font-size:13pt}
+  h2{font-size:13pt;font-weight:bold;margin:28px 0 8px;text-transform:uppercase}
+  h3{font-size:12.5pt;font-weight:bold;margin:18px 0 4px}
+  p{text-align:justify;margin:8px 0;text-indent:36px}
+  p.noind{text-indent:0}
+  ol,ul{margin:8px 0;padding-left:48px}
+  li{margin:4px 0}
+  table{border-collapse:collapse;width:100%;margin:14px 0;font-size:10.5pt}
+  th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+  th{text-align:center;font-weight:bold;background:#f1f3f5}
+  .center{text-align:center}
+  .sub-note{font-style:italic;color:var(--muted);font-size:11pt}
+  .judul-bab{text-align:center;font-weight:bold;font-size:14pt;margin:0 0 20px;page-break-before:always}
+  pre{background:#0d1117;color:#e6edf3;padding:14px;border-radius:8px;overflow:auto;
+      font-family:Consolas,monospace;font-size:9.5pt;line-height:1.35;white-space:pre;
+      text-indent:0;text-align:left}
+  .toc{page-break-after:always}
+  .toc ol{list-style:none;padding-left:0}
+  .toc li{margin:6px 0}
+  @media print{body{font-size:11pt}.page{padding:24px}pre{white-space:pre-wrap;font-size:8pt}}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="page cover">
+  <div class="uni">UNIVERSITAS — FAKULTAS TEKNIK<br>PROGRAM STUDI TEKNIK INFORMATIKA</div>
+  <h1>APLIKASI SISTEM PAKAR UNTUK MENDIAGNOSA<br>PENYAKIT GIGI DAN MULUT MENGGUNAKAN<br>METODE FORWARD CHAINING BERBASIS WEB</h1>
+  <div class="sub">(Studi Kasus: Klinik Gigi KPRJ Abdullah &amp; Apotek Nabilah)</div>
+  <div class="nm">Tugas Akhir / Skripsi<br><br>Oleh:<br>Nama Mahasiswa<br>NIM. 000000000</div>
+  <div class="sub" style="margin-top:40px">Dosen Pembimbing: Nilma, M.Kom.</div>
+</div>
+
+<!-- DAFTAR ISI -->
+<div class="page toc">
+  <h2 style="text-align:center">DAFTAR ISI</h2>
+  <ol>
+    <li><a href="#b1">BAB I — PENDAHULUAN</a>
+      <ol type="a"><li>Latar Belakang</li><li>Rumusan Masalah</li><li>Tujuan</li>
+      <li>Batasan Masalah</li><li>Manfaat</li></ol></li>
+    <li><a href="#b2">BAB II — TINJAUAN PUSTAKA</a>
+      <ol type="a"><li>Sistem Pakar</li><li>Forward Chaining</li><li>Weighted Matching</li>
+      <li>MySQL &amp; PHP</li><li>Penelitian Terkait</li></ol></li>
+    <li><a href="#b3">BAB III — METODE PENELITIAN</a>
+      <ol type="a"><li>Alur Penelitian</li><li>Pengumpulan Data</li>
+      <li>Perancangan Basis Pengetahuan</li><li>Logika Inferensi</li></ol></li>
+    <li><a href="#b4">BAB IV — HASIL DAN PEMBAHASAN</a>
+      <ol type="a"><li>Definisi Masalah</li><li>Pembahasan Algoritma &amp; Basis Pengetahuan</li>
+      <li>Pengujian</li><li>Pemodelan (UML)</li><li>Rancangan Layar</li></ol></li>
+    <li><a href="#b5">BAB V — SIMPULAN DAN SARAN</a>
+      <ol type="a"><li>Simpulan</li><li>Saran</li></ol></li>
+  </ol>
+</div>
+
+<!-- BAB I & II -->
+<div class="page" id="b1">
+<h1 class="judul-bab">BAB I<br>PENDAHULUAN</h1>
+<h2>1.1 Latar Belakang</h2>
+<p>Kesehatan gigi dan mulut merupakan bagian penting dari kesehatan tubuh secara keseluruhan.
+Namun, berdasarkan observasi di Klinik Gigi KPRJ Abdullah, masih banyak masyarakat yang baru
+datang berobat ketika rasa sakit sudah dirasakan atau bahkan ketika kondisi telah memburuk.
+Hal ini disebabkan oleh rendahnya pemahaman masyarakat dalam mengenali gejala awal penyakit
+gigi dan mulut, serta terbatasnya akses informasi konsultasi pertama sebelum menemui dokter gigi.</p>
+<p>Penyakit gigi dan mulut memiliki beragam jenis dengan gejala yang sering tumpang tindih,
+seperti nyeri, pembengkakan gusi, lubang pada gigi, hingga bau mulut. Kesulitan masyarakat dalam
+membedakan gejala-gejala tersebut menyebabkan keterlambatan penanganan. Oleh karena itu,
+diperlukan sebuah sistem perangkat lunak yang mampu membantu masyarakat mengenali jenis penyakit
+gigi dan mulut secara dini melalui gejala yang dialami.</p>
+<p>Salah satu solusi yang dapat diberikan adalah aplikasi sistem pakar (expert system) berbasis
+web yang menggunakan metode <em>Forward Chaining</em>. Metode ini melakukan penalaran dari fakta
+(gejala) menuju kesimpulan (penyakit), sehingga cocok untuk proses diagnosis berbasis gejala.
+Aplikasi ini diberi nama <strong>DentalExpert</strong> (pada Klinik Gigi KPRJ Abdullah &amp;
+Apotek Nabilah) dan dirancang agar dapat diakses secara publik untuk diagnosis awal, sekaligus
+menyediakan fitur manajemen untuk admin klinik.</p>
+
+<h2>1.2 Rumusan Masalah</h2>
+<ol>
+  <li>Bagaimana merancang dan mengimplementasikan sistem pakar diagnosis penyakit gigi dan mulut
+      menggunakan metode Forward Chaining berbasis web?</li>
+  <li>Bagaimana membangun basis pengetahuan berupa penyakit, gejala, dan aturan (rules) yang
+      dapat mendukung proses inferensi secara akurat?</li>
+  <li>Bagaimana menguji kinerja sistem agar hasil diagnosis yang diberikan sesuai dengan
+      diagnosis pakar (dokter gigi)?</li>
+</ol>
+
+<h2>1.3 Tujuan Penelitian</h2>
+<ol>
+  <li>Membangun aplikasi sistem pakar diagnosis penyakit gigi dan mulut berbasis web dengan
+      metode Forward Chaining.</li>
+  <li>Menyusun basis pengetahuan yang terdiri dari 14 penyakit, 47 gejala, dan 45 aturan.</li>
+  <li>Menguji sistem untuk memastikan hasil diagnosis sesuai dengan pakar.</li>
+</ol>
+
+<h2>1.4 Batasan Masalah</h2>
+<ol>
+  <li>Penelitian difokuskan pada 14 penyakit gigi dan mulut yang telah terdefinisi dalam basis
+      data <code>klinik_gigi</code>.</li>
+  <li>Proses diagnosis menggunakan pendekatan <em>weighted partial matching</em> dengan ambang
+      batas adaptif: 70% untuk aturan 2 gejala dan 55% untuk aturan ≥3 gejala.</li>
+  <li>Aplikasi dikembangkan menggunakan PHP (PDO), MySQL, dan antarmuka berbasis Tailwind CSS,
+      DaisyUI, serta komponen Nexus.</li>
+</ol>
+
+<h2>1.5 Manfaat Penelitian</h2>
+<ol>
+  <li><strong>Bagi masyarakat/pasien:</strong> memperoleh diagnosis awal dan edukasi penyakit
+      gigi dan mulut secara mandiri.</li>
+  <li><strong>Bagi klinik (KPRJ Abdullah):</strong> mempermudah dokter dalam pendokumentasian
+      diagnosis, manajemen pasien, antrian, dan laporan.</li>
+  <li><strong>Bagi akademisi:</strong> menjadi referensi penerapan Forward Chaining pada sistem
+      pakar kesehatan gigi.</li>
+</ol>
+
+<h1 class="judul-bab" id="b2">BAB II<br>TINJAUAN PUSTAKA</h1>
+<h2>2.1 Sistem Pakar (Expert System)</h2>
+<p>Sistem pakar merupakan paket perangkat lunak yang dirancang untuk menyediakan nasihat dan
+bantuan dalam memecahkan masalah pada bidang spesialisasi tertentu, seperti kedokteran dan
+rekayasa. Secara umum terdiri dari tiga komponen: <em>knowledge base</em>, <em>inference engine</em>,
+dan <em>user interface</em>.</p>
+<h2>2.2 Forward Chaining</h2>
+<p>Forward chaining adalah strategi penalaran yang dimulai dari fakta (premis) menuju kesimpulan
+(konklusi). Dalam diagnosis, metode ini: (1) mengumpulkan gejala pengguna, (2) mencocokkan dengan
+bagian <em>IF</em> setiap aturan, dan (3) jika aturan terpenuhi maka konklusi (penyakit) dihasilkan.
+Proses ini bersifat <em>data-driven</em>.</p>
+<h2>2.3 Weighted Partial Matching</h2>
+<p>Setiap gejala diberi bobot (<em>weight</em>) dan dibedakan menjadi <em>mayor</em> (wajib) dan
+<em>minor</em>. Rumus kecocokan:</p>
+<p class="center"><em>match% = (Σ weight cocok / Σ weight semua gejala rule) × 100%</em></p>
+<h2>2.4 MySQL dan PHP</h2>
+<p>MySQL menyimpan penyakit, gejala, aturan, dan hasil diagnosis. PHP (PDO) mengeksekusi logika
+inferensi dan berinteraksi dengan basis data.</p>
+<h2>2.5 Penelitian Terkait</h2>
+<table>
+  <tr><th>No</th><th>Peneliti</th><th>Metode</th><th>Hasil</th></tr>
+  <tr><td>1</td><td>Putri Suci Dwi (2020)</td><td>Forward &amp; Backward</td><td>Sistem pakar penyakit anak</td></tr>
+  <tr><td>2</td><td>Marbun &amp; Kamil (2022)</td><td>Certainty Factor</td><td>Bobot kepercayaan</td></tr>
+  <tr><td>3</td><td>NurJumala &amp; Adi (2022)</td><td>Forward Chaining</td><td>Website teruji pakar THT</td></tr>
+  <tr><td>4</td><td>Sanjaya (2024)</td><td>Forward Chaining</td><td>Aplikasi web gigi (Kumag)</td></tr>
+</table>
+</div>
+
+<!-- BAB III & IV -->
+<div class="page" id="b3">
+<h1 class="judul-bab">BAB III<br>METODE PENELITIAN</h1>
+<h2>3.1 Alur Penelitian</h2>
+<p>Penelitian menggunakan pengembangan perangkat lunak secara iteratif: (1) identifikasi masalah,
+(2) studi pustaka, (3) pengumpulan data, (4) perancangan, (5) implementasi, (6) pengujian.
+Teknologi: PHP+PDO, MySQL, Tailwind CSS, DaisyUI, Nexus, Chart.js, DataTables.</p>
+<h2>3.2 Pengumpulan Data</h2>
+<p>Data dikumpulkan dari literatur kedokteran gigi dan validasi pakar (dokter gigi KPRJ Abdullah),
+direpresentasikan ke basis data <code>klinik_gigi</code> (tabel diseases, symptoms, rules,
+rule_symptoms, symptom_contradictions, patients, diagnosis_results, feedback).</p>
+<h2>3.3 Perancangan Basis Pengetahuan</h2>
+<table>
+  <tr><th>Komponen</th><th>Jumlah</th><th>Kode</th></tr>
+  <tr><td>Penyakit</td><td>14</td><td>P01 – P14</td></tr>
+  <tr><td>Gejala</td><td>47</td><td>G01 – G47</td></tr>
+  <tr><td>Aturan</td><td>45</td><td>R001 – R045</td></tr>
+  <tr><td>Relasi rule–symptom</td><td>103</td><td>-</td></tr>
+  <tr><td>Gejala mayor (w 1.5)</td><td>6</td><td>G01, G06, G31, G42, G43, G44</td></tr>
+</table>
+<h2>3.4 Logika Inferensi Forward Chaining</h2>
+<p>Mesin inferensi pada kelas <code>ExpertEngine</code> (<code>modules/libraries/ExpertEngine.php</code>):</p>
+<pre>
+1. loadKnowledgeBase() -> muat diseases, symptoms, rules, contradictions
+2. diagnose(symptomIds, anamnesis):
+   a. analyzeAnamnesis() ekstrak gejala tambahan (filter kontradiksi)
+   b. Untuk setiap rule (R001..R045):
+        - hitung matchedWeight, totalWeight, matchedCount
+        - jika gejala MAYOR tidak lengkap -> SKIP
+        - threshold = 70% (2 gejala) / 55% (>=3 gejala)
+        - jika match% >= threshold DAN matchedCount >= 2 -> TERPUHI
+   c. Filter penyakit bergesekan kontradiksi
+   d. Urutkan: weighted score -> match count -> coverage
+   e. P01 = utama, P02..P05 = banding
+3. Simpan ke diagnosis_results</pre>
+</div>
+
+<div class="page" id="b4">
+<h1 class="judul-bab">BAB IV<br>HASIL DAN PEMBAHASAN</h1>
+<h2>4.1 Definisi Masalah dan Penyelesaian</h2>
+<p>Masalah utama di KPRJ Abdullah adalah keterlambatan penanganan karena masyarakat belum mengenali
+gejala sejak dini. Aplikasi <strong>DentalExpert</strong> dengan Forward Chaining memungkinkan
+pengguna memasukkan gejala dan memperoleh diagnosis awal secara cepat.</p>
+
+<h2>4.2 Pembahasan Algoritma dan Basis Pengetahuan</h2>
+<h3>4.2.1 Tabel Penyakit</h3>
+<table>
+  <tr><th>No</th><th>Kode</th><th>Nama Penyakit</th></tr>
+  <tr><td>1</td><td>P01</td><td>Stomatitis (Sariawan)</td></tr>
+  <tr><td>2</td><td>P02</td><td>Abses Gigi</td></tr>
+  <tr><td>3</td><td>P03</td><td>Karies (Gigi Berlubang)</td></tr>
+  <tr><td>4</td><td>P04</td><td>Halitosis (Bau Mulut)</td></tr>
+  <tr><td>5</td><td>P05</td><td>Periodontitis</td></tr>
+  <tr><td>6</td><td>P06</td><td>Gingivitis (Radang Gusi)</td></tr>
+  <tr><td>7</td><td>P07</td><td>Kanker Mulut</td></tr>
+  <tr><td>8</td><td>P08</td><td>Abrasi Gigi</td></tr>
+  <tr><td>9</td><td>P09</td><td>Herpes Labialis</td></tr>
+  <tr><td>10</td><td>P10</td><td>Cheilitis</td></tr>
+  <tr><td>11</td><td>P11</td><td>Maloklusi</td></tr>
+  <tr><td>12</td><td>P12</td><td>Persistensi Gigi Sulung</td></tr>
+  <tr><td>13</td><td>P13</td><td>Gigi Sensitif</td></tr>
+  <tr><td>14</td><td>P14</td><td>Glositis</td></tr>
+</table>
+
+<h3>4.2.2 Tabel Gejala (representatif)</h3>
+<table>
+  <tr><th>Kode</th><th>Gejala</th><th>Tipe</th><th>Bobot</th></tr>
+  <tr><td>G01</td><td>Luka oval/bulat putih/kuning dgn tepi merah</td><td>mayor</td><td>1.5</td></tr>
+  <tr><td>G06</td><td>Bercak merah/putih dalam mulut</td><td>mayor</td><td>1.5</td></tr>
+  <tr><td>G15</td><td>Gigi goyang</td><td>minor</td><td>1.0</td></tr>
+  <tr><td>G18</td><td>Gigi terasa nyeri/ngilu/sensitif</td><td>minor</td><td>1.0</td></tr>
+  <tr><td>G19</td><td>Gigi terasa sakit/berdenyut</td><td>minor</td><td>1.0</td></tr>
+  <tr><td>G23</td><td>Gusi mudah berdarah</td><td>minor</td><td>1.0</td></tr>
+  <tr><td>G24</td><td>Gusi tampak merah &amp; bengkak</td><td>minor</td><td>1.0</td></tr>
+  <tr><td>G31</td><td>Luka nyeri saat tersentuh</td><td>mayor</td><td>1.5</td></tr>
+  <tr><td>G42</td><td>Terdapat lubang pada gigi</td><td>mayor</td><td>1.5</td></tr>
+  <tr><td>G43</td><td>Luka melepuh di sekitar bibir</td><td>mayor</td><td>1.5</td></tr>
+  <tr><td>G44</td><td>Nanah antara gigi &amp; gusi</td><td>mayor</td><td>1.5</td></tr>
+  <tr><td>…</td><td colspan="3">Total 47 gejala (G01–G47)</td></tr>
+</table>
+
+<h3>4.2.3 Tabel Aturan (Rule Base)</h3>
+<table>
+  <tr><th>Rule</th><th>Penyakit</th><th>Gejala (kode)</th><th>Mayor</th></tr>
+  <tr><td>R001–R004</td><td>Stomatitis (P01)</td><td>G01+G31+G45, G01+G40, G01+G33, G01+G31+G12</td><td>G01,G31</td></tr>
+  <tr><td>R005–R008</td><td>Abses (P02)</td><td>G04+G44+G45, G11+G19+G45, G02+G19+G44, G03+G11+G19</td><td>G44</td></tr>
+  <tr><td>R009–R012</td><td>Karies (P03)</td><td>G18+G42+G47, G19+G42+G47, G38+G42, G03+G18+G42</td><td>G42</td></tr>
+  <tr><td>R013–R015</td><td>Halitosis (P04)</td><td>G02+G23, G03+G27, G02+G06+G24</td><td>G06</td></tr>
+  <tr><td>R016–R019</td><td>Periodontitis (P05)</td><td>G15+G24+G44, G02+G15+G26, G15+G41, G15+G33</td><td>G44</td></tr>
+  <tr><td>R020–R022</td><td>Gingivitis (P06)</td><td>G23+G24, G22+G24, G24+G25</td><td>-</td></tr>
+  <tr><td>R023–R025</td><td>Kanker Mulut (P07)</td><td>G04+G31, G06+G30, G33+G43</td><td>G31,G06,G43</td></tr>
+  <tr><td>R026–R027</td><td>Abrasi (P08)</td><td>G05+G18, G19+G34</td><td>-</td></tr>
+  <tr><td>R028–R030</td><td>Herpes (P09)</td><td>G12+G43+G45, G29+G43, G30+G43</td><td>G43</td></tr>
+  <tr><td>R031–R033</td><td>Cheilitis (P10)</td><td>G08+G10, G11+G12, G09+G29</td><td>-</td></tr>
+  <tr><td>R034–R036</td><td>Maloklusi (P11)</td><td>G13+G16, G20+G38, G13</td><td>-</td></tr>
+  <tr><td>R037–R039</td><td>Persistensi (P12)</td><td>G17, G17+G21, G17+G21</td><td>-</td></tr>
+  <tr><td>R040–R042</td><td>Gigi Sensitif (P13)</td><td>G03+G18+G47, G07+G08+G18, G19+G41</td><td>-</td></tr>
+  <tr><td>R043–R045</td><td>Glositis (P14)</td><td>G28+G30+G35, G12+G35, G30+G35</td><td>-</td></tr>
+</table>
+
+<h3>4.2.4 Contoh Perhitungan</h3>
+<p><strong>R006 (Abses Gigi):</strong> G011 (w1.0) + G019 (w1.0) + G045 (w1.0), total=3.0. Jika
+pengguna memilih G011 dan G019 → matchedWeight=2.0 → 66,7%. Rule 3 gejala butuh ≥55% dan
+matchedCount ≥2 → <strong>terpenuhi</strong> → Abses Gigi (P02).</p>
+
+<h2>4.3 Pengujian Sistem</h2>
+<table>
+  <tr><th>No</th><th>Skenario Gejala</th><th>Hasil Sistem</th><th>Pakar</th><th>Ket.</th></tr>
+  <tr><td>1</td><td>G01, G31, G45</td><td>Stomatitis (P01)</td><td>Sesuai</td><td>Valid</td></tr>
+  <tr><td>2</td><td>G42, G18, G47</td><td>Karies (P03)</td><td>Sesuai</td><td>Valid</td></tr>
+  <tr><td>3</td><td>G11, G19, G45</td><td>Abses (P02)</td><td>Sesuai</td><td>Valid</td></tr>
+  <tr><td>4</td><td>G23, G24</td><td>Gingivitis (P06)</td><td>Sesuai</td><td>Valid</td></tr>
+  <tr><td>5</td><td>G15, G24, G44</td><td>Periodontitis (P05)</td><td>Sesuai</td><td>Valid</td></tr>
+</table>
+
+<h2>4.4 Pemodelan Perangkat Lunak (UML)</h2>
+<h3>4.4.1 Use Case</h3>
+<pre>
+Pengunjung : Diagnosis, Pilih Gejala, Lihat Hasil, Feedback, Edukasi, Login
+Admin      : Dashboard, CRUD Pasien/Gejala/Aturan/Penyakit, Antrian, Laporan, Logout
+Include    : Diagnosis -> Forward Chaining Engine; Laporan -> Export
+Extend     : Diagnosis -> Feedback</pre>
+<h3>4.4.2 Activity — Diagnosis</h3>
+<pre>
+[Buka Web] -> [Menu Diagnosis] -> [Pilih gejala+anamnesis] -> [Mulai Diagnosis]
+ -> [ExpertEngine.diagnose()] -> [Tampil Hasil] -> ([Cetak]|[Ulang]|[Feedback])</pre>
+<h3>4.4.3 Sequence — Diagnosis</h3>
+<pre>
+User -> diagnose.php : POST gejala
+diagnose.php -> ExpertEngine : diagnose(ids)
+ExpertEngine -> DB : loadKnowledgeBase()
+ExpertEngine -> DB : INSERT diagnosis_results
+DB --> User : hasil diagnosis</pre>
+
+<h2>4.5 Rancangan Layar (Tampilan Aplikasi Aktual)</h2>
+<p>Berikut tangkapan layar (screenshot) dari aplikasi KPRJ yang sedang berjalan.</p>
+
+<h3>4.5.1 Beranda (Publik)</h3>
+<img src="assets/ss_beranda.png" alt="Beranda KPRJ" style="width:100%;max-width:760px;border:1px solid #dee2e6;border-radius:8px;margin:8px 0">
+<p>Catatan: pada Beranda terdapat teks statis "8+ penyakit, 20+ gejala, 11+ rules" (bagian
+hero/pemasaran). Angka tersebut placeholder tampilan; basis data sesungguhnya 14 penyakit,
+47 gejala, 45 aturan.</p>
+
+<h3>4.5.2 Edukasi Penyakit (Grid 14 Penyakit)</h3>
+<img src="assets/ss_edukasi.png" alt="Edukasi Penyakit" style="width:100%;max-width:760px;border:1px solid #dee2e6;border-radius:8px;margin:8px 0">
+
+<h3>4.5.3 Dashboard Admin</h3>
+<img src="assets/ss_dashboard.png" alt="Dashboard Admin" style="width:100%;max-width:760px;border:1px solid #dee2e6;border-radius:8px;margin:8px 0">
+
+<h3>4.5.4 Manajemen Aturan (Rules)</h3>
+<img src="assets/ss_rules.png" alt="Manajemen Aturan" style="width:100%;max-width:760px;border:1px solid #dee2e6;border-radius:8px;margin:8px 0">
+
+<table>
+  <tr><th>Halaman</th><th>Keterangan</th></tr>
+  <tr><td>Beranda</td><td>Publik, tanpa login. Menu: Mulai Diagnosis, Edukasi, Dashboard.</td></tr>
+  <tr><td>Diagnosa</td><td>Form pilih gejala (min 2) + anamnesis.</td></tr>
+  <tr><td>Hasil</td><td>Diagnosis utama, %, deskripsi, solusi, pencegahan, aturan, banding, feedback.</td></tr>
+  <tr><td>Edukasi</td><td>Grid 14 penyakit, detail lengkap.</td></tr>
+  <tr><td>Dashboard Admin</td><td>Statistik pasien, diagnosis, antrian, pending, penyakit, gejala, aturan + grafik.</td></tr>
+  <tr><td>Manajemen</td><td>Pasien, Gejala, Aturan, Penyakit, Antrian, Diagnosis, Laporan, Users (CRUD).</td></tr>
+</table>
+</div>
+
+<!-- BAB V -->
+<div class="page" id="b5">
+<h1 class="judul-bab">BAB V<br>SIMPULAN DAN SARAN</h1>
+<h2>5.1 Simpulan</h2>
+<ol>
+  <li>Aplikasi <strong>DentalExpert</strong> diagnosis penyakit gigi &amp; mulut berbasis web
+      berhasil dibangun dengan metode Forward Chaining.</li>
+  <li>Basis pengetahuan: <strong>14 penyakit</strong> (P01–P14), <strong>47 gejala</strong>
+      (G01–G47), <strong>45 aturan</strong> (R001–R045) pada MySQL (<code>klinik_gigi</code>).</li>
+  <li>Inferensi menggunakan <em>weighted partial matching</em> (gejala mayor wajib, threshold
+      adaptif 70%/55%) → menghasilkan diagnosis utama &amp; banding akurat.</li>
+  <li>Pengujian menunjukkan kesesuaian diagnosis sistem dengan pakar.</li>
+  <li>Tersedia antarmuka publik (diagnosis &amp; edukasi) dan panel admin (manajemen pasien,
+      gejala, aturan, penyakit, antrian, laporan).</li>
+</ol>
+<h2>5.2 Saran</h2>
+<ol>
+  <li>Perluas basis pengetahuan &amp; validasi pakar secara berkala.</li>
+  <li>Tambahkan backward chaining sebagai pelengkap.</li>
+  <li>Kembangkan ke platform mobile (Android/iOS).</li>
+  <li>Integrasikan resep/rujukan obat dengan Apotek Nabilah.</li>
+  <li>Tambahkan riwayat diagnosis per pasien.</li>
+</ol>
+</div>
+
+</body>
+</html>

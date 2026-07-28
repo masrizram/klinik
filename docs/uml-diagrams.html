@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagram UML - KPRJ DentalExpert</title>
+<style>
+  :root{--ink:#1f2d3d;--line:#475569;--actor:#7048e8;--sys:#0d6efd;--box:#e7f1ff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#f8fafc;line-height:1.5}
+  .wrap{max-width:1000px;margin:0 auto;padding:30px 20px 60px}
+  h1{text-align:center;color:#0b5ed7}
+  .card{background:#fff;border:1px solid #e3e8ef;border-radius:12px;padding:18px;margin:22px 0;box-shadow:0 1px 3px rgba(16,24,40,.06)}
+  .card h2{margin:0 0 12px;color:#0b5ed7;font-size:1.05rem}
+  svg{width:100%;height:auto;display:block}
+  .cap{text-align:center;color:#6c757d;font-size:13px;margin-top:8px}
+  .note{background:#fff8e6;border-left:4px solid #fd7e14;padding:10px 14px;border-radius:8px;font-size:13px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Diagram UML — DentalExpert (KPRJ)</h1>
+<p class="cap">Bab IV · Pemodelan Perangkat Lunak. Semua diagram diambil dari struktur modul aktual aplikasi.</p>
+
+<!-- USE CASE -->
+<div class="card">
+  <h2>Gambar 4.2 — Use Case Diagram</h2>
+  <svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="13">
+    <rect x="20" y="20" width="720" height="320" fill="none" stroke="#94a3b8" stroke-width="1.5" rx="10"/>
+    <text x="380" y="44" text-anchor="middle" font-weight="bold" fill="#0b5ed7">Sistem Pakar Diagnosis Penyakit Gigi &amp; Mulut</text>
+    <!-- Pengunjung -->
+    <circle cx="120" cy="100" r="14" fill="#7048e8"/>
+    <text x="120" y="92" text-anchor="middle" fill="#7048e8" font-size="11">✓</text>
+    <text x="120" y="130" text-anchor="middle" font-weight="bold">Pengunjung</text>
+    <text x="120" y="146" text-anchor="middle" font-size="11">(Guest)</text>
+    <!-- Admin -->
+    <circle cx="120" cy="270" cyx="270" r="14" fill="#7048e8"/>
+    <text x="120" y="262" text-anchor="middle" fill="#7048e8" font-size="11">✓</text>
+    <text x="120" y="300" text-anchor="middle" font-weight="bold">Admin/Dokter</text>
+    <!-- use cases guest -->
+    <ellipse cx="420" cy="80" rx="78" ry="26" fill="#e7f1ff" stroke="#0d6efd"/>
+    <text x="420" y="84" text-anchor="middle">Diagnosis Penyakit</text>
+    <ellipse cx="420" cy="140" rx="62" ry="24" fill="#e7f1ff" stroke="#0d6efd"/>
+    <text x="420" y="144" text-anchor="middle">Edukasi</text>
+    <ellipse cx="560" cy="140" rx="66" ry="24" fill="#e7f1ff" stroke="#0d6efd"/>
+    <text x="560" y="144" text-anchor="middle">Login Admin</text>
+    <ellipse cx="420" cy="205" rx="70" ry="24" fill="#e7f1ff" stroke="#0d6efd"/>
+    <text x="420" y="209" text-anchor="middle">Beri Feedback</text>
+    <!-- admin use cases -->
+    <ellipse cx="500" cy="270" rx="84" ry="24" fill="#e7f1ff" stroke="#0d6efd"/>
+    <text x="500" y="274" text-anchor="middle">CRUD Pasien/Gejala/</text>
+    <text x="500" y="285" text-anchor="middle">Aturan/Penyakit</text>
+    <ellipse cx="660" cy="225" rx="62" ry="24" fill="#e7f1ff" stroke="#0d6efd"/>
+    <text x="660" y="229" text-anchor="middle">Antrian</text>
+    <ellipse cx="660" cy="285" rx="62" ry="24" fill="#e7f1ff" stroke="#0d6efd"/>
+    <text x="660" y="289" text-anchor="middle">Laporan</text>
+    <!-- relations -->
+    <line x1="134" y1="105" x2="342" y2="82" stroke="#475569"/>
+    <line x1="134" y1="120" x2="358" y2="135" stroke="#475569"/>
+    <line x1="200" y1="120" x2="494" y2="140" stroke="#475569"/>
+    <line x1="134" y1="142" x2="350" y2="202" stroke="#475569"/>
+    <line x1="134" y1="258" x2="416" y2="268" stroke="#475569"/>
+    <line x1="200" y1="270" x2="598" y2="240" stroke="#475569"/>
+    <line x1="200" y1="280" x2="598" y2="282" stroke="#475569"/>
+    <!-- include -->
+    <line x1="420" y1="106" x2="420" y2="181" stroke="#16a34a" stroke-dasharray="4"/>
+    <text x="428" y="150" fill="#16a34a" font-size="11">&lt;&lt;include&gt;&gt; FC Engine</text>
+  </svg>
+  <p class="cap">Sumber: modules/expert/* dan modules/admin/* (divalidasi dari aplikasi).</p>
+</div>
+
+<!-- CLASS -->
+<div class="card">
+  <h2>Gambar 4.3 — Class Diagram (Ringkas)</h2>
+  <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="12">
+    <g stroke="#0d6efd" fill="#fff">
+      <rect x="30" y="40" width="150" height="80" rx="6"/>
+      <rect x="270" y="20" width="150" height="100" rx="6"/>
+      <rect x="510" y="40" width="150" height="80" rx="6"/>
+      <rect x="270" y="160" width="150" height="70" rx="6"/>
+    </g>
+    <g font-weight="bold" fill="#0b5ed7" text-anchor="middle">
+      <text x="105" y="60">User</text>
+      <text x="345" y="40">Diagnosis</text>
+      <text x="585" y="60">Penyakit</text>
+      <text x="345" y="180">Gejala</text>
+    </g>
+    <g fill="#334155" font-size="10.5" text-anchor="middle">
+      <text x="105" y="80">+ nama, usia</text>
+      <text x="105" y="96">+ read(), insert()</text>
+      <text x="345" y="60">+ gejala[], anamnesis</text>
+      <text x="345" y="76">+ diagnose()</text>
+      <text x="345" y="92">+ hasil, persen</text>
+      <text x="585" y="80">+ kode, nama, solusi</text>
+      <text x="345" y="198">+ kode, nama, tipe</text>
+    </g>
+    <g stroke="#94a3b8" fill="none">
+      <line x1="180" y1="80" x2="270" y2="60"/>
+      <line x1="420" y1="90" x2="510" y2="80"/>
+      <line x1="345" y1="160" x2="345" y2="120"/>
+    </g>
+    <text x="225" y="70" font-size="10" fill="#6c757d">1</text>
+    <text x="465" y="86" font-size="10" fill="#6c757d">1..*</text>
+    <text x="360" y="145" font-size="10" fill="#6c757d">1..*</text>
+  </svg>
+  <p class="cap">Sumber: struktur tabel klinik_gigi (users, diagnosis_results, diseases, symptoms, rules).</p>
+</div>
+
+<!-- ACTIVITY -->
+<div class="card">
+  <h2>Gambar 4.4 — Activity Diagram: Diagnosis</h2>
+  <svg viewBox="0 0 420 470" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="12.5">
+    <g fill="#0d6efd">
+      <circle cx="210" cy="28" r="10"/>
+      <circle cx="210" cy="452" r="10"/>
+    </g>
+    <rect x="120" y="55" width="180" height="34" rx="6" fill="#e7f1ff" stroke="#0d6efd"/>
+    <text x="210" y="77" text-anchor="middle">Buka Aplikasi / Web</text>
+    <rect x="120" y="110" width="180" height="34" rx="6" fill="#e7f1ff" stroke="#0d6efd"/>
+    <text x="210" y="132" text-anchor="middle">Pilih menu Diagnosis</text>
+    <rect x="120" y="165" width="180" height="44" rx="6" fill="#e7f1ff" stroke="#0d6efd"/>
+    <text x="210" y="183" text-anchor="middle">Isi data &amp; pilih gejala</text>
+    <text x="210" y="200" text-anchor="middle">(min 2) + anamnesis</text>
+    <rect x="120" y="232" width="180" height="34" rx="6" fill="#e7f1ff" stroke="#0d6efd"/>
+    <text x="210" y="254" text-anchor="middle">Klik "Mulai Diagnosis"</text>
+    <rect x="120" y="287" width="180" height="34" rx="6" fill="#fff3cd" stroke="#fd7e14"/>
+    <text x="210" y="309" text-anchor="middle">ExpertEngine.diagnose()</text>
+    <rect x="120" y="342" width="180" height="34" rx="6" fill="#e7f1ff" stroke="#0d6efd"/>
+    <text x="210" y="364" text-anchor="middle">Tampilkan Hasil</text>
+    <!-- decision -->
+    <polygon points="210,396 250,418 210,440 170,418" fill="#fff3cd" stroke="#fd7e14"/>
+    <text x="262" y="422" font-size="11" fill="#fd7e14">Valid?</text>
+    <g stroke="#475569" fill="none">
+      <line x1="210" y1="65" x2="210" y2="110"/>
+      <line x1="210" y1="144" x2="210" y2="165"/>
+      <line x1="210" y1="209" x2="210" y2="232"/>
+      <line x1="210" y1="266" x2="210" y2="287"/>
+      <line x1="210" y1="321" x2="210" y2="342"/>
+      <line x1="210" y1="376" x2="210" y2="396"/>
+    </g>
+    <line x1="210" y1="440" x2="210" y2="452" stroke="#475569"/>
+    <line x1="250" y1="418" x2="330" y2="418" stroke="#dc2626"/>
+    <text x="338" y="422" font-size="11" fill="#dc2626">Ulangi pilih gejala</text>
+  </svg>
+  <p class="cap">Sumber: alur modules/expert/diagnose.php → ExpertEngine.diagnose().</p>
+</div>
+
+<!-- SEQUENCE -->
+<div class="card">
+  <h2>Gambar 4.5 — Sequence Diagram: Diagnosis</h2>
+  <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="12">
+    <!-- lifelines -->
+    <g stroke="#0d6efd" stroke-width="1.5">
+      <line x1="80" y1="40" x2="80" y2="340"/>
+      <line x1="240" y1="40" x2="240" y2="340"/>
+      <line x1="400" y1="40" x2="400" y2="340"/>
+      <line x1="510" y1="40" x2="510" y2="340"/>
+    </g>
+    <g fill="#0b5ed7" text-anchor="middle" font-weight="bold">
+      <text x="80" y="32">User</text>
+      <text x="240" y="32">diagnose.php</text>
+      <text x="400" y="32">ExpertEngine</text>
+      <text x="510" y="32">Database</text>
+    </g>
+    <g stroke="#475569" fill="none">
+      <line x1="80" y1="60" x2="240" y2="60"/><polygon points="240,60 232,56 232,64" fill="#475569"/>
+      <line x1="240" y1="95" x2="400" y2="95"/><polygon points="400,95 392,91 392,99" fill="#475569"/>
+      <line x1="400" y1="130" x2="510" y2="130"/><polygon points="510,130 502,126 502,134" fill="#475569"/>
+      <line x1="510" y1="160" x2="400" y2="160"/><polygon points="400,160 408,156 408,164" fill="#475569"/>
+      <line x1="400" y1="195" x2="240" y2="195"/><polygon points="240,195 248,191 248,199" fill="#475569"/>
+      <line x1="400" y1="230" x2="510" y2="230"/><polygon points="510,230 502,226 502,234" fill="#475569"/>
+      <line x1="510" y1="260" x2="400" y2="260"/><polygon points="400,260 408,256 408,264" fill="#475569"/>
+      <line x1="240" y1="295" x2="80" y2="295"/><polygon points="80,295 88,291 88,299" fill="#475569"/>
+    </g>
+    <g fill="#334155" font-size="11.5">
+      <text x="160" y="54">1: POST gejala + anamnesis</text>
+      <text x="320" y="89">2: diagnose(ids, anamnesis)</text>
+      <text x="455" y="124">3: loadKnowledgeBase()</text>
+      <text x="455" y="154">4: rules, symptoms, diseases</text>
+      <text x="320" y="189">5: hasil (array diagnosis)</text>
+      <text x="455" y="224">6: INSERT diagnosis_results</text>
+      <text x="455" y="254">7: OK</text>
+      <text x="160" y="289">8: tampilkan hasil diagnosis</text>
+    </g>
+    <rect x="60" y="320" width="40" height="14" fill="#fff"/>
+  </svg>
+  <p class="cap">Sumber: ExpertEngine.php (loadKnowledgeBase, diagnose, simpan diagnosis_results).</p>
+  <div class="note">Catatan validasi: alur di atas sesuai kode aktual. Pada aplikasi, diagnosis publik
+  tidak wajib login; data hasil disimpan ke tabel <code>diagnosis_results</code> dengan status
+  <em>pending/approved</em> yang dapat disetujui dokter di panel admin.</div>
+</div>
+
+</div>
+</body>
+</html>

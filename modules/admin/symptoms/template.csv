@@ -1,0 +1,4 @@
+symptom_code,symptom_name,description,symptom_type,weight,category,is_active
+G48,Benih gigi abnormal,Pertumbuhan gigi yang tumbuh di posisi yang tidak normal,minor,1,gigi,1
+G49,Luka melepuh di sekitar bibir,Kenotakan berisi cairan di sekitar mulut atau bibir,major,1.5,umum,1
+G50,Gigi sensitif terhadap panas,Nyeri gigi saat terpapar suhu panas,minor,1,gigi,1

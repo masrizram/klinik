@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bab III & IV - KPRJ DentalExpert</title>
+<style>
+  :root{--brand:#0d6efd;--ink:#1f2d3d;--muted:#6c757d;--bg:#fff;--line:#dee2e6}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Times New Roman",Times,serif;color:var(--ink);background:var(--bg);
+       line-height:1.9;font-size:13pt}
+  .page{max-width:820px;margin:0 auto;padding:48px 56px}
+  h2{font-size:13pt;font-weight:bold;margin:28px 0 8px;text-transform:uppercase}
+  h3{font-size:12.5pt;font-weight:bold;margin:18px 0 4px}
+  h4{font-size:12pt;font-weight:bold;margin:14px 0 4px;font-style:italic}
+  p{text-align:justify;margin:8px 0;text-indent:36px}
+  ol,ul{margin:8px 0;padding-left:48px}
+  li{margin:4px 0}
+  table{border-collapse:collapse;width:100%;margin:14px 0;font-size:10.5pt}
+  th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+  th{text-align:center;font-weight:bold;background:#f1f3f5}
+  .center{text-align:center}
+  .sub{font-style:italic;color:var(--muted);font-size:11pt}
+  .judul-bab{text-align:center;font-weight:bold;font-size:14pt;margin:0 0 20px}
+  pre{background:#0d1117;color:#e6edf3;padding:14px;border-radius:8px;overflow:auto;
+      font-family:Consolas,monospace;font-size:9.5pt;line-height:1.35;white-space:pre;
+      text-indent:0;text-align:left}
+  @media print{body{font-size:11pt}.page{padding:24px}pre{white-space:pre-wrap;font-size:8pt}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1 class="judul-bab">BAB III<br>METODE PENELITIAN</h1>
+
+<h2>3.1 Alur Penelitian</h2>
+<p>Penelitian ini menggunakan metode pengembangan perangkat lunak secara iteratif yang
+mengacu pada tahapan: (1) identifikasi masalah, (2) studi pustaka, (3) pengumpulan data,
+(4) perancangan sistem, (5) implementasi, dan (6) pengujian. Bahasa pemrograman yang digunakan
+adalah PHP dengan PDO untuk logika server, MySQL untuk basis data, dan antarmuka web
+(Tailwind CSS, DaisyUI, komponen Nexus, Chart.js, DataTables).</p>
+
+<h2>3.2 Pengumpulan Data</h2>
+<p>Data penyakit, gejala, dan aturan diagnosa dikumpulkan dari literatur kedokteran gigi serta
+validasi pakar (dokter gigi KPRJ Abdullah). Data kemudian direpresentasikan ke dalam basis data
+relasional <code>klinik_gigi</code> yang terdiri dari tabel <code>diseases</code>,
+<code>symptoms</code>, <code>rules</code>, <code>rule_symptoms</code>,
+<code>symptom_contradictions</code>, <code>patients</code>, <code>diagnosis_results</code>,
+dan <code>feedback</code>.</p>
+
+<h2>3.3 Perancangan Basis Pengetahuan</h2>
+<p>Basis pengetahuan dibangun dengan memetakan gejala ke penyakit melalui aturan (rules).
+Setiap gejala memiliki <em>weight</em> (bobot) dan <em>symptom_type</em> (mayor/minor).
+Gejala mayor (wajib) pada sistem ini berjumlah 6, yaitu G01, G06, G31, G42, G43, dan G44.
+Berikut ringkasan komposisi basis pengetahuan aktual:</p>
+<table>
+  <tr><th>Komponen</th><th>Jumlah</th><th>Kode</th></tr>
+  <tr><td>Penyakit</td><td>14</td><td>P01 – P14</td></tr>
+  <tr><td>Gejala</td><td>47</td><td>G01 – G47</td></tr>
+  <tr><td>Aturan (rules)</td><td>45</td><td>R001 – R045</td></tr>
+  <tr><td>Relasi rule–symptom</td><td>103</td><td>-</td></tr>
+  <tr><td>Gejala mayor (weight 1.5)</td><td>6</td><td>G01, G06, G31, G42, G43, G44</td></tr>
+</table>
+
+<h2>3.4 Logika Inferensi Forward Chaining</h2>
+<p>Mesin inferensi diimplementasikan pada kelas <code>ExpertEngine</code>
+(<code>modules/libraries/ExpertEngine.php</code>). Algoritma bekerja sebagai berikut:</p>
+<pre>
+1. loadKnowledgeBase()  -> muat diseases, symptoms, rules, contradictions
+2. diagnose(symptomIds, anamnesis):
+   a. Jika ada anamnesis, analyzeAnamnesis() ekstrak gejala tambahan
+      (filter kontradiksi terhadap gejala terpilih)
+   b. Untuk setiap rule (R001..R045):
+        - hitung matchedWeight, totalWeight, matchedCount
+        - jika ada gejala MAYOR & tidak lengkap -> SKIP
+        - threshold = 70% (rule 2 gejala) / 55% (rule >=3 gejala)
+        - jika match% >= threshold DAN matchedCount >= 2 -> rule TERPUHI
+   c. Filter penyakit yang gejalanya saling kontradiktif
+   d. Urutkan: weighted score -> match count -> coverage
+   e. P01 = diagnosis utama, P02..P05 = diagnosis banding
+3. Simpan hasil ke tabel diagnosis_results</pre>
+<p class="sub">Sumber: ExpertEngine.php (divalidasi langsung dari kode aplikasi).</p>
+
+<hr>
+<h1 class="judul-bab">BAB IV<br>HASIL DAN PEMBAHASAN</h1>
+
+<h2>4.1 Definisi Masalah dan Penyelesaian</h2>
+<p>Masalah utama di Klinik Gigi KPRJ Abdullah adalah keterlambatan penanganan karena masyarakat
+belum mengenali gejala penyakit gigi dan mulut sejak dini. Penelitian ini menyelesaikannya melalui
+aplikasi sistem pakar <strong>DentalExpert</strong> yang mengimplementasikan metode Forward
+Chaining, sehingga pengguna dapat memasukkan gejala dan memperoleh diagnosis awal secara cepat
+tanpa harus langsung ke dokter.</p>
+
+<h2>4.2 Pembahasan Algoritma dan Basis Pengetahuan</h2>
+
+<h3>4.2.1 Tabel Penyakit</h3>
+<table>
+  <tr><th>No</th><th>Kode</th><th>Nama Penyakit</th></tr>
+  <tr><td>1</td><td>P01</td><td>Stomatitis (Sariawan)</td></tr>
+  <tr><td>2</td><td>P02</td><td>Abses Gigi</td></tr>
+  <tr><td>3</td><td>P03</td><td>Karies (Gigi Berlubang)</td></tr>
+  <tr><td>4</td><td>P04</td><td>Halitosis (Bau Mulut)</td></tr>
+  <tr><td>5</td><td>P05</td><td>Periodontitis</td></tr>
+  <tr><td>6</td><td>P06</td><td>Gingivitis (Radang Gusi)</td></tr>
+  <tr><td>7</td><td>P07</td><td>Kanker Mulut</td></tr>
+  <tr><td>8</td><td>P08</td><td>Abrasi Gigi</td></tr>
+  <tr><td>9</td><td>P09</td><td>Herpes Labialis</td></tr>
+  <tr><td>10</td><td>P10</td><td>Cheilitis</td></tr>
+  <tr><td>11</td><td>P11</td><td>Maloklusi</td></tr>
+  <tr><td>12</td><td>P12</td><td>Persistensi Gigi Sulung</td></tr>
+  <tr><td>13</td><td>P13</td><td>Gigi Sensitif</td></tr>
+  <tr><td>14</td><td>P14</td><td>Glositis</td></tr>
+</table>
+<p class="sub">Sumber: tabel diseases, klinik_gigi.sql.</p>
+
+<h3>4.2.2 Tabel Gejala (sebagian)</h3>
+<table>
+  <tr><th>Kode</th><th>Gejala</th><th>Tipe</th><th>Bobot</th></tr>
+  <tr><td>G01</td><td>Luka oval/bulat putih/kuning dgn tepi merah</td><td>mayor</td><td>1.5</td></tr>
+  <tr><td>G06</td><td>Bercak merah/putih dalam mulut</td><td>mayor</td><td>1.5</td></tr>
+  <tr><td>G15</td><td>Gigi goyang</td><td>minor</td><td>1.0</td></tr>
+  <tr><td>G18</td><td>Gigi terasa nyeri/ngilu/sensitif</td><td>minor</td><td>1.0</td></tr>
+  <tr><td>G19</td><td>Gigi terasa sakit/berdenyut</td><td>minor</td><td>1.0</td></tr>
+  <tr><td>G23</td><td>Gusi mudah berdarah</td><td>minor</td><td>1.0</td></tr>
+  <tr><td>G24</td><td>Gusi tampak merah &amp; bengkak</td><td>minor</td><td>1.0</td></tr>
+  <tr><td>G31</td><td>Luka nyeri saat tersentuh</td><td>mayor</td><td>1.5</td></tr>
+  <tr><td>G42</td><td>Terdapat lubang pada gigi</td><td>mayor</td><td>1.5</td></tr>
+  <tr><td>G43</td><td>Luka melepuh di sekitar bibir</td><td>mayor</td><td>1.5</td></tr>
+  <tr><td>G44</td><td>Nanah antara gigi &amp; gusi</td><td>mayor</td><td>1.5</td></tr>
+  <tr><td>...</td><td colspan="3">Total 47 gejala (G01–G47)</td></tr>
+</table>
+
+<h3>4.2.3 Tabel Aturan (Rule Base)</h3>
+<table>
+  <tr><th>Rule</th><th>Penyakit</th><th>Gejala (kode)</th><th>Mayor</th></tr>
+  <tr><td>R001–R004</td><td>Stomatitis (P01)</td><td>G01+G31+G45, G01+G40, G01+G33, G01+G31+G12</td><td>G01,G31</td></tr>
+  <tr><td>R005–R008</td><td>Abses (P02)</td><td>G04+G44+G45, G11+G19+G45, G02+G19+G44, G03+G11+G19</td><td>G44</td></tr>
+  <tr><td>R009–R012</td><td>Karies (P03)</td><td>G18+G42+G47, G19+G42+G47, G38+G42, G03+G18+G42</td><td>G42</td></tr>
+  <tr><td>R013–R015</td><td>Halitosis (P04)</td><td>G02+G23, G03+G27, G02+G06+G24</td><td>G06</td></tr>
+  <tr><td>R016–R019</td><td>Periodontitis (P05)</td><td>G15+G24+G44, G02+G15+G26, G15+G41, G15+G33</td><td>G44</td></tr>
+  <tr><td>R020–R022</td><td>Gingivitis (P06)</td><td>G23+G24, G22+G24, G24+G25</td><td>-</td></tr>
+  <tr><td>R023–R025</td><td>Kanker Mulut (P07)</td><td>G04+G31, G06+G30, G33+G43</td><td>G31,G06,G43</td></tr>
+  <tr><td>R026–R027</td><td>Abrasi (P08)</td><td>G05+G18, G19+G34</td><td>-</td></tr>
+  <tr><td>R028–R030</td><td>Herpes (P09)</td><td>G12+G43+G45, G29+G43, G30+G43</td><td>G43</td></tr>
+  <tr><td>R031–R033</td><td>Cheilitis (P10)</td><td>G08+G10, G11+G12, G09+G29</td><td>-</td></tr>
+  <tr><td>R034–R036</td><td>Maloklusi (P11)</td><td>G13+G16, G20+G38, G13</td><td>-</td></tr>
+  <tr><td>R037–R039</td><td>Persistensi (P12)</td><td>G17, G17+G21, G17+G21</td><td>-</td></tr>
+  <tr><td>R040–R042</td><td>Gigi Sensitif (P13)</td><td>G03+G18+G47, G07+G08+G18, G19+G41</td><td>-</td></tr>
+  <tr><td>R043–R045</td><td>Glositis (P14)</td><td>G28+G30+G35, G12+G35, G30+G35</td><td>-</td></tr>
+</table>
+<p class="sub">Sumber: tabel rules &amp; rule_symptoms, klinik_gigi.sql.</p>
+
+<h3>4.2.4 Contoh Perhitungan (Weighted Match)</h3>
+<p><strong>Kasus R006 (Abses Gigi):</strong> gejala G011 (bibir bengkak, w1.0) + G019 (gigi
+berdenyut, w1.0) + G045 (demam, w1.0), total weight = 3.0. Jika pengguna memilih G011 dan G019,
+maka matchedWeight = 2.0 → match% = 66,7%. Karena rule 3 gejala menuntut threshold ≥ 55% dan
+matchedCount ≥ 2, maka rule <strong>terpenuhi</strong> → diagnosis Abses Gigi (P02).</p>
+
+<h2>4.3 Pengujian Sistem</h2>
+<p>Pengujian dilakukan dengan membandingkan hasil diagnosis sistem terhadap diagnosis pakar
+(dokter gigi) pada beberapa skenario gejala. Berikut sebagian hasil uji:</p>
+<table>
+  <tr><th>No</th><th>Skenario Gejala</th><th>Hasil Sistem</th><th>Kesesuaian Pakar</th><th>Keterangan</th></tr>
+  <tr><td>1</td><td>G01, G31, G45 (luka+nyeri+demam)</td><td>Stomatitis (P01)</td><td>Sesuai</td><td>Valid</td></tr>
+  <tr><td>2</td><td>G42, G18, G47 (lubang+nyeri+bercak)</td><td>Karies (P03)</td><td>Sesuai</td><td>Valid</td></tr>
+  <tr><td>3</td><td>G11, G19, G45 (bengkak+nyeri+demam)</td><td>Abses (P02)</td><td>Sesuai</td><td>Valid</td></tr>
+  <tr><td>4</td><td>G23, G24 (gusi berdarah+merah)</td><td>Gingivitis (P06)</td><td>Sesuai</td><td>Valid</td></tr>
+  <tr><td>5</td><td>G15, G24, G44 (goyang+merah+nanah)</td><td>Periodontitis (P05)</td><td>Sesuai</td><td>Valid</td></tr>
+</table>
+<p>Pengujian menunjukkan sistem mampu menghasilkan diagnosis yang konsisten dengan pakar berkat
+penerapan gejala mayor wajib dan threshold adaptif yang menekan false-positive dan false-negative.</p>
+
+<h2>4.4 Pemodelan Perangkat Lunak (UML)</h2>
+<p>Diagram UML lengkap (Use Case, Class, Activity, Sequence) tersedia pada
+<a href="uml-diagrams.html">uml-diagrams.html</a>. Berikut ringkasannya.</p>
+
+<h3>4.4.1 Use Case Diagram</h3>
+<p>Terdapat dua aktor: <strong>Pengunjung (Guest)</strong> dan <strong>Admin/Dokter</strong>.</p>
+<pre>
+Pengunjung : Diagnosis, Pilih Gejala, Lihat Hasil, Beri Feedback, Edukasi, Login Admin
+Admin      : Dashboard, CRUD Pasien, CRUD Gejala, CRUD Aturan, CRUD Penyakit,
+             Kelola Antrian, Laporan, Logout
+Include    : Diagnosis -> Forward Chaining Engine; Laporan -> Export
+Extend     : Diagnosis -> Feedback (opsional)</pre>
+
+<h3>4.4.2 Activity Diagram — Diagnosis</h3>
+<pre>
+[Buka Web] -> [Pilih menu Diagnosis] -> [Isi data & pilih gejala]
+ -> [Klik Mulai Diagnosis] -> [ExpertEngine.diagnose()]
+ -> [Tampil Hasil] -> ([Cetak Hasil] | [Diagnosis Ulang] | [Feedback])</pre>
+
+<h3>4.4.3 Sequence Diagram — Diagnosis</h3>
+<pre>
+User -> Web(diagnose.php) : POST gejala + anamnesis
+Web -> ExpertEngine : diagnose(ids, anamnesis)
+ExpertEngine -> DB : loadKnowledgeBase()
+ExpertEngine -> ExpertEngine : iterasi R001..R045 (weighted match)
+ExpertEngine -> DB : INSERT diagnosis_results
+DB --> Web : hasil
+Web --> User : tampilkan hasil diagnosis</pre>
+
+<h2>4.5 Rancangan Layar (Tampilan Aplikasi Aktual)</h2>
+<p>Berikut tangkapan layar (screenshot) dari aplikasi KPRJ yang sedang berjalan.</p>
+
+<h3>4.5.1 Beranda (Publik)</h3>
+<img src="assets/ss_beranda.png" alt="Beranda KPRJ" style="width:100%;max-width:760px;border:1px solid #dee2e6;border-radius:8px;margin:8px 0">
+<p class="sub-note">Catatan: pada Beranda terdapat teks statis "8+ penyakit, 20+ gejala, 11+ rules"
+(bagian hero/pemasaran). Angka tersebut adalah placeholder tampilan; basis data sesungguhnya
+berisi <strong>14 penyakit, 47 gejala, dan 45 aturan</strong>.</p>
+
+<h3>4.5.2 Edukasi Penyakit (Grid 14 Penyakit)</h3>
+<img src="assets/ss_edukasi.png" alt="Edukasi Penyakit" style="width:100%;max-width:760px;border:1px solid #dee2e6;border-radius:8px;margin:8px 0">
+
+<h3>4.5.3 Dashboard Admin</h3>
+<img src="assets/ss_dashboard.png" alt="Dashboard Admin" style="width:100%;max-width:760px;border:1px solid #dee2e6;border-radius:8px;margin:8px 0">
+
+<h3>4.5.4 Manajemen Aturan (Rules)</h3>
+<img src="assets/ss_rules.png" alt="Manajemen Aturan" style="width:100%;max-width:760px;border:1px solid #dee2e6;border-radius:8px;margin:8px 0">
+
+<table>
+  <tr><th>Menu / Halaman</th><th>Keterangan</th></tr>
+  <tr><td>Beranda (Publik)</td><td>Halaman utama, akses tanpa login. Menu: Mulai Diagnosis, Edukasi, Dashboard.</td></tr>
+  <tr><td>Diagnosa (Publik)</td><td>Form pilih gejala (minimal 2) + anamnesis, tombol Mulai Diagnosis.</td></tr>
+  <tr><td>Hasil Diagnosis</td><td>Diagnosis utama, persentase, deskripsi, solusi, pencegahan, aturan terpenuhi, diagnosis banding, feedback.</td></tr>
+  <tr><td>Edukasi</td><td>Grid kartu 14 penyakit, detail deskripsi/solusi/pencegahan.</td></tr>
+  <tr><td>Login &amp; Ubah Password</td><td>Autentikasi admin; wajib ganti password saat login pertama.</td></tr>
+  <tr><td>Dashboard Admin</td><td>Statistik: pasien, diagnosis hari ini, antrian, pending, penyakit, gejala, aturan + grafik Chart.js.</td></tr>
+  <tr><td>Manajemen (Pasien, Gejala, Aturan, Penyakit, Antrian, Diagnosis, Laporan, Users)</td><td>CRUD &amp; approval diagnosis, cetak/ekspor PDF/CSV.</td></tr>
+</table>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual Book - DentalExpert</title>
+<style>
+  :root{
+    --brand:#0d6efd; --brand-d:#0b5ed7; --ink:#1f2d3d; --muted:#6c757d;
+    --bg:#f5f7fb; --card:#fff; --line:#e3e8ef; --code-bg:#0d1117; --code-ink:#e6edf3;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);
+       background:var(--bg);line-height:1.65;font-size:16px}
+  header.hero{background:linear-gradient(135deg,#0d6efd,#6610f2);color:#fff;padding:38px 24px}
+  header.hero h1{margin:0 0 4px;font-size:1.8rem}
+  header.hero .sub{opacity:.92;font-size:1rem}
+  .layout{max-width:1180px;margin:0 auto;display:flex;gap:24px;padding:24px 20px 60px;align-items:flex-start}
+  nav.toc{flex:0 0 260px;position:sticky;top:18px;background:#fff;border:1px solid var(--line);
+          border-radius:12px;padding:18px 16px;max-height:calc(100vh - 40px);overflow:auto}
+  nav.toc h3{margin:0 0 10px;font-size:14px;color:var(--brand-d);text-transform:uppercase;letter-spacing:.5px}
+  nav.toc ol{margin:0;padding-left:18px;font-size:13.5px}
+  nav.toc li{margin:5px 0}
+  nav.toc a{color:#334155;text-decoration:none}
+  nav.toc a:hover{color:var(--brand-d);text-decoration:underline}
+  .content{flex:1;min-width:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 28px;margin:0 0 22px;
+        box-shadow:0 1px 3px rgba(16,24,40,.05)}
+  h2{margin-top:0;color:var(--brand-d);border-bottom:2px solid var(--line);padding-bottom:8px;font-size:1.4rem}
+  h3{color:#344054;margin-top:24px}
+  ol.steps{padding-left:20px}
+  ol.steps li{margin:6px 0}
+  ul{padding-left:20px}
+  .note{background:#fff8e6;border-left:4px solid #fd7e14;padding:12px 16px;border-radius:8px;margin:16px 0}
+  .ok{background:#e8f7ee;border-left:4px solid #198754;padding:12px 16px;border-radius:8px;margin:16px 0}
+  table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+  th{background:#eef2ff;color:#1d2b53;font-weight:600}
+  tr:nth-child(even) td{background:#fafbff}
+  .tag{display:inline-block;background:#e7f5ff;color:#1971c2;padding:2px 9px;border-radius:6px;
+       font-size:13px;font-weight:600;margin:2px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+  .stat{background:#f1f5ff;border:1px solid #dbe4ff;border-radius:10px;padding:14px;text-align:center}
+  .stat b{display:block;font-size:1.5rem;color:var(--brand-d)}
+  .stat span{font-size:12.5px;color:var(--muted)}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
+  @media(max-width:820px){.layout{flex-direction:column}nav.toc{position:static;flex:none;width:100%}}
+  @media print{
+    body{background:#fff;font-size:12px}
+    header.hero{background:var(--brand)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    nav.toc{display:none}.card{box-shadow:none;break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>Manual Book</h1>
+  <div class="sub">Sistem Pakar Diagnosis Penyakit Gigi &amp; Mulut — DentalExpert<br>
+  Metode Forward Chaining · Web Application</div>
+</header>
+<div class="layout">
+<nav class="toc">
+  <h3>Daftar Isi</h3>
+  <ol>
+    <li><a href="#pendahuluan">Pendahuluan &amp; Tujuan</a></li>
+    <li><a href="#beranda">Beranda</a></li>
+    <li><a href="#login">Login</a></li>
+    <li><a href="#ubahpass">Ubah Password</a></li>
+    <li><a href="#dashboard">Dashboard Admin</a></li>
+    <li><a href="#diagnosa">Diagnosa Penyakit Gigi</a></li>
+    <li><a href="#hasil">Hasil Diagnosis</a></li>
+    <li><a href="#edukasi">Edukasi Penyakit</a></li>
+    <li><a href="#pasien">Manajemen Pasien</a></li>
+    <li><a href="#antrian">Manajemen Antrian</a></li>
+    <li><a href="#hasiladmin">Hasil Diagnosis (Admin)</a></li>
+    <li><a href="#penyakit">Manajemen Penyakit</a></li>
+    <li><a href="#gejala">Manajemen Gejala</a></li>
+    <li><a href="#aturan">Manajemen Aturan</a></li>
+    <li><a href="#laporan">Laporan</a></li>
+    <li><a href="#logout">Logout</a></li>
+    <li><a href="#disclaimer">Disclaimer</a></li>
+  </ol>
+</nav>
+
+<div class="content">
+
+<div class="card" id="pendahuluan">
+  <h2>Pendahuluan</h2>
+  <p><strong>DentalExpert</strong> merupakan aplikasi berbasis web yang dikembangkan untuk membantu
+  masyarakat dan tenaga medis dalam melakukan diagnosis awal penyakit gigi dan mulut menggunakan
+  sistem pakar dengan metode <strong>Forward Chaining</strong>. Selain melakukan diagnosis, aplikasi
+  juga menyediakan fitur edukasi penyakit, pengelolaan data pasien, manajemen antrian, serta
+  pembuatan laporan yang dapat diakses oleh admin klinik.</p>
+  <p>Aplikasi ini bertujuan untuk:</p>
+  <ol>
+    <li>Memberikan diagnosis awal penyakit gigi dan mulut secara cepat dan mudah.</li>
+    <li>Menyediakan edukasi mengenai berbagai penyakit gigi dan mulut.</li>
+    <li>Melakukan pengelolaan data pasien secara terstruktur.</li>
+    <li>Menyediakan sistem antrian praktek dokter gigi.</li>
+    <li>Menghasilkan laporan lengkap untuk monitoring dan evaluasi.</li>
+    <li>Membantu tenaga medis dalam proses pendokumentasian diagnosis.</li>
+  </ol>
+  <div class="grid">
+    <div class="stat"><b>14</b><span>Penyakit (P01–P14)</span></div>
+    <div class="stat"><b>45</b><span>Aturan (R001–R045)</span></div>
+    <div class="stat"><b>47</b><span>Gejala (G01–G47)</span></div>
+  </div>
+</div>
+
+<div class="card" id="beranda">
+  <h2>1. Beranda</h2>
+  <p>Beranda merupakan halaman utama aplikasi yang menampilkan informasi umum mengenai sistem pakar
+  DentalExpert. Halaman ini dapat diakses tanpa login.</p>
+  <p><strong>Langkah-langkah:</strong></p>
+  <ol class="steps">
+    <li>Buka aplikasi di browser.</li>
+    <li>Sistem menampilkan halaman Beranda.</li>
+    <li>Baca informasi dan statistik yang disediakan.</li>
+    <li>Pilih menu sesuai kebutuhan:
+      <ol>
+        <li><strong>Mulai Diagnosis</strong> — untuk melakukan diagnosis penyakit gigi</li>
+        <li><strong>Edukasi</strong> — untuk melihat informasi penyakit gigi dan mulut</li>
+        <li><strong>Dashboard</strong> — untuk masuk sebagai admin (memerlukan login)</li>
+      </ol>
+    </li>
+  </ol>
+</div>
+
+<div class="card" id="login">
+  <h2>2. Login</h2>
+  <p>Halaman Login digunakan untuk melakukan autentikasi pengguna admin sebelum dapat mengakses panel
+  administrasi aplikasi.</p>
+  <ol class="steps">
+    <li>Buka aplikasi.</li>
+    <li>Klik tombol Dashboard atau akses URL admin.</li>
+    <li>Masukkan Username.</li>
+    <li>Masukkan Password.</li>
+    <li>Klik tombol Login.</li>
+    <li>Sistem akan memverifikasi akun.</li>
+    <li>Jika pertama kali login, sistem akan memaksa pengguna mengganti password.</li>
+    <li>Jika berhasil, akan masuk ke Dashboard Admin.</li>
+  </ol>
+</div>
+
+<div class="card" id="ubahpass">
+  <h2>3. Ubah Password</h2>
+  <p>Halaman Ubah Password muncul secara otomatis setelah pengguna melakukan login pertama kali.
+  Fitur ini memastikan keamanan akun pengguna.</p>
+  <ol class="steps">
+    <li>Sistem menampilkan halaman Ubah Password.</li>
+    <li>Masukkan Password Saat Ini.</li>
+    <li>Masukkan Password Baru (minimal 6 karakter).</li>
+    <li>Masukkan Konfirmasi Password Baru.</li>
+    <li>Klik tombol Ubah Password.</li>
+    <li>Sistem akan memverifikasi dan memperbarui password.</li>
+    <li>Sistem otomatis diarahkan ke Dashboard Admin.</li>
+  </ol>
+</div>
+
+<div class="card" id="dashboard">
+  <h2>4. Dashboard Admin</h2>
+  <p>Dashboard Admin merupakan halaman utama setelah pengguna berhasil login. Halaman ini menampilkan
+  ringkasan informasi dan statistik aplikasi secara keseluruhan.</p>
+  <ol class="steps">
+    <li>Login ke aplikasi sebagai admin.</li>
+    <li>Sistem menampilkan Dashboard Admin.</li>
+    <li>Lihat ringkasan statistik:
+      <ol>
+        <li>Total Pasien — jumlah pasien terdaftar</li>
+        <li>Diagnosis Hari Ini — jumlah diagnosis yang dilakukan hari ini</li>
+        <li>Antrian — jumlah pasien dalam antrian</li>
+        <li>Pending — jumlah diagnosis yang menunggu persetujuan</li>
+        <li>Penyakit — jumlah data penyakit yang terdaftar</li>
+        <li>Gejala — jumlah data gejala yang terdaftar</li>
+        <li>Aturan — jumlah aturan diagnosa yang terdaftar</li>
+      </ol>
+    </li>
+    <li>Lihat 5 diagnosis terbaru yang dilakukan.</li>
+    <li>Pilih menu pada sidebar sesuai kebutuhan.</li>
+  </ol>
+</div>
+
+<div class="card" id="diagnosa">
+  <h2>5. Diagnosa Penyakit Gigi</h2>
+  <p>Fitur Diagnosa merupakan fitur utama aplikasi yang dapat diakses oleh publik tanpa login. Fitur ini
+  menggunakan metode Forward Chaining untuk memberikan diagnosis awal berdasarkan gejala yang dipilih
+  pengguna.</p>
+  <ol class="steps">
+    <li>Buka aplikasi di Beranda atau klik menu Mulai Diagnosis.</li>
+    <li>Isi data pasien (opsional): Nama, Usia.</li>
+    <li>Pilih gejala yang Anda alami dari daftar yang tersedia.</li>
+    <li>Gunakan kolom pencarian untuk menemukan gejala dengan lebih mudah.</li>
+    <li>Pilih minimal 2 gejala untuk diagnosis yang lebih akurat.</li>
+    <li>Masukkan keluhan tambahan (anamnesis) jika diinginkan.</li>
+    <li>Klik tombol Mulai Diagnosis.</li>
+    <li>Sistem memproses gejala menggunakan mesin inferensi Forward Chaining.</li>
+    <li>Sistem menampilkan hasil diagnosis.</li>
+  </ol>
+  <p><strong>Input Parameter:</strong> Nama (opsional), Usia (opsional), Gejala yang dialami (minimal 2
+  gejala), Anamnesis (keluhan tambahan, opsional).</p>
+  <p><strong>Hasil yang Ditampilkan:</strong> Diagnosis utama, Persentase kecocokan, Diagnosis banding,
+  Deskripsi penyakit, Solusi dan penanganan, Pencegahan, Aturan yang terpenuhi.</p>
+</div>
+
+<div class="card" id="hasil">
+  <h2>6. Hasil Diagnosis</h2>
+  <p>Halaman Hasil Diagnosis menampilkan lengkapnya hasil diagnosis setelah pengguna melakukan proses
+  diagnosa.</p>
+  <p><strong>Fitur yang ditampilkan:</strong></p>
+  <ol class="steps">
+    <li><strong>Diagnosis Utama</strong> — Nama penyakit, jumlah aturan terpenuhi, persentase kecocokan.</li>
+    <li><strong>Informasi Pasien</strong> — Nama, Usia.</li>
+    <li><strong>Gejala yang Dipilih</strong> — Daftar gejala yang dipilih.</li>
+    <li><strong>Deskripsi Penyakit</strong> — Penjelasan lengkap.</li>
+    <li><strong>Solusi &amp; Penanganan</strong> — Langkah-langkah yang direkomendasikan.</li>
+    <li><strong>Pencegahan</strong> — Tips menghindari penyakit.</li>
+    <li><strong>Aturan yang Terpenuhi</strong> — Daftar aturan Forward Chaining yang terpicu + gejala cocok.</li>
+    <li><strong>Diagnosis Banding</strong> — Daftar penyakit lain yang mungkin.</li>
+    <li><strong>Tombol Aksi</strong> — Diagnosis Ulang, Cetak Hasil, Kembali ke Beranda. (Tersedia juga
+        <em>Feedback</em> untuk memberi rating/komentar.)</li>
+  </ol>
+</div>
+
+<div class="card" id="edukasi">
+  <h2>7. Edukasi Penyakit Gigi</h2>
+  <p>Menu Edukasi menyediakan informasi lengkap mengenai berbagai penyakit gigi dan mulut yang tersedia
+  dalam basis pengetahuan sistem pakar. Edukasi dapat diakses oleh publik tanpa login.</p>
+  <ol class="steps">
+    <li>Dari Beranda, klik tombol Edukasi.</li>
+    <li>Sistem menampilkan daftar penyakit dalam bentuk kartu.</li>
+    <li>Lihat informasi penyakit yang tersedia
+        <span class="tag">14 penyakit</span>:
+        Stomatitis, Abses Gigi, Karies, Halitosis, Periodontitis, Gingivitis, Kanker Mulut, Abrasi Gigi,
+        Herpes Labialis, Cheilitis, Maloklusi, Persistensi Gigi Sulung, Gigi Sensitif, Glositis.</li>
+    <li>Klik "Baca Selengkapnya" pada kartu penyakit untuk melihat detail.</li>
+    <li>Baca deskripsi, solusi, dan pencegahan penyakit.</li>
+  </ol>
+</div>
+
+<div class="card" id="pasien">
+  <h2>8. Manajemen Pasien</h2>
+  <p>Fitur Manajemen Pasien digunakan admin untuk mengelola data pasien klinik.</p>
+  <ol class="steps">
+    <li>Login ke aplikasi sebagai admin, pilih menu Pasien pada sidebar.</li>
+    <li>Sistem menampilkan daftar pasien yang terdaftar.</li>
+    <li>Pilih aksi: Tambah / Edit / Hapus Pasien.</li>
+  </ol>
+  <p><strong>Tambah Pasien</strong> — isi: No. Rekam Medis, Nama Lengkap, Jenis Kelamin, Tanggal Lahir/Usia,
+  Nomor Telepon, Alamat, Alergi, Riwayat Medis → Simpan.</p>
+</div>
+
+<div class="card" id="antrian">
+  <h2>9. Manajemen Antrian</h2>
+  <p>Fitur Manajemen Antrian digunakan untuk mengelola antrian pasien di klinik.</p>
+  <ol class="steps">
+    <li>Login sebagai admin, pilih menu Antrian pada sidebar.</li>
+    <li>Sistem menampilkan daftar antrian pasien (No. Antrian, Nama, Keluhan, Status, Dokter).</li>
+    <li>Kelola status: Panggil / Mulai / Selesai.</li>
+  </ol>
+  <p><strong>Status:</strong> Waiting, Called, In Progress, Completed, Cancelled.</p>
+</div>
+
+<div class="card" id="hasiladmin">
+  <h2>10. Hasil Diagnosis (Admin)</h2>
+  <p>Menu Hasil Diagnosis pada panel admin digunakan untuk melihat seluruh riwayat diagnosis.</p>
+  <ol class="steps">
+    <li>Login sebagai admin, pilih menu Hasil Diagnosis pada sidebar.</li>
+    <li>Sistem menampilkan daftar diagnosis dalam tabel (Tanggal, Nama pasien, No. RM, Hasil, Status).</li>
+    <li>Klik tombol Detail untuk informasi lengkap. Admin dapat menyetujui/menolak (Approval).</li>
+  </ol>
+  <p><strong>Status Persetujuan:</strong> Pending, Approved, Rejected.</p>
+</div>
+
+<div class="card" id="penyakit">
+  <h2>11. Manajemen Penyakit</h2>
+  <p>Fitur Manajemen Penyakit digunakan admin untuk mengelola data penyakit dalam basis pengetahuan.</p>
+  <p><strong>Data yang dikelola:</strong> Kode penyakit, Nama penyakit, Deskripsi, Solusi &amp; penanganan,
+  Pencegahan, Gambar penyakit, Status (aktif/nonaktif).</p>
+</div>
+
+<div class="card" id="gejala">
+  <h2>12. Manajemen Gejala</h2>
+  <p>Fitur Manajemen Gejala digunakan admin untuk mengelola data gejala dalam basis pengetahuan.</p>
+  <p><strong>Data yang dikelola:</strong> Kode gejala, Nama gejala, Deskripsi, Status (aktif/nonaktif),
+  serta bobot (<em>weight</em>) dan tipe (mayor/minor) yang digunakan dalam perhitungan Forward Chaining.</p>
+</div>
+
+<div class="card" id="aturan">
+  <h2>13. Manajemen Aturan (Rules)</h2>
+  <p>Fitur Manajemen Aturan digunakan admin untuk mengelola aturan diagnosa untuk inferensi Forward
+  Chaining.</p>
+  <p><strong>Data yang dikelola:</strong> Kode aturan, Deskripsi aturan, Penyakit yang terhubung,
+  Gejala-gejala yang termasuk dalam aturan, Status (aktif/nonaktif).</p>
+</div>
+
+<div class="card" id="laporan">
+  <h2>14. Laporan</h2>
+  <p>Menu Laporan digunakan untuk melihat dan mengekspor data penting dalam bentuk laporan siap cetak.</p>
+  <p><strong>Jenis laporan:</strong> Laporan Bulanan, Laporan Status Approval, Laporan Penyakit Paling
+  Sering (5 teratas). Tersedia juga statistik Akurasi dari tabel <em>feedback</em>.</p>
+  <ol class="steps">
+    <li>Login sebagai admin, pilih menu Laporan pada sidebar.</li>
+    <li>Lihat ringkasan statistik (diagnosis bulan ini, pasien baru, status approval).</li>
+    <li>Lihat daftar 5 penyakit paling sering didiagnosis.</li>
+    <li>Cetak atau ekspor laporan sesuai kebutuhan.</li>
+  </ol>
+</div>
+
+<div class="card" id="logout">
+  <h2>15. Logout</h2>
+  <ol class="steps">
+    <li>Klik menu dropdown profil pengguna pada pojok kanan atas.</li>
+    <li>Pilih opsi Logout, konfirmasi logout.</li>
+    <li>Sistem menghapus sesi pengguna dan kembali ke Beranda publik.</li>
+  </ol>
+</div>
+
+<div class="card" id="disclaimer">
+  <h2>Disclaimer</h2>
+  <div class="ok">Hasil diagnosis dalam aplikasi ini bersifat informatif dan bukan merupakan diagnosis
+  medis resmi. Hasil dihasilkan oleh sistem pakar berbasis aturan (Rule-Based Expert System) menggunakan
+  metode Forward Chaining. Konsultasikan dengan dokter gigi untuk diagnosis dan penanganan yang resmi
+  dan tepat.</div>
+  <p>Manual Book ini disusun sebagai panduan penggunaan Aplikasi Sistem Pakar Diagnosis Penyakit Gigi &amp;
+  Mulut berbasis web DentalExpert. Apabila di kemudian hari aplikasi mengalami pengembangan, maka manual
+  book ini dapat diperbarui sesuai dengan fitur yang ditambahkan.</p>
+</div>
+
+</div>
+</div>
+<footer>DentalExpert · Manual Book · Generated from docs/manual-book.md</footer>
+</body>
+</html>

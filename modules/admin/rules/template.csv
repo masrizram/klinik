@@ -1,0 +1,4 @@
+rule_code,disease_code,description,is_active
+R001,P01,Aturan untuk karies sederhana,1
+R002,P01,Aturan untuk karies lanjut,1
+R003,P02,Aturan untuk gingivitis,1

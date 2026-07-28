@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pohon Aturan (Rule Tree) Forward Chaining - DentalExpert</title>
+<style>
+  :root{
+    --brand:#0d6efd; --brand-d:#0b5ed7; --ink:#1f2d3d; --muted:#6c757d;
+    --bg:#f5f7fb; --card:#fff; --line:#e3e8ef; --code-bg:#0d1117; --code-ink:#e6edf3;
+    --mayor:#d6336c; --ok:#198754;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);
+       background:var(--bg);line-height:1.65;font-size:16px}
+  header.hero{background:linear-gradient(135deg,#0d6efd,#6610f2);color:#fff;padding:38px 24px}
+  header.hero h1{margin:0 0 6px;font-size:1.9rem}
+  header.hero p{margin:0;opacity:.92}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin:22px 0;
+        box-shadow:0 1px 3px rgba(16,24,40,.05)}
+  h2{margin-top:0;color:var(--brand-d);border-bottom:2px solid var(--line);padding-bottom:8px}
+  h3{color:#344054;margin-top:26px}
+  .note{background:#fff8e6;border-left:4px solid var(--warn,#fd7e14);padding:12px 16px;border-radius:8px;margin:16px 0}
+  pre{background:var(--code-bg);color:var(--code-ink);padding:18px;border-radius:10px;overflow:auto;
+      font-family:"Cascadia Code",Consolas,Monaco,monospace;font-size:12.5px;line-height:1.4;white-space:pre}
+  table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#eef2ff;color:#1d2b53;font-weight:600}
+  tr:nth-child(even) td{background:#fafbff}
+  .badge{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11.5px;font-weight:600}
+  .b-mayor{background:#ffe3ec;color:var(--mayor)}
+  .toc{columns:2;column-gap:30px;font-size:14.5px}
+  .toc a{color:var(--brand-d);text-decoration:none}
+  .toc a:hover{text-decoration:underline}
+  .dis{display:inline-block;margin:2px 0;padding:2px 8px;border-radius:6px;font-size:13px;
+       background:#e7f5ff;color:#1971c2;font-weight:600}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
+  @media print{
+    body{background:#fff;font-size:12px}
+    header.hero{background:var(--brand)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .card{box-shadow:none;break-inside:avoid}
+    pre{white-space:pre-wrap;font-size:9.5px}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>Pohon Aturan (Rule Tree) Forward Chaining</h1>
+  <p>Sistem Pakar Diagnosis Penyakit Gigi &amp; Mulut — DentalExpert</p>
+</header>
+<div class="wrap">
+
+<div class="card">
+  <h2>Daftar Isi</h2>
+  <div class="toc">
+    <a href="#struktur">Struktur Pohon Aturan</a><br>
+    <a href="#utama">Rule Tree Utama (14 Penyakit)</a><br>
+    <a href="#detail">Detail per Penyakit</a><br>
+    <a href="#tabel">Daftar Lengkap Aturan (Rule Base)</a><br>
+    <a href="#db">Struktur Rule di Database</a><br>
+    <a href="#inferensi">Logika Inferensi</a>
+  </div>
+</div>
+
+<div class="card" id="struktur">
+  <h2>Struktur Pohon Aturan</h2>
+  <p>Pohon aturan merepresentasikan hubungan hierarki antara gejala (fakta) menuju penyakit
+  (kesimpulan) menggunakan metode Forward Chaining. Setiap cabang adalah aturan (<em>rule</em>) yang
+  menghubungkan satu set gejala dengan satu penyakit.</p>
+  <div class="note"><strong>Data aktual (DentalExpert / klinik_gigi.sql):</strong> 14 penyakit (P01–P14),
+  45 aturan (R001–R045), 47 gejala (G01–G47). Gejala mayor (weight 1.5) hanya 6:
+  <span class="badge b-mayor">G01</span> <span class="badge b-mayor">G06</span>
+  <span class="badge b-mayor">G31</span> <span class="badge b-mayor">G42</span>
+  <span class="badge b-mayor">G43</span> <span class="badge b-mayor">G44</span>.</div>
+</div>
+
+<div class="card" id="utama">
+  <h2>Rule Tree Utama (14 Penyakit)</h2>
+<pre>
+                                       FAKTA AWAL (GEJALA)
+                                              │
+        ┌──────────────┬──────────────┬──────────────┬──────────────────┐
+        ▼              ▼              ▼              ▼                  ▼
+   ┌─────────┐   ┌─────────┐    ┌─────────┐    ┌─────────┐       ┌─────────┐
+   │ MULUT   │   │ GIGI    │    │ GUSI    │    │ BIBIR   │       │ LIDAH   │
+   │ (luka)  │   │ (lubang,│    │ (berdar.│    │ (pecah, │       │ (retak, │
+   │         │   │  nyeri) │    │  bengkak)│   │  bengkak)│      │  nyeri) │
+   └────┬────┘   └────┬────┘    └────┬────┘    └────┬────┘       └────┬────┘
+        │              │              │              │                 │
+        ▼              ▼              ▼              ▼                 ▼
+   R001-R004      R009-R012      R020-R022      R028-R033         R043-R045
+   R023-R025      R005-R008      R016-R019      R031-R033         (Glositis)
+   R013-R015      R026-R027      R034-R039
+   R040-R042      (Karies,       (Periodontitis, (Maloklusi,
+                  Abses,         Gingivitis,     Persistensi,
+                  Abrasi,        Halitosis,      Cheilitis)
+                  Sensitif)      Kanker Mulut)
+        │              │              │              │                 │
+        ▼              ▼              ▼              ▼                 ▼
+   P01 Stomatitis  P03 Karies    P06 Gingivitis  P09 Herpes        P14 Glositis
+   P02 Abses       P08 Abrasi    P05 Periodont.  P10 Cheilitis
+   P04 Halitosis   P13 Sensitif  P07 Kanker      P11 Maloklusi
+   P12 Persistensi
+</pre>
+</div>
+
+<div class="card" id="detail">
+  <h2>Detail Rule Tree per Penyakit (14 Penyakit)</h2>
+
+  <h3><span class="dis">P01 Stomatitis / Sariawan</span></h3>
+<pre>
+   G01 (Luka oval putih/kuning, tepi merah) [MAYOR] ──┬── G31 (Luka nyeri saat tersentuh) [MAYOR] ──┐
+                                                       │                                          │
+        R001: G01+G31+G45        R002: G01+G40        R003: G01+G33         R004: G01+G31+G12
+        (luka+nyeri+demam)       (luka+menelan)        (luka+KGB)           (luka+nyeri+perih)
+                                  └────────────────────────────────────────────┘
+                                                        ▼
+                                                   P01 STOMATITIS
+</pre>
+
+  <h3><span class="dis">P02 Abses Gigi</span></h3>
+<pre>
+   G44 (Nanah antara gigi & gusi) [MAYOR]
+        │
+        ├── R005: G04+G44+G45  (benjolan+nanah+demam)
+        ├── R006: G11+G19+G45  (bengkak bibir+nyeri+demam)
+        ├── R007: G02+G19+G44  (bau+nyeri+nanah)
+        └── R008: G03+G11+G19  (bau+ bengkak+nyeri)
+                            │
+                            ▼
+                       P02 ABSES GIGI
+</pre>
+
+  <h3><span class="dis">P03 Karies / Gigi Berlubang</span></h3>
+<pre>
+   G42 (Terdapat lubang pada gigi) [MAYOR]
+        │
+        ├── R009: G18+G42+G47  (nyeri+lubang+bercak)
+        ├── R010: G19+G42+G47  (sakit+lubang+bercak)
+        ├── R011: G38+G42      (ngunyah+lubang)
+        └── R012: G03+G18+G42  (bau+nyeri+lubang)
+                            │
+                            ▼
+                      P03 KARIES (GIGI BERLUBANG)
+</pre>
+
+  <h3><span class="dis">P04 Halitosis / Bau Mulut</span></h3>
+<pre>
+   R013: G02+G23  (bau+gusi berdarah)
+   R014: G03+G27  (bau papila hilang)
+   R015: G02+G06+G24  (bau+bercak+gusi merah bengkak)
+                            │
+                            ▼
+                      P04 HALITOSIS (BAU MULUT)
+</pre>
+
+  <h3><span class="dis">P05 Periodontitis</span></h3>
+<pre>
+   G44 (Nanah) [MAYOR]  (pada R016)
+        │
+        ├── R016: G15+G24+G44  (goyang+merah+bengkak+nanah)
+        ├── R017: G02+G15+G26  (bau+goyang+gusi turun)
+        ├── R018: G15+G41      (goyang+cekungan V)
+        └── R019: G15+G33      (goyang+KGB membesar)
+                            │
+                            ▼
+                      P05 PERIODONTITIS
+</pre>
+
+  <h3><span class="dis">P06 Gingivitis / Radang Gusi</span></h3>
+<pre>
+   R020: G23+G24  (mudah berdarah+merah bengkak)
+   R021: G22+G24  (meradang+merah bengkak)
+   R022: G24+G25  (merah bengkak+nyeri)
+                            │
+                            ▼
+                      P06 GINGIVITIS (RADANG GUSI)
+</pre>
+
+  <h3><span class="dis">P07 Kanker Mulut</span></h3>
+<pre>
+   G31 (Luka nyeri saat tersentuh) [MAYOR]  /  G06 (Bercak merah/putih) [MAYOR]  /  G43 (Luka melepuh) [MAYOR]
+        │
+        ├── R023: G04+G31  (benjolan+luka nyeri)
+        ├── R024: G06+G30  (bercak+lidah nyeri)
+        └── R025: G33+G43  (KGB+lepuh)
+                            │
+                            ▼
+                      P07 KANKER MULUT
+</pre>
+
+  <h3><span class="dis">P08 Abrasi Gigi</span></h3>
+<pre>
+   R026: G05+G18  (terkikis+nyeri)
+   R027: G19+G34  (nyeri+permukaan berubah bentuk)
+                            │
+                            ▼
+                      P08 ABRASI GIGI
+</pre>
+
+  <h3><span class="dis">P09 Herpes Labialis</span></h3>
+<pre>
+   G43 (Luka melepuh di sekitar bibir) [MAYOR]
+        │
+        ├── R028: G12+G43+G45  (perih+lepuh+demam)
+        ├── R029: G29+G43      (gatal+lepuh)
+        └── R030: G30+G43      (lidah nyeri+lepuh)
+                            │
+                            ▼
+                      P09 HERPES LABIALIS
+</pre>
+
+  <h3><span class="dis">P10 Cheilitis</span></h3>
+<pre>
+   R031: G08+G10  (kering+pecah-pecah)
+   R032: G11+G12  (bengkak+perih)
+   R033: G09+G29  (mudah berdarah+gatal)
+                            │
+                            ▼
+                      P10 CHEILITIS
+</pre>
+
+  <h3><span class="dis">P11 Maloklusi</span></h3>
+<pre>
+   R034: G13+G16  (berantakan+renggang)
+   R035: G20+G38  (tonggos+sakit ngunyah)
+   R036: G13       (berantakan)
+                            │
+                            ▼
+                      P11 MALOKLUSI
+</pre>
+
+  <h3><span class="dis">P12 Persistensi Gigi Sulung</span></h3>
+<pre>
+   G17 (Gigi sulung tak kunjung tanggal)
+        │
+        ├── R037: G17
+        ├── R038: G17+G21  (sulung+gingsul)
+        └── R039: G17+G21
+                            │
+                            ▼
+                      P12 PERSISTENSI GIGI SULUNG
+</pre>
+
+  <h3><span class="dis">P13 Gigi Sensitif</span></h3>
+<pre>
+   R040: G03+G18+G47  (bau+nyeri+bercak)
+   R041: G07+G08+G18  (kesemutan+kering+nyeri)
+   R042: G19+G41      (nyeri+cekungan V)
+                            │
+                            ▼
+                      P13 GIGI SENSITIF
+</pre>
+
+  <h3><span class="dis">P14 Glositis</span></h3>
+<pre>
+   G35 (Perubahan warna lidah)  /  G30 (Lidah nyeri)
+        │
+        ├── R043: G28+G30+G35  (retak+nyeri+warna)
+        ├── R044: G12+G35      (perih+warna)
+        └── R045: G30+G35      (nyeri+warna)
+                            │
+                            ▼
+                      P14 GLOSITIS
+</pre>
+</div>
+
+<div class="card" id="tabel">
+  <h2>Daftar Lengkap Aturan (Rules) — Rule Base Aktual</h2>
+  <table>
+    <tr><th>Rule ID</th><th>Penyakit (Kode)</th><th>Gejala (kode)</th><th>Total</th><th>Gejala Mayor</th></tr>
+    <tr><td>R001–R004</td><td>Stomatitis (P01)</td><td>G01+G31+G45, G01+G40, G01+G33, G01+G31+G12</td><td>2–3</td><td>G01, G31</td></tr>
+    <tr><td>R005–R008</td><td>Abses Gigi (P02)</td><td>G04+G44+G45, G11+G19+G45, G02+G19+G44, G03+G11+G19</td><td>3</td><td>G44</td></tr>
+    <tr><td>R009–R012</td><td>Karies (P03)</td><td>G18+G42+G47, G19+G42+G47, G38+G42, G03+G18+G42</td><td>2–3</td><td>G42</td></tr>
+    <tr><td>R013–R015</td><td>Halitosis (P04)</td><td>G02+G23, G03+G27, G02+G06+G24</td><td>2–3</td><td>G06</td></tr>
+    <tr><td>R016–R019</td><td>Periodontitis (P05)</td><td>G15+G24+G44, G02+G15+G26, G15+G41, G15+G33</td><td>2–3</td><td>G44</td></tr>
+    <tr><td>R020–R022</td><td>Gingivitis (P06)</td><td>G23+G24, G22+G24, G24+G25</td><td>2</td><td>-</td></tr>
+    <tr><td>R023–R025</td><td>Kanker Mulut (P07)</td><td>G04+G31, G06+G30, G33+G43</td><td>2</td><td>G31, G06, G43</td></tr>
+    <tr><td>R026–R027</td><td>Abrasi Gigi (P08)</td><td>G05+G18, G19+G34</td><td>2</td><td>-</td></tr>
+    <tr><td>R028–R030</td><td>Herpes Labialis (P09)</td><td>G12+G43+G45, G29+G43, G30+G43</td><td>2–3</td><td>G43</td></tr>
+    <tr><td>R031–R033</td><td>Cheilitis (P10)</td><td>G08+G10, G11+G12, G09+G29</td><td>2</td><td>-</td></tr>
+    <tr><td>R034–R036</td><td>Maloklusi (P11)</td><td>G13+G16, G20+G38, G13</td><td>1–2</td><td>-</td></tr>
+    <tr><td>R037–R039</td><td>Persistensi Gigi Sulung (P12)</td><td>G17, G17+G21, G17+G21</td><td>1–2</td><td>-</td></tr>
+    <tr><td>R040–R042</td><td>Gigi Sensitif (P13)</td><td>G03+G18+G47, G07+G08+G18, G19+G41</td><td>2–3</td><td>-</td></tr>
+    <tr><td>R043–R045</td><td>Glositis (P14)</td><td>G28+G30+G35, G12+G35, G30+G35</td><td>2–3</td><td>-</td></tr>
+  </table>
+  <p><strong>Total:</strong> 45 aturan (R001–R045) yang menghubungkan 47 gejala ke 14 penyakit.</p>
+</div>
+
+<div class="card" id="db">
+  <h2>Struktur Rule di Database</h2>
+<pre>
+┌─────────────────────────────────────────────────────────┐
+│                        RULES                             │
+├────────────┬────────────────────────────────────────────┤
+│    id      │ INT PRIMARY KEY AUTO_INCREMENT              │
+│ rule_code  │ VARCHAR(20) UNIQUE (R001, R002, ...)       │
+│ disease_id │ INT FOREIGN KEY → diseases(id)             │
+│ description│ TEXT (Deskripsi aturan)                     │
+│ is_active  │ TINYINT(1) DEFAULT 1                        │
+│ created_at │ TIMESTAMP                                   │
+└────────────┴────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────┐
+│                     RULE_SYMPTOMS                        │
+├────────────┬────────────────────────────────────────────┤
+│    id      │ INT PRIMARY KEY AUTO_INCREMENT              │
+│  rule_id   │ INT FOREIGN KEY → rules(id) ON DELETE CASCADE│
+│ symptom_id │ INT FOREIGN KEY → symptoms(id)             │
+│ UNIQUE KEY │ (rule_id, symptom_id)                       │
+└────────────┴────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────┐
+│                 SYMPTOM_CONTRADICTIONS                   │
+├────────────┬────────────────────────────────────────────┤
+│    id      │ INT PRIMARY KEY AUTO_INCREMENT              │
+│ symptom_id_a│ INT FOREIGN KEY → symptoms(id)            │
+│ symptom_id_b│ INT FOREIGN KEY → symptoms(id)            │
+│ reason     │ TEXT (Alasan kontradiksi)                   │
+│ created_at │ TIMESTAMP                                   │
+└────────────┴────────────────────────────────────────────┘
+</pre>
+  <h3>Contoh Data Rule</h3>
+<pre>
+Rule R006 (Abses Gigi):
+  IF G011 (Bibir tampak bengkak) = true          [weight=1.0]
+  AND G019 (Gigi terasa sakit/berdenyut) = true  [weight=1.0]
+  AND G045 (Terjadi demam) = true                [weight=1.0]
+  THEN Diagnosa = Abses Gigi (P02)
+  (Threshold 55% → 3/3 = 100% terpenuhi)
+
+Rule R001 (Stomatitis):
+  IF G001 (Luka oval putih/kuning, tepi merah) = true [MAYOR weight=1.5]
+  AND G031 (Luka nyeri saat tersentuh) = true        [MAYOR weight=1.5]
+  AND G045 (Terjadi demam) = true                    [weight=1.0]
+  THEN Diagnosa = Stomatitis (P01)
+  (Gejala MAYOR wajib → jika G001/G031 tidak dipilih, rule di-skip)
+</pre>
+</div>
+
+<div class="card" id="inferensi">
+  <h2>Logika Inferensi Forward Chaining</h2>
+<pre>
+  FAKTA (Gejala terpilih + hasil anamnesis)
+         │
+         ▼
+  COCOKKAN dengan IF bagian dari setiap Rule (R001–R045)
+         │
+         ├── Jika gejala MAYOR tidak lengkap → Skip Rule
+         ├── Jika match% ≥ threshold (70%/55%) DAN ≥2 cocok → THEN aktif
+         │
+         └── Jika tidak memenuhi → Skip Rule
+         │
+         ▼
+  TAMBAHKAN fakta baru (penyakit) ke Working Memory
+         │
+         ▼
+  ULANGI sampai semua rule (45) diperiksa
+         │
+         ▼
+  FILTER kontradiksi antar gejala yang cocok
+         │
+         ▼
+  URUTKAN: weighted score → match count → coverage
+         │
+         ▼
+  HASIL: Diagnosis Utama + Diagnosis Banding (hingga 5)
+</pre>
+</div>
+
+</div>
+<footer>DentalExpert · Dokumentasi Rule Tree · Generated from docs/rule-tree.md</footer>
+</body>
+</html>

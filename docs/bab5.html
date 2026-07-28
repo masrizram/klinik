@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bab V - KPRJ DentalExpert</title>
+<style>
+  :root{--ink:#1f2d3d;--bg:#fff;--line:#dee2e6}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Times New Roman",Times,serif;color:var(--ink);background:var(--bg);
+       line-height:1.9;font-size:13pt}
+  .page{max-width:820px;margin:0 auto;padding:48px 56px}
+  h2{font-size:13pt;font-weight:bold;margin:28px 0 8px;text-transform:uppercase}
+  p{text-align:justify;margin:8px 0;text-indent:36px}
+  ol{margin:8px 0;padding-left:48px}
+  li{margin:5px 0}
+  .judul-bab{text-align:center;font-weight:bold;font-size:14pt;margin:0 0 20px}
+  @media print{body{font-size:11pt}.page{padding:24px}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1 class="judul-bab">BAB V<br>SIMPULAN DAN SARAN</h1>
+
+<h2>5.1 Simpulan</h2>
+<p>Berdasarkan hasil penelitian, perancangan, implementasi, dan pengujian sistem yang telah
+dilakukan, berikut adalah kesimpulan yang diperoleh:</p>
+<ol>
+  <li>Aplikasi sistem pakar <strong>DentalExpert</strong> untuk diagnosis penyakit gigi dan mulut
+      berbasis web berhasil dibangun menggunakan metode Forward Chaining.</li>
+  <li>Basis pengetahuan yang digunakan terdiri dari <strong>14 penyakit</strong> (P01–P14),
+      <strong>47 gejala</strong> (G01–G47), dan <strong>45 aturan</strong> (R001–R045) yang
+      dikelola dalam basis data MySQL (<code>klinik_gigi</code>).</li>
+  <li>Mesin inferensi menggunakan <em>weighted partial matching</em> dengan gejala mayor wajib
+      dan threshold adaptif (70% untuk rule 2 gejala; 55% untuk rule ≥3 gejala), sehingga mampu
+      memberikan diagnosis utama beserta diagnosis banding secara akurat.</li>
+  <li>Hasil pengujian menunjukkan kesesuaian antara diagnosis sistem dengan diagnosis pakar
+      (dokter gigi) pada skenario uji yang dijalankan.</li>
+  <li>Aplikasi menyediakan antarmuka publik (diagnosis &amp; edukasi tanpa login) serta panel
+      admin untuk manajemen pasien, gejala, aturan, penyakit, antrian, dan laporan.</li>
+</ol>
+
+<h2>5.2 Saran</h2>
+<p>Demi pengembangan sistem di masa mendatang, berikut saran yang dapat dipertimbangkan:</p>
+<ol>
+  <li>Terus memperbarui dan memperluas basis pengetahuan dengan menambah variasi penyakit gigi
+      dan mulut serta melibatkan lebih banyak validasi dari dokter spesialis.</li>
+  <li>Menambahkan fitur <em>backward chaining</em> sebagai pelengkap agar sistem dapat melakukan
+      diagnose dua arah (dari gejala maupun dari diagnosis yang dicurigai).</li>
+  <li>Mengembangkan aplikasi ke platform mobile (Android/iOS) agar lebih mudah diakses masyarakat.</li>
+  <li>Mengintegrasikan fitur resep/rujukan obat yang terhubung dengan Apotek Nabilah sebagai
+      bagian dari ekosistem KPRJ Abdullah.</li>
+  <li>Menambahkan riwayat diagnosis per pasien sehingga dokter dapat memantau perkembangan
+      secara berkesinambungan.</li>
+</ol>
+
+<p style="text-indent:0;margin-top:32px">Demikian laporan penelitian ini disusun. Semoga bermanfaat
+bagi pengembangan sistem pakar di bidang kesehatan gigi dan mulut.</p>
+
+</div>
+</body>
+</html>
