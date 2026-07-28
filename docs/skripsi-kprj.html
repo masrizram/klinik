@@ -35,6 +35,12 @@
       font-family:Consolas,monospace;font-size:9.5pt;line-height:1.35;white-space:pre;
       text-indent:0;text-align:left}
   .toc{page-break-after:always}
+  .shot-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:14px 0}
+  .shot-grid figure{margin:0}
+  .shot-box{border:2px dashed #adb5bd;border-radius:8px;height:170px;display:flex;
+    align-items:center;justify-content:center;text-align:center;color:#6c757d;
+    font-size:12px;background:#f8f9fa}
+  .shot-grid figcaption{font-size:10.5pt;text-align:center;margin-top:4px;font-weight:bold}
   .toc ol{list-style:none;padding-left:0}
   .toc li{margin:6px 0}
   .sign{margin-top:48px}
@@ -205,7 +211,10 @@
       <ol type="a"><li>Waktu dan Tempat Penelitian</li><li>Tahapan Penelitian</li><li>Algoritma</li></ol></li>
     <li><a href="#b4">BAB IV &mdash; HASIL DAN PEMBAHASAN</a>
       <ol type="a"><li>Definisi Masalah dan Penyelesaian</li><li>Pembahasan Algoritma</li>
-      <li>Pemodelan Perangkat Lunak</li><li>Kelebihan dan Kekurangan Penelitian</li></ol></li>
+      <li>Pemodelan Perangkat Lunak
+        <ol type="a"><li>Use Case Diagram</li><li>Class Diagram</li><li>Activity Diagram</li>
+        <li>Sequence Diagram</li><li>Rancangan Layar</li><li>Tampilan Layar</li></ol></li>
+      <li>Kelebihan dan Kekurangan Penelitian</li></ol></li>
     <li><a href="#b5">BAB V &mdash; KESIMPULAN DAN SARAN</a>
       <ol type="a"><li>Kesimpulan</li><li>Saran</li></ol></li>
     <li><a href="#ref">DAFTAR PUSTAKA</a></li>
@@ -237,6 +246,12 @@
     <li>Gambar 4.8 &mdash; Wireframe Halaman Edukasi Penyakit</li>
     <li>Gambar 4.9 &mdash; Wireframe Dashboard Admin</li>
     <li>Gambar 4.10 &mdash; Wireframe Halaman Manajemen Aturan</li>
+    <li>Gambar 4.11 &mdash; Tampilan Layar Beranda</li>
+    <li>Gambar 4.12 &mdash; Tampilan Layar Halaman Diagnosa</li>
+    <li>Gambar 4.13 &mdash; Tampilan Layar Hasil Diagnosis</li>
+    <li>Gambar 4.14 &mdash; Tampilan Layar Edukasi Penyakit</li>
+    <li>Gambar 4.15 &mdash; Tampilan Layar Dashboard Admin</li>
+    <li>Gambar 4.16 &mdash; Tampilan Layar Manajemen Aturan</li>
   </ol>
   <h3 style="margin-top:24px">Daftar Simbol</h3>
   <ol>
@@ -1099,7 +1114,19 @@ kode, sehingga struktur navigasi dan penyajian informasi dapat dipahami secara u
 </svg>
 <p class="center caption"><strong>Gambar 4.10 &mdash; Wireframe Halaman Manajemen Aturan</strong></p>
 
-<h2>D. Kelebihan dan Kekurangan Penelitian</h2>
+<h3>C.6 Tampilan Layar</h3>
+<p>Berikut adalah tangkapan layar (<em>screenshot</em>) aplikasi sesungguhnya yang telah diimplementasikan,
+sebagai bukti bahwa rancangan pada sub-bab C.5 telah terwujud. Setiap gambar menunjukkan antarmuka
+yang dihasilkan oleh aplikasi DentalExpert pada peramban web.</p>
+
+<div class="shot-grid">
+  <figure><div class="shot-box"><span>Screenshot 4.11<br>Beranda</span></div><figcaption>Gambar 4.11 &mdash; Tampilan Layar Beranda</figcaption></figure>
+  <figure><div class="shot-box"><span>Screenshot 4.12<br>Diagnosa</span></div><figcaption>Gambar 4.12 &mdash; Tampilan Layar Halaman Diagnosa</figcaption></figure>
+  <figure><div class="shot-box"><span>Screenshot 4.13<br>Hasil</span></div><figcaption>Gambar 4.13 &mdash; Tampilan Layar Hasil Diagnosis</figcaption></figure>
+  <figure><div class="shot-box"><span>Screenshot 4.14<br>Edukasi</span></div><figcaption>Gambar 4.14 &mdash; Tampilan Layar Edukasi Penyakit</figcaption></figure>
+  <figure><div class="shot-box"><span>Screenshot 4.15<br>Dashboard</span></div><figcaption>Gambar 4.15 &mdash; Tampilan Layar Dashboard Admin</figcaption></figure>
+  <figure><div class="shot-box"><span>Screenshot 4.16<br>Manajemen</span></div><figcaption>Gambar 4.16 &mdash; Tampilan Layar Manajemen Aturan</figcaption></figure>
+</div>
 <p>Berdasarkan hasil pengujian dan implementasi, berikut adalah kelebihan serta kekurangan dari
 aplikasi yang dikembangkan. Kelebihan menunjukkan aspek yang berhasil dijawab oleh sistem, sedangkan
 kekurangan menjadi dasar pengembangan lebih lanjut agar cakupan layanan dapat diperluas.</p>
