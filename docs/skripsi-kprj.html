@@ -46,6 +46,16 @@
   .sign{margin-top:48px}
   .sign table{border:none;width:100%;font-size:11pt}
   .sign td{border:none;padding:30px 8px 4px;vertical-align:bottom}
+  /* daftar (isi/tabel/gambar/simbol/lampiran) style tabular dengan titik-titik */
+  .toc-tbl{border:none;width:100%;font-size:11.5pt;margin:10px 0}
+  .toc-tbl td{border:none;padding:3px 4px;vertical-align:bottom}
+  .toc-tbl td.sub{padding-left:28px}
+  .toc-tbl tr td.bab{font-weight:bold;padding-top:10px}
+  .toc-tbl td.pgc{text-align:right;width:48px;white-space:nowrap;
+      background:linear-gradient(to right, transparent 0, transparent calc(100% - 1px), #fff 100%);
+      position:relative}
+  /* garis titik-titik: gunakan border-bottom dotted pada cell kiri kecuali pgc */
+  .toc-tbl td:not(.pgc){border-bottom:1px dotted #adb5bd}
   .pg{text-align:center;font-size:11pt;color:var(--muted);margin-top:10px}
   @media print{body{font-size:11pt}.page{padding:24px}pre{white-space:pre-wrap;font-size:8pt}
        .cover,.toc,.judul-bab{page-break-before:always}}
@@ -72,10 +82,10 @@
     NPM &nbsp;&nbsp;: 202043501540
   </div>
   <div class="cov-bot">
-    PROGRAM STUDI TEKNIK INFORMATIKA<br>
+    <strong>PROGRAM STUDI TEKNIK INFORMATIKA<br>
     FAKULTAS TEKNIK DAN ILMU KOMPUTER<br>
     UNIVERSITAS INDRAPRASTA PGRI<br>
-    JAKARTA &middot; 2024
+    JAKARTA &middot; 2026</strong>
   </div>
   <div class="pg-fallback" style="display:none"></div>
 </div>
@@ -84,10 +94,10 @@
 <div class="page front">
   <h2 class="center" style="text-align:center">LEMBAR PERSETUJUAN UJIAN TUGAS AKHIR</h2>
   <table class="meta">
-    <tr><td>Nama</td><td>: LULU NAJMI RUMAISHA</td></tr>
-    <tr><td>NPM</td><td>: 202043501540</td></tr>
-    <tr><td>Fakultas</td><td>: Teknik dan Ilmu Komputer</td></tr>
-    <tr><td>Program Studi</td><td>: Teknik Informatika</td></tr>
+    <tr><td>Nama</td><td style="text-align:center"><strong>LULU NAJMI RUMAISHA</strong></td></tr>
+    <tr><td>NPM</td><td style="text-align:center">: 202043501540</td></tr>
+    <tr><td>Fakultas</td><td style="text-align:center">: Teknik dan Ilmu Komputer</td></tr>
+    <tr><td>Program Studi</td><td style="text-align:center">: Teknik Informatika</td></tr>
     <tr><td>Judul Tugas Akhir</td><td>: Aplikasi Sistem Pakar Untuk Mendiagnosa Penyakit
       Gigi dan Mulut Menggunakan Metode Forward Chaining Berbasis Web</td></tr>
   </table>
@@ -111,10 +121,10 @@
 <div class="page front">
   <h2 class="center" style="text-align:center">LEMBAR PENGESAHAN</h2>
   <table class="meta">
-    <tr><td>Nama</td><td>: LULU NAJMI RUMAISHA</td></tr>
-    <tr><td>NPM</td><td>: 202043501540</td></tr>
-    <tr><td>Fakultas</td><td>: Teknik dan Ilmu Komputer</td></tr>
-    <tr><td>Program Studi</td><td>: Teknik Infomatika</td></tr>
+    <tr><td>Nama</td><td style="text-align:center"><strong>LULU NAJMI RUMAISHA</strong></td></tr>
+    <tr><td>NPM</td><td style="text-align:center">: 202043501540</td></tr>
+    <tr><td>Fakultas</td><td style="text-align:center">: Teknik dan Ilmu Komputer</td></tr>
+    <tr><td>Program Studi</td><td style="text-align:center">: Teknik Infomatika</td></tr>
     <tr><td>Judul Tugas Akhir</td><td>: Aplikasi Sistem Pakar Untuk Mendiagnosa Penyakit
       Gigi dan Mulut Menggunakan Metode Forward Chaining Berbasis Web</td></tr>
   </table>
@@ -135,10 +145,16 @@
   <p class="pg">[ Tempat &amp; Tanggal Pengesahan dicetak di lembar asli ]</p>
 </div>
 
-<!-- ============ HALAMAN PERNYATAAN ============ -->
+<!-- ============ LEMBAR PERNYATAAN ============ -->
 <div class="page front">
-  <h2 class="center" style="text-align:center">PERNYATAAN KEASLIAN</h2>
-  <p class="noind">Dengan ini saya menyatakan bahwa tugas akhir dengan judul <em>Aplikasi Sistem Pakar
+  <h2 class="center" style="text-align:center">LEMBAR PERNYATAAN</h2>
+  <p class="noind">Yang bertanda tangan di bawah ini:</p>
+  <table class="meta">
+    <tr><td>Nama</td><td>: LULU NAJMI RUMAISHA</td></tr>
+    <tr><td>NPM</td><td>: 202043501540</td></tr>
+    <tr><td>Program Studi</td><td>: Teknik Informatika</td></tr>
+  </table>
+  <p class="noind" style="margin-top:14px">Dengan ini saya menyatakan bahwa tugas akhir dengan judul <em>Aplikasi Sistem Pakar
     Untuk Mendiagnosa Penyakit Gigi dan Mulut Menggunakan Metode Forward Chaining Berbasis Web</em>
     beserta seluruh isinya adalah benar-benar karya saya sendiri. Saya tidak melakukan penjiplakan atau
     pengutipan dengan cara-cara yang tidak sesuai dengan etika ilmu yang berlaku dalam masyarakat
@@ -148,17 +164,55 @@
     Pendidikan Nasional Bab V Pasal 25 Ayat 2.</p>
   <div class="sign">
     <table>
-      <tr><td class="center">Jakarta, Juli 2024</td></tr>
-      <tr><td class="center">Yang menyatakan,</td></tr>
-      <tr><td class="center" style="padding-top:48px">( Lulu Najmi Rumaisha )</td></tr>
-      <tr><td class="center">NPM. 202043501540</td></tr>
+      <tr><td class="noind" style="text-align:left;padding-top:36px">Jakarta, Juli 2026<br>
+        Yang menyatakan,<br><br><br>
+        ( Lulu Najmi Rumaisha )<br>
+        NPM. 202043501540</td></tr>
     </table>
   </div>
 </div>
 
+<!-- ============ ABSTRAK ============ -->
+<div class="page front">
+  <h2 class="center" style="text-align:center">ABSTRAK</h2>
+  <p class="noind"><strong>Nama</strong>: LULU NAJMI RUMAISHA, NPM: 202043501540</p>
+  <p class="noind"><strong>Judul Tugas Akhir</strong>: Aplikasi Sistem Pakar Untuk Mendiagnosa
+    Penyakit Gigi dan Mulut Menggunakan Metode Forward Chaining Berbasis Web; Jakarta; Fakultas
+    Teknik dan Ilmu Komputer; Program Studi Teknik Informatika; Universitas Indraprasta PGRI,
+    Juli 2026.</p>
+  <p class="noind"><strong>xviii + 5 BAB + 94 Halaman + Lampiran</strong></p>
+  <p class="noind"><strong>Kata Kunci</strong>: Sistem Pakar, Diagnosis, Penyakit Gigi dan Mulut,
+    Forward Chaining, Web.</p>
+  <p class="noind">Penyakit gigi dan mulut merupakan masalah kesehatan yang umum dijumpai dan
+    menuntut penanganan yang cepat serta tepat. Namun, kurangnya pengetahuan masyarakat mengenai
+    gejala dan penanganan awal seringkali menyebabkan keterlambatan dalam mendapatkan perawatan
+    yang sesuai. Penelitian ini bertujuan mengembangkan sistem pakar yang dapat membantu masyarakat
+    dalam mengidentifikasi kemungkinan penyakit gigi dan mulut berdasarkan gejala yang dialami,
+    menggunakan metode <em>Forward Chaining</em>. Subjek penelitian ini adalah Klinik Gigi KPRJ
+    Abdullah &amp; Apotek Nabilah, dengan objek penelitian berupa gejala-gejala klinis pada rongga
+    gigi dan mulut.</p>
+  <p class="noind">Metode <em>Forward Chaining</em> digunakan dalam pengembangan sistem ini untuk
+    menentukan diagnosis berdasarkan gejala yang diinput oleh pengguna, mulai dari fakta yang
+    diketahui (gejala) menuju aturan (<em>rule</em>) hingga diperoleh kesimpulan (penyakit). Basis
+    pengetahuan yang dibangun mencakup <strong>14 penyakit</strong> (P01&ndash;P14),
+    <strong>47 gejala</strong> (G01&ndash;G47), dan <strong>45 aturan</strong> diagnosa. Hasil
+    penelitian ini adalah sebuah aplikasi sistem pakar berbasis web (DentalExpert) yang menampilkan
+    hasil diagnosa beserta tingkat keyakinan, memberikan informasi mengenai penyakit yang mungkin
+    diderita, serta merekomendasikan tindakan penanganan awal.</p>
+  <p class="noind">Pengujian dilakukan melalui lima skenario gejala yang dibandingkan dengan
+    penilaian pakar dokter gigi dan seluruhnya menunjukkan kesesuaian. Aplikasi ini diharapkan
+    bermanfaat bagi masyarakat dalam mengenali gejala penyakit gigi dan mulut sejak dini, sekaligus
+    mendukung operasional Klinik Gigi KPRJ Abdullah &amp; Apotek Nabilah.</p>
+  <p class="noind"><strong>Daftar Pustaka</strong>: 2 Buku, 15 Artikel dalam jurnal (Tahun
+    2019&ndash;2024), 2 Sumber Lainnya.</p>
+  <p class="noind"><strong>Pembimbing</strong>: (Nilma, M.Kom) Pembimbing Materi;
+    (Nurmala Dewi Q, ST., M.Pd) Pembimbing Teknik.</p>
+</div>
+
 <!-- ============ MOTO ============ -->
 <div class="page front">
-  <div style="margin-top:38vh;text-align:center;font-style:italic;line-height:1.8">
+  <h2 class="center" style="text-align:center">MOTO</h2>
+  <div style="margin-top:30vh;text-align:center;font-style:italic;line-height:1.8">
     &ldquo;For I know the plans I have for you,&rdquo; declares the LORD,<br>
     &ldquo;plans to prosper you and not to harm you, plans to give you<br>
     hope and a future.&rdquo;<br>
@@ -182,133 +236,94 @@
     validasi pakar; serta (5) keluarga, sahabat, dan rekan yang senantiasa memberikan dukungan.</p>
   <p class="noind">Penulis menyadari bahwa Tugas Akhir ini masih jauh dari sempurna. Oleh karena
     itu, kritik dan saran yang membangun sangat penulis harapkan. Semoga karya ini bermanfaat.</p>
-  <p class="noind" style="text-align:right">Jakarta, Juli 2024</p>
+  <p class="noind" style="text-align:right">Jakarta, Juli 2026</p>
   <p class="noind" style="text-align:right">Penulis</p>
 </div>
 
 <!-- ============ DAFTAR ISI ============ -->
 <div class="page toc front">
   <h2 style="text-align:center">DAFTAR ISI</h2>
-  <p class="noind"><strong>Isi</strong></p>
-  <ol>
-    <li>LEMBAR PERSETUJUAN UJIAN TUGAS AKHIR</li>
-    <li>LEMBAR PENGESAHAN</li>
-    <li>LEMBAR PERNYATAAN</li>
-    <li>ABSTRAK</li>
-    <li>MOTO</li>
-    <li>PRAKATA</li>
-    <li>DAFTAR ISI</li>
-    <li>DAFTAR TABEL</li>
-    <li>DAFTAR GAMBAR</li>
-    <li>DAFTAR SIMBOL</li>
-    <li>DAFTAR LAMPIRAN</li>
-    <li><a href="#b1">BAB I &mdash; PENDAHULUAN</a></li>
-    <li><a href="#b2">BAB II &mdash; TINJAUAN PUSTAKA</a></li>
-    <li><a href="#b3">BAB III &mdash; METODE PENELITIAN</a></li>
-    <li><a href="#b4">BAB IV &mdash; HASIL DAN PEMBAHASAN</a></li>
-    <li><a href="#b5">BAB V &mdash; KESIMPULAN DAN SARAN</a></li>
-    <li><a href="#ref">DAFTAR PUSTAKA</a></li>
-    <li><a href="#lap">LAMPIRAN</a></li>
-  </ol>
+  <table class="toc-tbl">
+    <tr><td>LEMBAR PERSETUJUAN UJIAN TUGAS AKHIR</td><td class="pgc">ii</td></tr>
+    <tr><td>LEMBAR PENGESAHAN</td><td class="pgc">iii</td></tr>
+    <tr><td>LEMBAR PERNYATAAN</td><td class="pgc">iv</td></tr>
+    <tr><td>ABSTRAK</td><td class="pgc">v</td></tr>
+    <tr><td>MOTO</td><td class="pgc">vi</td></tr>
+    <tr><td>PRAKATA</td><td class="pgc">vii</td></tr>
+    <tr><td>DAFTAR ISI</td><td class="pgc">ix</td></tr>
+    <tr><td>DAFTAR TABEL</td><td class="pgc">xi</td></tr>
+    <tr><td>DAFTAR GAMBAR</td><td class="pgc">xii</td></tr>
+    <tr><td>DAFTAR SIMBOL</td><td class="pgc">xv</td></tr>
+    <tr><td>DAFTAR LAMPIRAN</td><td class="pgc">xviii</td></tr>
+    <tr><td colspan="2" class="bab">BAB I &mdash; PENDAHULUAN</td></tr>
+    <tr><td class="sub">A. Latar Belakang</td><td class="pgc">1</td></tr>
+    <tr><td class="sub">B. Identifikasi Masalah</td><td class="pgc">2</td></tr>
+    <tr><td class="sub">C. Batasan Masalah</td><td class="pgc">3</td></tr>
+    <tr><td class="sub">D. Rumusan Masalah</td><td class="pgc">3</td></tr>
+    <tr><td class="sub">E. Tujuan Penelitian</td><td class="pgc">4</td></tr>
+    <tr><td class="sub">F. Manfaat Penelitian</td><td class="pgc">5</td></tr>
+    <tr><td colspan="2" class="bab">BAB II &mdash; TINJAUAN PUSTAKA</td></tr>
+    <tr><td class="sub">A. Landasan Teori</td><td class="pgc">6</td></tr>
+    <tr><td class="sub">B. Penelitian yang Relevan</td><td class="pgc">15</td></tr>
+    <tr><td colspan="2" class="bab">BAB III &mdash; METODE PENELITIAN</td></tr>
+    <tr><td class="sub">A. Waktu dan Tempat Penelitian</td><td class="pgc">17</td></tr>
+    <tr><td class="sub">B. Tahapan Penelitian</td><td class="pgc">19</td></tr>
+    <tr><td class="sub">C. Algoritma</td><td class="pgc">23</td></tr>
+    <tr><td colspan="2" class="bab">BAB IV &mdash; HASIL DAN PEMBAHASAN</td></tr>
+    <tr><td class="sub">A. Definisi Masalah dan Penyelesaian</td><td class="pgc">25</td></tr>
+    <tr><td class="sub">B. Pembahasan Algoritma dan Basis Pengetahuan</td><td class="pgc">27</td></tr>
+    <tr><td class="sub">C. Pemodelan Perangkat Lunak</td><td class="pgc">35</td></tr>
+    <tr><td class="sub">D. Kelebihan dan Kekurangan</td><td class="pgc">45</td></tr>
+    <tr><td colspan="2" class="bab">BAB V &mdash; KESIMPULAN DAN SARAN</td></tr>
+    <tr><td class="sub">A. Kesimpulan</td><td class="pgc">47</td></tr>
+    <tr><td class="sub">B. Saran</td><td class="pgc">48</td></tr>
+    <tr><td>DAFTAR PUSTAKA</td><td class="pgc">49</td></tr>
+    <tr><td>LAMPIRAN</td><td class="pgc">51</td></tr>
+  </table>
+  <p class="pg">[ Nomor halaman bersifat ilustratif; penomoran sebenarnya mengikuti cetak final ]</p>
 </div>
 
 <!-- ============ DAFTAR TABEL ============ -->
 <div class="page front">
   <h2 style="text-align:center">DAFTAR TABEL</h2>
-  <ol>
-    <li>Tabel 2.1 &mdash; Penelitian yang Relevan</li>
-    <li>Tabel 3.1 &mdash; Jadwal Kegiatan Penelitian</li>
-    <li>Tabel 4.1 &mdash; Daftar Penyakit (P01&ndash;P14)</li>
-    <li>Tabel 4.2 &mdash; Daftar Gejala (representatif)</li>
-    <li>Tabel 4.3 &mdash; Tabel Aturan (Rule Base)</li>
-    <li>Tabel 4.4 &mdash; Tabel Keputusan</li>
-    <li>Tabel 4.5 &mdash; Solusi Penanganan Penyakit</li>
-    <li>Tabel 4.6 &mdash; Hasil Pengujian Sistem</li>
-    <li>Tabel 4.7 &mdash; Rancangan Layar (Halaman)</li>
-  </ol>
+  <table class="toc-tbl">
+    <tr><td>Tabel 2.1 &mdash; Penelitian yang Relevan</td><td class="pgc">15</td></tr>
+    <tr><td>Tabel 3.1 &mdash; Jadwal Kegiatan Penelitian</td><td class="pgc">18</td></tr>
+    <tr><td>Tabel 4.1 &mdash; Daftar Penyakit (P01&ndash;P14)</td><td class="pgc">26</td></tr>
+    <tr><td>Tabel 4.2 &mdash; Daftar Gejala (representatif)</td><td class="pgc">28</td></tr>
+    <tr><td>Tabel 4.3 &mdash; Tabel Aturan (Rule Base)</td><td class="pgc">30</td></tr>
+    <tr><td>Tabel 4.4 &mdash; Tabel Keputusan</td><td class="pgc">32</td></tr>
+    <tr><td>Tabel 4.5 &mdash; Solusi Penanganan Penyakit</td><td class="pgc">34</td></tr>
+    <tr><td>Tabel 4.6 &mdash; Hasil Pengujian Sistem</td><td class="pgc">36</td></tr>
+    <tr><td>Tabel 4.7 &mdash; Rancangan Layar (Halaman)</td><td class="pgc">38</td></tr>
+  </table>
 </div>
 
 <!-- ============ DAFTAR GAMBAR ============ -->
 <div class="page front">
   <h2 style="text-align:center">DAFTAR GAMBAR</h2>
-  <ol>
-    <li>Gambar 2.1 &mdash; Proses Forward Chaining</li>
-    <li>Gambar 3.1 &mdash; Tahapan Penelitian</li>
-    <li>Gambar 3.2 &mdash; Algoritma Metode Forward Chaining</li>
-    <li>Gambar 4.1 &mdash; Pohon Keputusan</li>
-    <li>Gambar 4.2 &mdash; Use Case Diagram</li>
-    <li>Gambar 4.3 &mdash; Class Diagram</li>
-    <li>Gambar 4.4 &mdash; Activity Diagram &mdash; Diagnosis</li>
-    <li>Gambar 4.5 &mdash; Sequence Diagram &mdash; Diagnosis</li>
-    <li>Gambar 4.6 &mdash; Wireframe Beranda (Publik)</li>
-    <li>Gambar 4.7 &mdash; Wireframe Halaman Diagnosa</li>
-    <li>Gambar 4.8 &mdash; Wireframe Halaman Hasil Diagnosis</li>
-    <li>Gambar 4.9 &mdash; Wireframe Halaman Edukasi Penyakit</li>
-    <li>Gambar 4.10 &mdash; Wireframe Dashboard Admin</li>
-    <li>Gambar 4.11 &mdash; Wireframe Halaman Manajemen Aturan</li>
-    <li>Gambar 4.12 &mdash; Tampilan Layar Beranda</li>
-    <li>Gambar 4.13 &mdash; Tampilan Layar Halaman Diagnosa</li>
-    <li>Gambar 4.14 &mdash; Tampilan Layar Hasil Diagnosis</li>
-    <li>Gambar 4.15 &mdash; Tampilan Layar Edukasi Penyakit</li>
-    <li>Gambar 4.16 &mdash; Tampilan Layar Dashboard Admin</li>
-    <li>Gambar 4.17 &mdash; Tampilan Layar Manajemen Aturan</li>
-  </ol>
-</div>
-
-<!-- ============ DAFTAR SIMBOL ============ -->
-<div class="page front">
-  <h2 style="text-align:center">DAFTAR SIMBOL</h2>
-  <ol>
-    <li>Unified Modelling Language</li>
-  </ol>
-</div>
-
-<!-- ============ DAFTAR LAMPIRAN ============ -->
-<div class="page front">
-  <h2 style="text-align:center">DAFTAR LAMPIRAN</h2>
-  <ol>
-    <li>Lampiran 1 &mdash; Daftar Riwayat Hidup Penulis</li>
-    <li>Lampiran 2 &mdash; Kartu Asistensi Bimbingan Tugas Akhir</li>
-    <li>Lampiran 3 &mdash; Surat Izin Penelitian dari Klinik Gigi KPRJ Abdullah</li>
-    <li>Lampiran 4 &mdash; Listing Program</li>
-  </ol>
-</div>
-
-<!-- ============ ABSTRAK ============ -->
-<div class="page front">
-  <h2 class="center" style="text-align:center">ABSTRAK</h2>
-  <p class="noind"><strong>A. Nama</strong>: LULU NAJMI RUMAISHA, NPM: 202043501540</p>
-  <p class="noind"><strong>B. Judul Tugas Akhir</strong>: Aplikasi Sistem Pakar Untuk Mendiagnosa
-    Penyakit Gigi dan Mulut Menggunakan Metode Forward Chaining Berbasis Web; Jakarta; Fakultas
-    Teknik dan Ilmu Komputer; Program Studi Teknik Informatika; Universitas Indraprasta PGRI,
-    Juli 2024.</p>
-  <p class="noind"><strong>C.</strong> xviii + 5 BAB + 94 Halaman + Lampiran</p>
-  <p class="noind"><strong>D. Kata Kunci</strong>: Sistem Pakar, Diagnosis, Penyakit Gigi dan Mulut,
-    Forward Chaining, Web.</p>
-  <p class="noind"><strong>E.</strong> Penyakit gigi dan mulut merupakan masalah kesehatan yang umum
-    dijumpai dan menuntut penanganan yang cepat serta tepat. Namun, kurangnya pengetahuan masyarakat
-    mengenai gejala dan penanganan awal seringkali menyebabkan keterlambatan dalam mendapatkan
-    perawatan yang sesuai. Penelitian ini bertujuan mengembangkan sistem pakar yang dapat membantu
-    masyarakat dalam mengidentifikasi kemungkinan penyakit gigi dan mulut berdasarkan gejala yang
-    dialami, menggunakan metode <em>Forward Chaining</em>. Subjek penelitian ini adalah Klinik Gigi
-    KPRJ Abdullah &amp; Apotek Nabilah, dengan objek penelitian berupa gejala-gejala klinis pada
-    rongga gigi dan mulut.</p>
-  <p class="noind">Metode <em>Forward Chaining</em> digunakan dalam pengembangan sistem ini untuk
-    menentukan diagnosis berdasarkan gejala yang diinput oleh pengguna, mulai dari fakta yang
-    diketahui (gejala) menuju aturan (<em>rule</em>) hingga diperoleh kesimpulan (penyakit). Basis
-    pengetahuan yang dibangun mencakup <strong>14 penyakit</strong> (P01&ndash;P14),
-    <strong>47 gejala</strong> (G01&ndash;G47), dan <strong>45 aturan</strong> diagnosa. Hasil
-    penelitian ini adalah sebuah aplikasi sistem pakar berbasis web (DentalExpert) yang menampilkan
-    hasil diagnosa beserta tingkat keyakinan, memberikan informasi mengenai penyakit yang mungkin
-    diderita, serta merekomendasikan tindakan penanganan awal.</p>
-  <p class="noind">Pengujian dilakukan melalui lima skenario gejala yang dibandingkan dengan
-    penilaian pakar dokter gigi dan seluruhnya menunjukkan kesesuaian. Aplikasi ini diharapkan
-    bermanfaat bagi masyarakat dalam mengenali gejala penyakit gigi dan mulut sejak dini, sekaligus
-    mendukung operasional Klinik Gigi KPRJ Abdullah &amp; Apotek Nabilah.</p>
-  <p class="noind"><strong>F. Daftar Pustaka</strong>: 2 Buku, 15 Artikel dalam jurnal (Tahun
-    2019&ndash;2024), 2 Sumber Lainnya.</p>
-  <p class="noind"><strong>G. Pembimbing</strong>: (Nilma, M.Kom) Pembimbing Materi;
-    (Nurmala Dewi Q, ST., M.Pd) Pembimbing Teknik.</p>
+  <table class="toc-tbl">
+    <tr><td>Gambar 2.1 &mdash; Proses Forward Chaining</td><td class="pgc">16</td></tr>
+    <tr><td>Gambar 3.1 &mdash; Tahapan Penelitian</td><td class="pgc">20</td></tr>
+    <tr><td>Gambar 3.2 &mdash; Algoritma Metode Forward Chaining</td><td class="pgc">24</td></tr>
+    <tr><td>Gambar 4.1 &mdash; Pohon Keputusan</td><td class="pgc">27</td></tr>
+    <tr><td>Gambar 4.2 &mdash; Use Case Diagram</td><td class="pgc">36</td></tr>
+    <tr><td>Gambar 4.3 &mdash; Class Diagram</td><td class="pgc">37</td></tr>
+    <tr><td>Gambar 4.4 &mdash; Activity Diagram &mdash; Diagnosis</td><td class="pgc">38</td></tr>
+    <tr><td>Gambar 4.5 &mdash; Sequence Diagram &mdash; Diagnosis</td><td class="pgc">39</td></tr>
+    <tr><td>Gambar 4.6 &mdash; Wireframe Beranda (Publik)</td><td class="pgc">40</td></tr>
+    <tr><td>Gambar 4.7 &mdash; Wireframe Halaman Diagnosa</td><td class="pgc">41</td></tr>
+    <tr><td>Gambar 4.8 &mdash; Wireframe Halaman Hasil Diagnosis</td><td class="pgc">42</td></tr>
+    <tr><td>Gambar 4.9 &mdash; Wireframe Halaman Edukasi Penyakit</td><td class="pgc">43</td></tr>
+    <tr><td>Gambar 4.10 &mdash; Wireframe Dashboard Admin</td><td class="pgc">44</td></tr>
+    <tr><td>Gambar 4.11 &mdash; Wireframe Halaman Manajemen Aturan</td><td class="pgc">45</td></tr>
+    <tr><td>Gambar 4.12 &mdash; Tampilan Layar Beranda</td><td class="pgc">46</td></tr>
+    <tr><td>Gambar 4.13 &mdash; Tampilan Layar Halaman Diagnosa</td><td class="pgc">47</td></tr>
+    <tr><td>Gambar 4.14 &mdash; Tampilan Layar Hasil Diagnosis</td><td class="pgc">48</td></tr>
+    <tr><td>Gambar 4.15 &mdash; Tampilan Layar Edukasi Penyakit</td><td class="pgc">49</td></tr>
+    <tr><td>Gambar 4.16 &mdash; Tampilan Layar Dashboard Admin</td><td class="pgc">50</td></tr>
+    <tr><td>Gambar 4.17 &mdash; Tampilan Layar Manajemen Aturan</td><td class="pgc">51</td></tr>
+  </table>
 </div>
 
 <!-- ============ DAFTAR SIMBOL ============ -->
@@ -354,12 +369,12 @@
 <!-- ============ DAFTAR LAMPIRAN ============ -->
 <div class="page front">
   <h2 style="text-align:center">DAFTAR LAMPIRAN</h2>
-  <ol>
-    <li>Lampiran 1 &mdash; Daftar Riwayat Hidup Penulis</li>
-    <li>Lampiran 2 &mdash; Kartu Asistensi Bimbingan Tugas Akhir</li>
-    <li>Lampiran 3 &mdash; Surat Izin Penelitian dari Klinik Gigi KPRJ Abdullah</li>
-    <li>Lampiran 4 &mdash; Listing Program</li>
-  </ol>
+  <table class="toc-tbl">
+    <tr><td><strong>Lampiran 1 &mdash; Daftar Riwayat Hidup Penulis</strong></td><td class="pgc">52</td></tr>
+    <tr><td><strong>Lampiran 2 &mdash; Kartu Asistensi Bimbingan Tugas Akhir</strong></td><td class="pgc">53</td></tr>
+    <tr><td><strong>Lampiran 3 &mdash; Surat Izin Penelitian dari Klinik Gigi KPRJ Abdullah</strong></td><td class="pgc">54</td></tr>
+    <tr><td><strong>Lampiran 4 &mdash; Listing Program</strong></td><td class="pgc">55</td></tr>
+  </table>
 </div>
 
 <!-- ============ BAB I ============ -->
@@ -461,16 +476,16 @@ penelitian ini:</p>
 </ol>
 
 <h2>F. Manfaat Penelitian</h2>
-<h3>F.1 Bagi UNINDRA</h3>
-<ol>
+<h3>1. Bagi Universitas Indraprasta PGRI</h3>
+<ol type="a">
   <li>Menjadi kontribusi karya ilmiah mahasiswa Program Studi Teknik Informatika, Fakultas Teknik
-      dan Ilmu Komputer, Universitas Indraprasta PGRI (UNINDRA) di bidang kecerdasan buatan.</li>
+      dan Ilmu Komputer, Universitas Indraprasta PGRI di bidang kecerdasan buatan.</li>
   <li>Menjadi referensi dan bahan ajar mengenai penerapan metode <em>Forward Chaining</em> pada
       sistem pakar kesehatan.</li>
   <li>Menambah repositori penelitian institusi terkait pengembangan aplikasi berbasis web.</li>
 </ol>
-<h3>F.2 Bagi Klinik KPRJ Abdullah &amp; Apotek Nabilah</h3>
-<ol>
+<h3>2. Bagi Klinik KPRJ Abdullah &amp; Apotek Nabilah</h3>
+<ol type="a">
   <li>Membantu klinik dalam skrining awal penyakit gigi dan mulut sehingga pasien lebih cepat
       mendapat arahan penanganan.</li>
   <li>Mempermudah dokter dan admin dalam pendokumentasian diagnosis, manajemen pasien, antrian,
@@ -486,7 +501,7 @@ penelitian ini:</p>
 
 <h2>A. Landasan Teori</h2>
 
-<h3>A.1 Sistem Pakar (Expert System)</h3>
+<h3>1. Sistem Pakar</h3>
 <p>Sistem pakar merupakan cabang dari kecerdasan buatan yang dirancang untuk meniru kemampuan
 pemecahan masalah seorang pakar dalam domain tertentu. Menurut Giarratano dan Riley (2005),
 sistem pakar adalah program komputer yang menggunakan pengetahuan dan inferensi untuk memecahkan
@@ -500,7 +515,7 @@ kemampuan memberikan konsultasi secara konsisten tanpa dipengaruhi kelelahan, se
 berulang kali. Oleh karena itu, pendekatan sistem pakar sangat relevan diaplikasikan untuk
 membantu masyarakat mengenali kemungkinan penyakit gigi dan mulut sejak dini.</p>
 
-<h3>A.2 Forward Chaining</h3>
+<h3>2. Forward Chaining</h3>
 <p><em>Forward chaining</em> adalah strategi penalaran maju (<em>data-driven</em>) yang memulai
 proses dari kumpulan fakta yang diketahui, kemudian mencocokannya dengan bagian anteseden
 (<em>IF</em>) dari setiap aturan, dan berakhir pada kesimpulan (<em>THEN</em>) apabila aturan
@@ -528,7 +543,7 @@ dan ambang batas adaptif 70% (dua gejala) atau 55% (&ge; tiga gejala).</p>
 </svg>
 <p class="center caption"><strong>Gambar 2.1 &mdash; Proses Forward Chaining</strong></p>
 
-<h3>A.3 Kesehatan Gigi dan Mulut</h3>
+<h3>3. Kesehatan Gigi dan Mulut</h3>
 <p>Kesehatan gigi dan mulut merupakan bagian tak terpisahkan dari kesehatan tubuh secara keseluruhan,
 sebagaimana diuraikan pada Bab I. Gangguan pada rongga mulut mencakup spektrum yang luas, mulai dari
 gangguan ringan seperti sariawan (<em>stomatitis</em>) dan gigi sensitif, hingga kondisi destruktif
@@ -537,7 +552,7 @@ gejala diabaikan, infeksi dapat meluas dan memerlukan penanganan invasif yang bi
 Oleh karena itu, pemahaman masyarakat terhadap tanda klinis awal menjadi kunci, dan sistem pakar
 berbasis web hadir sebagai jembatan edukasi sekaligus skrining awal yang mudah diakses.</p>
 
-<h3>A.4 Penyakit Gigi dan Mulut</h3>
+<h3>4. Penyakit Gigi dan Mulut</h3>
 <p>Penelitian ini memfokuskan pada empat belas jenis penyakit gigi dan mulut yang umum ditemui di
 klinik, yaitu P01 Stomatitis, P02 Abses Gigi, P03 Karies, P04 Halitosis, P05 Periodontitis,
 P06 Gingivitis, P07 Kanker Mulut, P08 Abrasi Gigi, P09 Herpes Labialis, P10 Cheilitis, P11 Maloklusi,
@@ -545,7 +560,7 @@ P12 Persistensi Gigi Sulung, P13 Gigi Sensitif, dan P14 Glositis. Keempat belas 
 memiliki gejala yang sebagian tumpang tindih, sehingga diperlukan pendekatan sistem pakar untuk
 membedakannya secara terukur.</p>
 
-<h3>A.5 Website</h3>
+<h3>5. Website</h3>
 <p>Aplikasi disajikan sebagai sistem berbasis <em>website</em> yang diakses melalui peramban
 (<em>browser</em>) tanpa instalasi tambahan, sehingga dapat digunakan masyarakat luas kapan pun
 dan di mana pun terdapat koneksi internet. Pendekatan berbasis web juga memudahkan pemeliharaan
@@ -553,7 +568,7 @@ serta pembaruan basis pengetahuan oleh admin klinik, karena seluruh proses berja
 <em>server</em> dan diakses melalui antarmuka yang seragam. Selain itu, pengguna tidak perlu
 memiliki perangkat dengan spesifikasi tinggi, cukup perangkat dengan peramban modern.</p>
 
-<h3>A.6 PHP</h3>
+<h3>6. PHP</h3>
 <p><strong>PHP</strong> (Hypertext Preprocessor) digunakan sebagai bahasa pemrograman sisi server
 yang mengeksekusi logika inferensi <em>forward chaining</em> serta berinteraksi dengan basis data
 melalui ekstensi PDO (<em>PHP Data Objects</em>). Pemilihan PHP didasarkan pada ketersediaannya
@@ -561,14 +576,14 @@ pada lingkungan XAMPP secara bawaan, komunitas yang luas, serta kemudahan integr
 Skrip PHP bertugas menerima masukan gejala dari pengguna, memanggil kelas <code>ExpertEngine</code>,
 kemudian menyusun dan menampilkan hasil diagnosis ke antarmuka.</p>
 
-<h3>A.7 HTML</h3>
+<h3>7. HTML</h3>
 <p><strong>HTML</strong> (HyperText Markup Language) berperan menyusun struktur dan kerangka halaman
 web, termasuk formulir pemilihan gejala dan penyajian hasil diagnosis. Setiap elemen, mulai dari
 judul, paragraf, tabel, hingga bilah navigasi, ditandai dengan ragam HTML yang sesuai agar
 terbaca baik oleh peramban maupun oleh teknologi pembantu (<em>accessibility</em>). HTML juga
 menjadi fondasi bagi CSS dan JavaScript dalam membentuk tampilan yang utuh.</p>
 
-<h3>A.8 MySQL</h3>
+<h3>8. MySQL</h3>
 <p><strong>MySQL</strong> merupakan sistem manajemen basis data relasional yang menyimpan seluruh
 data penyakit, gejala, aturan, hasil diagnosis, umpan balik, serta log aktivitas aplikasi. Data
 disusun dalam beberapa tabel yang saling berelasi, seperti <code>diseases</code>,
@@ -576,42 +591,42 @@ disusun dalam beberapa tabel yang saling berelasi, seperti <code>diseases</code>
 pencarian dan pembaruan yang efisien. Penggunaan MySQL menjamin konsistensi serta durabilitas data
 diagnosis yang dihasilkan sistem.</p>
 
-<h3>A.9 XAMPP</h3>
+<h3>9. XAMPP</h3>
 <p><strong>XAMPP</strong> adalah paket yang menyediakan lingkungan Apache, MySQL, dan PHP secara
 lokal, sehingga memudahkan pengembangan dan pengujian aplikasi sebelum penyebaran. Dengan XAMPP,
 peneliti dapat menjalankan server web dan basis data di komputer pribadi tanpa konfigurasi rumit,
 lalu memigrasikan hasilnya ke server produksi apabila diperlukan. Hal ini mempercepat siklus
 percobaan terhadap mesin inferensi yang dikembangkan.</p>
 
-<h3>A.10 CSS</h3>
+<h3>10. CSS</h3>
 <p><strong>CSS</strong> (Cascading Style Sheets) mengatur tata letak dan tampilan visual halaman
 agar antarmuka terlihat rapi, konsisten, dan nyaman digunakan pengunjung maupun admin. Melalui CSS,
 elemen seperti warna merek, jarak antar bagian, serta responsivitas layar diatur terpusat sehingga
 perubahan tema dapat dilakukan tanpa mengubah struktur HTML. Penggunaan kerangka bergaya juga
 membantu menjaga keseragaman antar halaman.</p>
 
-<h3>A.11 JavaScript</h3>
+<h3>11. JavaScript</h3>
 <p><strong>JavaScript</strong> memberikan interaktivitas pada sisi klien, seperti validasi formulir
 secara langsung, pertukaran data tanpa muat ulang halaman, serta penyajian grafik statistik.
 Dengan JavaScript, pengguna mendapat umpan balik instan saat memilih gejala, sementara admin
 memperoleh visualisasi data diagnosis pada dashboard. Hal ini meningkatkan pengalaman pengguna
 tanpa harus bergantung sepenuhnya pada pemuatan ulang dari server.</p>
 
-<h3>A.12 Framework Bootstrap</h3>
+<h3>12. Framework Bootstrap</h3>
 <p>Kerangka <strong>Bootstrap</strong> (ditambah Tailwind/DaisyUI) mempercepat pembuatan antarmuka
 yang responsif dan seragam di berbagai ukuran layar perangkat. Komponen siap pakai seperti kartu,
 tombol, serta bilah navigasi meminimalkan penulisan CSS dari awal, sekaligus menjamin tampilan
 tetap konsisten antara perangkat desktop dan seluler. Pendekatan ini relevan mengingat pengguna
 sistem sebagian besar mengakses melalui telepon genggam.</p>
 
-<h3>A.13 Sublime Text</h3>
+<h3>13. Sublime Text</h3>
 <p>Penulisan dan penyuntingan kode sumber dilakukan menggunakan editor <strong>Sublime Text</strong>
 yang ringan serta mendukung berbagai bahasa pemrograman dan plugin bantu. Editor ini memungkinkan
 navigasi berkas yang cepat, penanda sintaksis, serta pencarian massal, sehingga mempercepat proses
 pengembangan kelas <code>ExpertEngine</code> dan berkas antarmuka. Pemilihan editor bersifat personal
 dan tidak memengaruhi hasil akhir aplikasi.</p>
 
-<h3>A.14 Unified Modelling Language (UML)</h3>
+<h3>14. Unified Modelling Language (UML)</h3>
 <p><strong>UML</strong> (<em>Unified Modelling Language</em>) digunakan untuk memodelkan sistem,
 meliputi <em>use case diagram</em>, <em>activity diagram</em>, dan <em>sequence diagram</em>, guna
 memudahkan perancangan dan dokumentasi alur aplikasi. Ketiga diagram tersebut menggambarkan
@@ -620,14 +635,17 @@ secara berurutan. Pemodelan UML membantu menyelaraskan pemahaman antara peneliti
 dan pakar klinik sebelum kode diimplementasikan.</p>
 
 <h2>B. Penelitian yang Relevan</h2>
-<p class="center caption"><strong>Tabel 2.1 &mdash; Penelitian yang Relevan</strong></p>
+<p>Dalam penelitian, seorang penulis biasanya mengacu pada penelitian terdahulu yang relevan dengan
+penelitian yang akan dilaksanakan saat ini. Berikut ini beberapa hasil penelitian yang relevan dijadikan
+bahan referensi bagi peneliti:</p>
 <table>
-  <tr><th>No</th><th>Peneliti</th><th>Metode</th><th>Hasil</th></tr>
-  <tr><td>1</td><td>Putri Suci Dwi (2020)</td><td>Forward &amp; Backward</td><td>Sistem pakar penyakit anak</td></tr>
-  <tr><td>2</td><td>Marbun &amp; Kamil (2022)</td><td>Certainty Factor</td><td>Bobot kepercayaan</td></tr>
-  <tr><td>3</td><td>NurJumala &amp; Adi (2022)</td><td>Forward Chaining</td><td>Website teruji pakar THT</td></tr>
-  <tr><td>4</td><td>Sanjaya (2024)</td><td>Forward Chaining</td><td>Aplikasi web gigi (Kumag)</td></tr>
+  <tr><th>No</th><th>Peneliti</th><th>Judul Penelitian</th><th>Metode</th><th>Hasil Penelitian</th></tr>
+  <tr><td>1</td><td>Putri Suci Dwi (2020)</td><td>Sistem Pakar Diagnosa Penyakit pada Anak Menggunakan Metode Forward dan Backward Chaining</td><td>Forward &amp; Backward Chaining</td><td>Membangun sistem pakar yang mampu mendiagnosa penyakit pada anak dengan menggabungkan pencarian maju dan mundur, sehingga tingkat akurasi diagnosis meningkat dibandingkan penentuan secara manual oleh orang tua.</td></tr>
+  <tr><td>2</td><td>Marbun &amp; Kamil (2022)</td><td>Sistem Pakar dengan Metode Certainty Factor</td><td>Certainty Factor</td><td>Menerapkan pembobotan tingkat kepercayaan (<em>certainty factor</em>) untuk mengukur keyakinan hasil diagnosis, yang berguna ketika gejala bersifat tidak pasti dan saling tumpang tindih.</td></tr>
+  <tr><td>3</td><td>NurJumala &amp; Adi (2022)</td><td>Sistem Pakar Diagnosa Penyakit THT Berbasis Web dengan Forward Chaining</td><td>Forward Chaining</td><td>Mengembangkan aplikasi web diagnosis penyakit THT yang divalidasi oleh pakar; pengujian menunjukkan kesesuaian antara hasil sistem dan penilaian dokter THT.</td></tr>
+  <tr><td>4</td><td>Sanjaya (2024)</td><td>Aplikasi Sistem Pakar Diagnosa Penyakit Gigi Berbasis Web (Kumag) Menggunakan Forward Chaining</td><td>Forward Chaining</td><td>Membuat aplikasi web Kumag untuk diagnosis penyakit gigi secara murni menggunakan <em>forward chaining</em>; menjadi rujukan langsung bagi penelitian ini dalam cakupan domain gigi dan mulut.</td></tr>
 </table>
+<p class="center caption"><strong>Tabel 2.1 &mdash; Penelitian yang Relevan</strong></p>
 <p>Penelitian-penelitian tersebut memperlihatkan bahwa metode <em>forward chaining</em> terbukti
 efektif untuk diagnosis berbasis gejala. Penelitian Putri Suci Dwi (2020) mengombinasikan
 <em>forward</em> dan <em>backward chaining</em> pada penyakit anak, sementara Marbun &amp; Kamil
@@ -645,23 +663,25 @@ dapat langsung dimanfaatkan dalam alur layanan klinik.</p>
 
 <h2>A. Waktu dan Tempat Penelitian</h2>
 
-<h3>A.1 Waktu Penelitian</h3>
+<h3>1. Waktu Penelitian</h3>
 <p>Penelitian ini dilaksanakan mulai dari tahap studi pustaka, pengumpulan data, perancangan,
 implementasi, hingga pengujian pada periode 2023&ndash;2024. Keseluruhan tahapan penelitian
 diselesaikan secara bertahap agar setiap komponen aplikasi dapat divalidasi sebelum dilanjutkan
 ke tahap berikutnya.</p>
 
-<h3>A.2 Tempat Penelitian</h3>
+<h3>2. Tempat Penelitian</h3>
 <p>Kegiatan pengumpulan data serta validasi basis pengetahuan dilakukan di Klinik Gigi KPRJ Abdullah
 &amp; Apotek Nabilah, Jakarta. Pengembangan perangkat lunak dilakukan menggunakan lingkungan XAMPP
 (Apache, MySQL, PHP) pada sistem operasi Windows, dengan editor Sublime Text, serta perangkat
 pengujian berupa komputer dan peramban web standar.</p>
 
-<h3>A.3 Jadwal Kegiatan</h3>
-<p class="center caption"><strong>Tabel 3.1 &mdash; Jadwal Kegiatan Penelitian</strong></p>
+<h3>3. Jadwal Kegiatan</h3>
+<p>Penelitian ini dilaksanakan dalam rentang enam bulan pada tahun 2026, mulai Januari hingga Juni 2026.
+Rincian jadwal kegiatan disajikan pada Tabel 3.1 berikut.</p>
+<p class="center caption"><strong>Tabel 3.1 &mdash; Jadwal Kegiatan Penelitian (2026)</strong></p>
 <table>
-  <tr><th rowspan="2">No</th><th rowspan="2">Kegiatan</th><th colspan="6">Bulan ke-</th></tr>
-  <tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+  <tr><th rowspan="2">No</th><th rowspan="2">Kegiatan</th><th colspan="6">Bulan (2026)</th></tr>
+  <tr><th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>Mei</th><th>Jun</th></tr>
   <tr><td>1</td><td>Studi Pustaka &amp; Perumusan Masalah</td><td style="text-align:center">&#10003;</td><td></td><td></td><td></td><td></td><td></td></tr>
   <tr><td>2</td><td>Pengumpulan Data &amp; Validasi Pakar</td><td style="text-align:center">&#10003;</td><td style="text-align:center">&#10003;</td><td></td><td></td><td></td><td></td></tr>
   <tr><td>3</td><td>Perancangan Sistem &amp; UML</td><td></td><td style="text-align:center">&#10003;</td><td style="text-align:center">&#10003;</td><td></td><td></td><td></td></tr>
