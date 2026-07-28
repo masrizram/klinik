@@ -38,9 +38,9 @@ KPRJ/
 │   └── js/             # JS dipisah per modul (admin-<fitur>.js) agar mudah dibaca
 ├── uploads/           # File unggahan (gambar penyakit, dll)
 ├── logs/              # Log error (tidak bisa diakses publik)
-├── docs/              # Dokumen skripsi (bab, UML, flowchart)
+├── docs/              # Dokumen skripsi (bab, UML, flowchart) — di-host di GitHub Pages
 ├── index.php          # Beranda / landing page
-└── klinik_gigi.sql    # Struktur & data awal database
+└── database.sql       # Struktur & data awal database
 ```
 
 > **Catatan pola admin**: `index.php` hanya menangani render halaman (GET),
@@ -51,7 +51,7 @@ KPRJ/
 
 1. Letakkan folder `KPRJ` di `C:\xampp\htdocs\`.
 2. Nyalakan Apache & MySQL di XAMPP Control Panel.
-3. Buat database `klinik_gigi`, lalu impor `klinik_gigi.sql`.
+3. Buat database `klinik_gigi`, lalu impor `database.sql`.
 4. Buka `http://localhost/KPRJ` di browser.
 
 ## Akun Default
@@ -62,6 +62,26 @@ KPRJ/
 
 > Catatan: password disimpan dengan `password_hash()` (bcrypt). Ganti lewat menu
 > "Ganti Password" setelah login.
+
+## Dokumentasi Online (GitHub Pages)
+
+Seluruh dokumen skripsi (Bab I–V, UML, flowchart, manual book) sudah di-hosting
+secara gratis di GitHub Pages dan bisa dibuka **tanpa instalasi** oleh dosen/penguji:
+
+🔗 **https://masrizram.github.io/klinik/**
+
+Daftar isi dokumentasi (juga tersedia di `docs/index.html`):
+- `docs/index.html` — beranda & indeks dokumen
+- `docs/skripsi-kprj.html` — naskah skripsi lengkap (Bab I–V)
+- `docs/bab1-2.html`, `docs/bab3-4.html`, `docs/bab5.html` — per bab
+- `docs/uml-diagrams.html` — diagram UML (use case, class, activity, sequence)
+- `docs/use-case-diagram.html` — diagram use case
+- `docs/rule-tree.html` — pohon aturan (rule tree)
+- `docs/forward-chaining-flow.html` — alur Forward Chaining
+- `docs/manual-book.html` — manual book / panduan penggunaan
+
+> Sumber GitHub Pages diambil dari folder `docs/` pada branch `main`
+> (pengaturan: Settings → Pages → Build from `main` /docs folder).
 
 ## Alur Diagnosis (Forward Chaining)
 
