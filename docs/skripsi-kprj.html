@@ -178,13 +178,15 @@
   </ol>
   <h3 style="margin-top:24px">Daftar Gambar</h3>
   <ol>
-    <li>Gambar 4.1 &mdash; Beranda (Publik)</li>
-    <li>Gambar 4.2 &mdash; Edukasi Penyakit</li>
-    <li>Gambar 4.3 &mdash; Dashboard Admin</li>
-    <li>Gambar 4.4 &mdash; Manajemen Aturan</li>
-    <li>Gambar 4.5 &mdash; Use Case Diagram</li>
-    <li>Gambar 4.6 &mdash; Activity Diagram &mdash; Diagnosis</li>
-    <li>Gambar 4.7 &mdash; Sequence Diagram &mdash; Diagnosis</li>
+    <li>Gambar 4.1 &mdash; Wireframe Beranda (Publik)</li>
+    <li>Gambar 4.2 &mdash; Wireframe Halaman Diagnosa</li>
+    <li>Gambar 4.3 &mdash; Wireframe Halaman Hasil Diagnosis</li>
+    <li>Gambar 4.4 &mdash; Wireframe Halaman Edukasi Penyakit</li>
+    <li>Gambar 4.5 &mdash; Wireframe Dashboard Admin</li>
+    <li>Gambar 4.6 &mdash; Wireframe Halaman Manajemen Aturan</li>
+    <li>Gambar 4.7 &mdash; Use Case Diagram</li>
+    <li>Gambar 4.8 &mdash; Activity Diagram &mdash; Diagnosis</li>
+    <li>Gambar 4.9 &mdash; Sequence Diagram &mdash; Diagnosis</li>
   </ol>
 </div>
 
@@ -211,6 +213,12 @@
     <strong>45 aturan</strong> diagnosa. Hasil penelitian ini adalah sebuah aplikasi sistem pakar berbasis
     web (DentalExpert) yang menampilkan hasil diagnosa beserta tingkat keyakinan, memberikan informasi
     mengenai penyakit yang mungkin diderita, serta merekomendasikan tindakan penanganan awal.</p>
+  <p>Pengujian dilakukan melalui lima skenario gejala yang dibandingkan dengan penilaian pakar dokter gigi
+    dan seluruhnya menunjukkan kesesuaian. Hal ini mengindikasikan bahwa pendekatan
+    <em>weighted partial matching</em> dengan ambang batas adaptif mampu menghasilkan diagnosis yang
+    andal sebagai alat bantu skrining awal. Aplikasi ini diharapkan bermanfaat bagi masyarakat dalam
+    mengenali gejala penyakit gigi dan mulut sejak dini, sekaligus mendukung operasional Klinik Gigi
+    KPRJ Abdullah &amp; Apotek Nabilah melalui fitur manajemen dan edukasi.</p>
 </div>
 
 <!-- ============ BAB I ============ -->
@@ -388,45 +396,76 @@ membedakannya secara terukur.</p>
 <h3>A.5 Website</h3>
 <p>Aplikasi disajikan sebagai sistem berbasis <em>website</em> yang diakses melalui peramban
 (<em>browser</em>) tanpa instalasi tambahan, sehingga dapat digunakan masyarakat luas kapan pun
-dan di mana pun terdapat koneksi internet.</p>
+dan di mana pun terdapat koneksi internet. Pendekatan berbasis web juga memudahkan pemeliharaan
+serta pembaruan basis pengetahuan oleh admin klinik, karena seluruh proses berjalan di sisi
+<em>server</em> dan diakses melalui antarmuka yang seragam. Selain itu, pengguna tidak perlu
+memiliki perangkat dengan spesifikasi tinggi, cukup perangkat dengan peramban modern.</p>
 
 <h3>A.6 PHP</h3>
 <p><strong>PHP</strong> (Hypertext Preprocessor) digunakan sebagai bahasa pemrograman sisi server
 yang mengeksekusi logika inferensi <em>forward chaining</em> serta berinteraksi dengan basis data
-melalui ekstensi PDO (<em>PHP Data Objects</em>).</p>
+melalui ekstensi PDO (<em>PHP Data Objects</em>). Pemilihan PHP didasarkan pada ketersediaannya
+pada lingkungan XAMPP secara bawaan, komunitas yang luas, serta kemudahan integrasi dengan MySQL.
+Skrip PHP bertugas menerima masukan gejala dari pengguna, memanggil kelas <code>ExpertEngine</code>,
+kemudian menyusun dan menampilkan hasil diagnosis ke antarmuka.</p>
 
 <h3>A.7 HTML</h3>
 <p><strong>HTML</strong> (HyperText Markup Language) berperan menyusun struktur dan kerangka halaman
-web, termasuk formulir pemilihan gejala dan penyajian hasil diagnosis.</p>
+web, termasuk formulir pemilihan gejala dan penyajian hasil diagnosis. Setiap elemen, mulai dari
+judul, paragraf, tabel, hingga bilah navigasi, ditandai dengan ragam HTML yang sesuai agar
+terbaca baik oleh peramban maupun oleh teknologi pembantu (<em>accessibility</em>). HTML juga
+menjadi fondasi bagi CSS dan JavaScript dalam membentuk tampilan yang utuh.</p>
 
 <h3>A.8 MySQL</h3>
 <p><strong>MySQL</strong> merupakan sistem manajemen basis data relasional yang menyimpan seluruh
-data penyakit, gejala, aturan, hasil diagnosis, umpan balik, serta log aktivitas aplikasi.</p>
+data penyakit, gejala, aturan, hasil diagnosis, umpan balik, serta log aktivitas aplikasi. Data
+disusun dalam beberapa tabel yang saling berelasi, seperti <code>diseases</code>,
+<code>symptoms</code>, <code>rules</code>, dan <code>rule_symptoms</code>, sehingga memungkinkan
+pencarian dan pembaruan yang efisien. Penggunaan MySQL menjamin konsistensi serta durabilitas data
+diagnosis yang dihasilkan sistem.</p>
 
 <h3>A.9 XAMPP</h3>
 <p><strong>XAMPP</strong> adalah paket yang menyediakan lingkungan Apache, MySQL, dan PHP secara
-lokal, sehingga memudahkan pengembangan dan pengujian aplikasi sebelum penyebaran.</p>
+lokal, sehingga memudahkan pengembangan dan pengujian aplikasi sebelum penyebaran. Dengan XAMPP,
+peneliti dapat menjalankan server web dan basis data di komputer pribadi tanpa konfigurasi rumit,
+lalu memigrasikan hasilnya ke server produksi apabila diperlukan. Hal ini mempercepat siklus
+percobaan terhadap mesin inferensi yang dikembangkan.</p>
 
 <h3>A.10 CSS</h3>
 <p><strong>CSS</strong> (Cascading Style Sheets) mengatur tata letak dan tampilan visual halaman
-agar antarmuka terlihat rapi, konsisten, dan nyaman digunakan pengunjung maupun admin.</p>
+agar antarmuka terlihat rapi, konsisten, dan nyaman digunakan pengunjung maupun admin. Melalui CSS,
+elemen seperti warna merek, jarak antar bagian, serta responsivitas layar diatur terpusat sehingga
+perubahan tema dapat dilakukan tanpa mengubah struktur HTML. Penggunaan kerangka bergaya juga
+membantu menjaga keseragaman antar halaman.</p>
 
 <h3>A.11 JavaScript</h3>
 <p><strong>JavaScript</strong> memberikan interaktivitas pada sisi klien, seperti validasi formulir
-secara langsung, pertukaran data tanpa muat ulang halaman, serta penyajian grafik statistik.</p>
+secara langsung, pertukaran data tanpa muat ulang halaman, serta penyajian grafik statistik.
+Dengan JavaScript, pengguna mendapat umpan balik instan saat memilih gejala, sementara admin
+memperoleh visualisasi data diagnosis pada dashboard. Hal ini meningkatkan pengalaman pengguna
+tanpa harus bergantung sepenuhnya pada pemuatan ulang dari server.</p>
 
 <h3>A.12 Framework Bootstrap</h3>
 <p>Kerangka <strong>Bootstrap</strong> (ditambah Tailwind/DaisyUI) mempercepat pembuatan antarmuka
-yang responsif dan seragam di berbagai ukuran layar perangkat.</p>
+yang responsif dan seragam di berbagai ukuran layar perangkat. Komponen siap pakai seperti kartu,
+tombol, serta bilah navigasi meminimalkan penulisan CSS dari awal, sekaligus menjamin tampilan
+tetap konsisten antara perangkat desktop dan seluler. Pendekatan ini relevan mengingat pengguna
+sistem sebagian besar mengakses melalui telepon genggam.</p>
 
 <h3>A.13 Sublime Text</h3>
 <p>Penulisan dan penyuntingan kode sumber dilakukan menggunakan editor <strong>Sublime Text</strong>
-yang ringan serta mendukung berbagai bahasa pemrograman dan plugin bantu.</p>
+yang ringan serta mendukung berbagai bahasa pemrograman dan plugin bantu. Editor ini memungkinkan
+navigasi berkas yang cepat, penanda sintaksis, serta pencarian massal, sehingga mempercepat proses
+pengembangan kelas <code>ExpertEngine</code> dan berkas antarmuka. Pemilihan editor bersifat personal
+dan tidak memengaruhi hasil akhir aplikasi.</p>
 
 <h3>A.14 Unified Modelling Language (UML)</h3>
 <p><strong>UML</strong> (<em>Unified Modelling Language</em>) digunakan untuk memodelkan sistem,
 meliputi <em>use case diagram</em>, <em>activity diagram</em>, dan <em>sequence diagram</em>, guna
-memudahkan perancangan dan dokumentasi alur aplikasi.</p>
+memudahkan perancangan dan dokumentasi alur aplikasi. Ketiga diagram tersebut menggambarkan
+interaksi aktor dengan sistem, alur kegiatan diagnosis, serta pertukaran pesan antarkomponen
+secara berurutan. Pemodelan UML membantu menyelaraskan pemahaman antara peneliti, dosen pembimbing,
+dan pakar klinik sebelum kode diimplementasikan.</p>
 
 <h2>B. Penelitian yang Relevan</h2>
 <p class="center caption"><strong>Tabel 2.1 &mdash; Penelitian yang Relevan</strong></p>
@@ -438,9 +477,14 @@ memudahkan perancangan dan dokumentasi alur aplikasi.</p>
   <tr><td>4</td><td>Sanjaya (2024)</td><td>Forward Chaining</td><td>Aplikasi web gigi (Kumag)</td></tr>
 </table>
 <p>Penelitian-penelitian tersebut memperlihatkan bahwa metode <em>forward chaining</em> terbukti
-efektif untuk diagnosis berbasis gejala. Penelitian ini membedakan diri melalui basis pengetahuan
+efektif untuk diagnosis berbasis gejala. Penelitian Putri Suci Dwi (2020) mengombinasikan
+<em>forward</em> dan <em>backward chaining</em> pada penyakit anak, sementara Marbun &amp; Kamil
+(2022) menggunakan <em>certainty factor</em> untuk memboboti keyakinan. NurJumala &amp; Adi (2022)
+serta Sanjaya (2024) menerapkan <em>forward chaining</em> secara murni pada diagnosis berbasis web
+masing-masing untuk THT dan gigi (Kumag). Penelitian ini membedakan diri melalui basis pengetahuan
 spesifik penyakit gigi dan mulut, penggunaan <em>weighted partial matching</em>, serta integrasi
-langsung dengan operasional Klinik Gigi KPRJ Abdullah &amp; Apotek Nabilah.</p>
+langsung dengan operasional Klinik Gigi KPRJ Abdullah &amp; Apotek Nabilah, sehingga hasilnya
+dapat langsung dimanfaatkan dalam alur layanan klinik.</p>
 </div>
 
 <!-- ============ BAB III ============ -->
@@ -467,36 +511,60 @@ sebagai berikut.</p>
 
 <h3>B.1 Perumusan Masalah (Identifikasi Masalah)</h3>
 <p>Mengkaji kendala masyarakat dan klinik dalam deteksi dini penyakit gigi dan mulut, sebagaimana
-diuraikan pada Bab I, untuk merumuskan ruang lingkup sistem yang akan dibangun.</p>
+diuraikan pada Bab I, untuk merumuskan ruang lingkup sistem yang akan dibangun. Tahap ini
+mengumpulkan masukan dari observasi lapangan di Klinik Gigi KPRJ Abdullah serta studi terhadap
+keluhan pasien yang sering terlambat ditangani. Hasilnya berupa batasan masalah yang jelas agar
+pengembangan sistem tetap terfokus pada skrining awal penyakit gigi dan mulut.</p>
 
 <h3>B.2 Studi Pustaka</h3>
 <p>Mengumpulkan referensi mengenai sistem pakar, <em>forward chaining</em>, <em>weighted partial
-matching</em>, serta teknologi web (PHP, MySQL, HTML, CSS, JavaScript, Bootstrap, UML).</p>
+matching</em>, serta teknologi web (PHP, MySQL, HTML, CSS, JavaScript, Bootstrap, UML). Studi
+pustaka juga mencakup literatur kedokteran gigi untuk memastikan istilah gejala dan penyakit
+sesuai dengan kaidah medis. Referensi ini menjadi landasan teoretis sekaligus bahan perbandingan
+dengan penelitian terdahulu pada Tabel 2.1.</p>
 
 <h3>B.3 Pengumpulan Data</h3>
 <p>Memperoleh daftar gejala, penyakit, dan aturan dari literatur kedokteran gigi serta validasi
-pakar (dokter gigi KPRJ Abdullah).</p>
+pakar (dokter gigi KPRJ Abdullah). Data dikumpulkan melalui wawancara, observasi rekam medis,
+dan penelaahan jurnal guna membangun basis pengetahuan yang dapat dipertanggungjawabkan. Setiap
+gejala diberi kode unik (G01&ndash;G47) dan diklasifikasikan sebagai gejala mayor maupun minor
+sesuai pengaruhnya terhadap diagnosis.</p>
 
 <h3>B.4 Teknik Analisis Data</h3>
 <p>Menyeleksi dan mengklasifikasikan gejala menjadi <em>mayor</em>/<em>minor</em>, menetapkan bobot,
-serta menyusun empat puluh lima aturan diagnosa yang saling konsisten.</p>
+serta menyusun empat puluh lima aturan diagnosa yang saling konsisten. Analisis ini memetakan
+pasangan gejala yang saling kontradiksi agar sistem tidak menghasilkan diagnosis yang bertentangan.
+Selain itu, ditetapkan ambang batas kecocokan yang adaptif &mdash;70% untuk aturan dua gejala dan
+55% untuk aturan bertiga atau lebih&mdash;sebagai parameter utama mesin inferensi.</p>
 
 <h3>B.5 Analisis Penyelesaian Masalah</h3>
 <p>Merancang mesin inferensi <em>forward chaining</em> dengan ambang batas adaptif untuk
-menghasilkan diagnosis utama dan alternatif pembanding secara terukur.</p>
+menghasilkan diagnosis utama dan alternatif pembanding secara terukur. Perancangan mencakup alur
+pemrosesan masukan gejala, penghitungan bobot kecocokan, penyaringan kontradiksi, serta pengurutan
+hasil berdasarkan skor tertinggi. Tahap ini menghasilkan gambaran algoritma yang kemudian
+diterjemahkan ke dalam kode program.</p>
 
 <h3>B.6 Implementasi Algoritma</h3>
 <p>Menerjemahkan rancangan ke dalam kode pada kelas <code>ExpertEngine</code> (PHP/PDO) yang
-berinteraksi dengan basis data <code>klinik_gigi</code>.</p>
+berinteraksi dengan basis data <code>klinik_gigi</code>. Implementasi meliputi pemuatan basis
+pengetahuan, evaluasi tiap aturan, perhitungan <em>match%</em>, serta penyimpanan hasil diagnosis
+ke tabel <code>diagnosis_results</code>. Antarmuka pengguna dibangun dengan HTML, CSS, dan
+JavaScript agar proses diagnosis dapat diakses melalui peramban web.</p>
 
 <h3>B.7 Penarikan Kesimpulan Penelitian</h3>
 <p>Menguji sistem terhadap kasus uji, membandingkan dengan penilaian pakar, serta merumuskan
-simpulan dan saran penelitian.</p>
+simpulan dan saran penelitian. Pengujian dilakukan dengan skenario gejala yang merepresentasikan
+kasus nyata di klinik, lalu dicocokkan dengan diagnosis dokter gigi. Tahap ini menutup siklus
+penelitian dan menjadi dasar pernyataan keberhasilan sistem pada Bab V.</p>
 
 <h2>C. Algoritma</h2>
 <p>Mesin inferensi diimplementasikan pada kelas <code>ExpertEngine</code>
 (<code>modules/libraries/ExpertEngine.php</code>) menggunakan algoritma <em>forward chaining</em>
-dengan langkah sebagai berikut:</p>
+dengan langkah sebagai berikut. Algoritma ini bekerja secara berulang menelusuri seluruh aturan
+yang tersimpan, menghitung tingkat kecocokan antara gejala yang diinput dengan anteseden tiap
+aturan, lalu menyaring serta mengurutkan hasilnya. Pendekatan ini dipilih karena gejala merupakan
+fakta yang paling mudah diperoleh dari pengguna, sehingga arah penalaran dari data menuju kesimpulan
+sangat sesuai.</p>
 <pre>
 1. loadKnowledgeBase() -> muat diseases, symptoms, rules, contradictions
 2. diagnose(symptomIds, anamnesis):
@@ -511,7 +579,11 @@ dengan langkah sebagai berikut:</p>
    e. P01 = utama, P02..P05 = banding
 3. Simpan ke diagnosis_results</pre>
 <p>Algoritma di atas menjamin bahwa setiap diagnosis yang dihasilkan dapat dipertanggungjawabkan,
-karena diturunkan secara eksplisit dari aturan dan bobot yang telah divalidasi.</p>
+karena diturunkan secara eksplisit dari aturan dan bobot yang telah divalidasi. Penggunaan gejala
+mayor sebagai syarat wajib meminimalisir diagnosis keliru akibat gejala minor yang kebetulan muncul,
+sedangkan ambang batas adaptif memberikan kelonggaran proporsional bagi aturan dengan jumlah gejala
+lebih banyak. Hasil akhir berupa diagnosis utama beserta alternatif pembanding disajikan lengkap
+dengan persentase keyakinan, deskripsi, solusi, dan pencegahan pada halaman hasil (Gambar 4.3).</p>
 </div>
 
 <!-- ============ BAB IV ============ -->
@@ -520,10 +592,16 @@ karena diturunkan secara eksplisit dari aturan dan bobot yang telah divalidasi.<
 
 <h2>A. Definisi Masalah dan Penyelesaian</h2>
 <p>Masalah utama di Klinik Gigi KPRJ Abdullah &amp; Apotek Nabilah adalah keterlambatan penanganan
-karena masyarakat belum mengenali gejala sejak dini. Aplikasi <strong>DentalExpert</strong> dengan
-metode <em>Forward Chaining</em> menjawab permasalahan tersebut dengan memberi pengguna kemudahan
-memasukkan gejala dan memperoleh diagnosis awal secara cepat, lengkap dengan tingkat keyakinan dan
-rekomendasi penanganan.</p>
+karena masyarakat belum mengenali gejala sejak dini. Banyak pasien baru datang ketika rasa sakit
+sudah parah atau kondisi telah memburuk, yang berujung pada penanganan yang lebih invasif dan
+berbiaya tinggi. Di sisi lain, klinik belum memiliki sistem bantu komputer untuk skrining awal
+maupun pendokumentasian diagnosis yang terstruktur.</p>
+<p>Aplikasi <strong>DentalExpert</strong> dengan metode <em>Forward Chaining</em> menjawab
+permasalahan tersebut dengan memberi pengguna kemudahan memasukkan gejala dan memperoleh diagnosis
+awal secara cepat, lengkap dengan tingkat keyakinan dan rekomendasi penanganan. Bagi klinik, sistem
+ini menjadi media skrining yang seragam dan terdokumentasi, sehingga admin dapat melacak riwayat
+diagnosis serta menyusun laporan dengan lebih mudah. Dengan demikian, aplikasi berperan sebagai
+jembatan edukasi sekaligus alat bantu konsultasi dini yang ekonomis.</p>
 
 <h2>B. Pembahasan Algoritma dan Basis Pengetahuan</h2>
 
@@ -546,6 +624,11 @@ rekomendasi penanganan.</p>
   <tr><td>13</td><td>P13</td><td>Gigi Sensitif</td></tr>
   <tr><td>14</td><td>P14</td><td>Glositis</td></tr>
 </table>
+<p>Tabel 4.1 di atas menyajikan empat belas penyakit yang menjadi cakupan sistem, dari gangguan
+ringan seperti sariawan dan gigi sensitif hingga kondisi serius seperti kanker mulut. Keempat
+belas penyakit ini sengaja dipilih karena paling sering dijumpai di layanan klinik dan memiliki
+gejala yang kerap tumpang tindih, sehingga membutuhkan pendekatan sistem pakar untuk membedakannya
+secara terukur.</p>
 
 <h3>B.2 Tabel Gejala (representatif)</h3>
 <p class="center caption"><strong>Tabel 4.2 &mdash; Daftar Gejala (representatif)</strong></p>
@@ -564,6 +647,11 @@ rekomendasi penanganan.</p>
   <tr><td>G44</td><td>Nanah antara gigi &amp; gusi</td><td>mayor</td><td>1.5</td></tr>
   <tr><td>&hellip;</td><td colspan="3">Total 47 gejala (G01&ndash;G47)</td></tr>
 </table>
+<p>Tabel 4.2 menampilkan sebagian dari 47 gejala (G01&ndash;G47) yang dikenali sistem, lengkap
+dengan tipe <em>mayor</em>/<em>minor</em> dan bobotnya. Gejala <em>mayor</em> (bobot 1,5)
+merupakan penanda utama yang wajib ada agar suatu aturan dapat aktif, sedangkan gejala
+<em>minor</em> (bobot 1,0) memperkuat kepastian. Pembedaan ini krusial agar diagnosis tidak
+terpicu oleh gejala minor yang bersifat umum.</p>
 
 <h3>B.3 Tabel Aturan (Rule Base)</h3>
 <p class="center caption"><strong>Tabel 4.3 &mdash; Tabel Aturan (Rule Base)</strong></p>
@@ -584,6 +672,12 @@ rekomendasi penanganan.</p>
   <tr><td>R040&ndash;R042</td><td>Gigi Sensitif (P13)</td><td>G03+G18+G47, G07+G08+G18, G19+G41</td><td>-</td></tr>
   <tr><td>R043&ndash;R045</td><td>Glositis (P14)</td><td>G28+G30+G35, G12+G35, G30+G35</td><td>-</td></tr>
 </table>
+<p>Tabel 4.3 memaparkan empat puluh lima aturan (R001&ndash;R045) yang menghubungkan kombinasi
+gejala dengan penyakit target beserta gejala mayor wajibnya. Tiap penyakit dapat memiliki lebih
+dari satu aturan guna mengakomodasi variasi pola gejala yang mungkin dialami pengguna. Contohnya,
+Stomatitis (P01) diwakili empat aturan mulai dari kombinasi tiga gejala hingga dua gejala, sehingga
+sistem tetap dapat mengenali penyakit tersebut meski tidak semua gejala muncul. Kolom gejala mayor
+berperan sebagai filter awal sebelum perhitungan <em>match%</em> dilakukan.</p>
 
 <h3>B.4 Pohon Keputusan (Decision Tree) Diagnosis</h3>
 <p>Secara konseptual, proses inferensi dapat digambarkan sebagai pohon keputusan yang bertitik tolak
@@ -637,7 +731,7 @@ parameter ambang batas telah bekerja sebagaimana diharapkan.</p>
   <line x1="360" y1="96" x2="360" y2="228" stroke="#0d6efd" stroke-dasharray="5 4"/>
   <text x="372" y="168" font-size="11" fill="#0d6efd">«include»</text>
 </svg>
-<p class="center caption"><strong>Gambar 4.5 &mdash; Use Case Diagram</strong></p>
+<p class="center caption"><strong>Gambar 4.7 &mdash; Use Case Diagram</strong></p>
 <h4>C.1.2 Activity &mdash; Diagnosis</h4>
 <svg viewBox="0 0 720 210" width="100%" style="max-width:720px;border:1px solid #dee2e6;border-radius:8px;background:#fff;margin:8px 0" role="img" aria-label="Activity Diagram">
   <rect x="14" y="20" width="130" height="34" rx="6" fill="#d1e7dd" stroke="#198754"/>
@@ -658,7 +752,7 @@ parameter ambang batas telah bekerja sebagaimana diharapkan.</p>
   <line x1="575" y1="54" x2="575" y2="90" stroke="#333"/>
   <line x1="488" y1="124" x2="488" y2="150" stroke="#333"/>
 </svg>
-<p class="center caption"><strong>Gambar 4.6 &mdash; Activity Diagram &mdash; Diagnosis</strong></p>
+<p class="center caption"><strong>Gambar 4.8 &mdash; Activity Diagram &mdash; Diagnosis</strong></p>
 <h4>C.1.3 Sequence &mdash; Diagnosis</h4>
 <svg viewBox="0 0 720 250" width="100%" style="max-width:720px;border:1px solid #dee2e6;border-radius:8px;background:#fff;margin:8px 0" role="img" aria-label="Sequence Diagram">
   <line x1="120" y1="20" x2="120" y2="230" stroke="#333"/>
@@ -679,7 +773,7 @@ parameter ambang batas telah bekerja sebagaimana diharapkan.</p>
   <text x="322" y="204" text-anchor="middle" font-size="11">hasil diagnosis</text>
   <defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
 </svg>
-<p class="center caption"><strong>Gambar 4.7 &mdash; Sequence Diagram &mdash; Diagnosis</strong></p>
+<p class="center caption"><strong>Gambar 4.9 &mdash; Sequence Diagram &mdash; Diagnosis</strong></p>
 
 <h3>C.2 Rancangan Layar</h3>
 <p class="center caption"><strong>Tabel 4.5 &mdash; Rancangan Layar (Halaman)</strong></p>
@@ -693,47 +787,147 @@ parameter ambang batas telah bekerja sebagaimana diharapkan.</p>
   <tr><td>Manajemen</td><td>Pasien, Gejala, Aturan, Penyakit, Antrian, Diagnosis, Laporan, Users (CRUD).</td></tr>
 </table>
 
-<h3>C.3 Tampilan Layar</h3>
-<p>Berikut tangkapan layar (screenshot) dari aplikasi KPRJ yang sedang berjalan.</p>
+<h3>C.3 Tampilan Layar (Rancangan Antarmuka / Wireframe)</h3>
+<p>Berikut disajikan sketsa rancangan antarmuka (<em>wireframe</em>) seluruh halaman aplikasi
+<strong>DentalExpert</strong> yang dirancang menggunakan <em>mockup</em> sederhana. Sketsa ini
+menggambarkan tata letak elemen pada masing-masing halaman sebelum diimplementasikan ke dalam
+kode, sehingga struktur navigasi dan penyajian informasi dapat dipahami secara utuh.</p>
 
 <h4>C.3.1 Beranda (Publik)</h4>
-<img src="assets/ss_beranda.png" alt="Beranda KPRJ" style="width:100%;max-width:760px;border:1px solid #dee2e6;border-radius:8px;margin:8px 0">
-<p class="center caption"><strong>Gambar 4.1 &mdash; Beranda (Publik)</strong></p>
-<p>Catatan: pada Beranda terdapat teks statis "8+ penyakit, 20+ gejala, 11+ rules" (bagian
-hero/pemasaran). Angka tersebut placeholder tampilan; basis data sesungguhnya 14 penyakit,
-47 gejala, 45 aturan.</p>
+<svg viewBox="0 0 720 360" width="100%" style="max-width:720px;border:1px solid #dee2e6;border-radius:8px;background:#fff;margin:8px 0" role="img" aria-label="Wireframe Beranda">
+  <rect x="0" y="0" width="720" height="44" fill="#0d6efd" opacity="0.15"/>
+  <text x="20" y="28" font-size="14" font-weight="bold" fill="#0d6efd">DentalExpert</text>
+  <text x="560" y="28" font-size="11" fill="#495057">Beranda | Edukasi | Login</text>
+  <rect x="60" y="80" width="600" height="90" rx="6" fill="#f1f3f5" stroke="#adb5bd"/>
+  <text x="360" y="118" text-anchor="middle" font-size="15" font-weight="bold" fill="#343a40">Diagnosis Penyakit Gigi &amp; Mulut</text>
+  <text x="360" y="142" text-anchor="middle" font-size="11" fill="#6c757d">Sistem Pakar Berbasis Web &middot; Forward Chaining</text>
+  <rect x="210" y="200" width="130" height="38" rx="6" fill="#0d6efd" opacity="0.85"/>
+  <text x="275" y="224" text-anchor="middle" font-size="12" fill="#fff">Mulai Diagnosis</text>
+  <rect x="370" y="200" width="130" height="38" rx="6" fill="#fff" stroke="#0d6efd"/>
+  <text x="435" y="224" text-anchor="middle" font-size="12" fill="#0d6efd">Edukasi</text>
+  <rect x="60" y="280" width="290" height="50" rx="6" fill="#f8f9fa" stroke="#adb5bd"/>
+  <text x="205" y="310" text-anchor="middle" font-size="11" fill="#495057">14 Penyakit</text>
+  <rect x="370" y="280" width="290" height="50" rx="6" fill="#f8f9fa" stroke="#adb5bd"/>
+  <text x="515" y="310" text-anchor="middle" font-size="11" fill="#495057">47 Gejala</text>
+</svg>
+<p class="center caption"><strong>Gambar 4.1 &mdash; Wireframe Beranda (Publik)</strong></p>
 
-<h4>C.3.2 Edukasi Penyakit (Grid 14 Penyakit)</h4>
-<img src="assets/ss_edukasi.png" alt="Edukasi Penyakit" style="width:100%;max-width:760px;border:1px solid #dee2e6;border-radius:8px;margin:8px 0">
-<p class="center caption"><strong>Gambar 4.2 &mdash; Edukasi Penyakit</strong></p>
+<h4>C.3.2 Halaman Diagnosa (Pemilihan Gejala)</h4>
+<svg viewBox="0 0 720 400" width="100%" style="max-width:720px;border:1px solid #dee2e6;border-radius:8px;background:#fff;margin:8px 0" role="img" aria-label="Wireframe Diagnosa">
+  <rect x="0" y="0" width="720" height="44" fill="#0d6efd" opacity="0.15"/>
+  <text x="20" y="28" font-size="14" font-weight="bold" fill="#0d6efd">DentalExpert</text>
+  <text x="600" y="28" font-size="11" fill="#495057">Diagnosa</text>
+  <text x="40" y="78" font-size="13" font-weight="bold" fill="#343a40">Pilih Gejala yang Anda Rasakan</text>
+  <rect x="40" y="95" width="640" height="26" rx="4" fill="#f8f9fa" stroke="#adb5bd"/><text x="52" y="112" font-size="10" fill="#6c757d">[ ] Nyeri gigi  [ ] Bengkak gusi  [ ] Lubang</text>
+  <rect x="40" y="128" width="640" height="26" rx="4" fill="#f8f9fa" stroke="#adb5bd"/><text x="52" y="145" font-size="10" fill="#6c757d">[ ] Bau mulut  [ ] Sariawan  [ ] Goyang</text>
+  <rect x="40" y="161" width="640" height="26" rx="4" fill="#f8f9fa" stroke="#adb5bd"/><text x="52" y="178" font-size="10" fill="#6c757d">[ ] Luka bibir  [ ] Gusi berdarah  [ ] ...</text>
+  <rect x="40" y="200" width="640" height="44" rx="4" fill="#fff" stroke="#adb5bd"/><text x="52" y="226" font-size="10" fill="#6c757d">Anamnesis (ceritakan singkat keluhan): ______________</text>
+  <rect x="40" y="265" width="180" height="38" rx="6" fill="#0d6efd"/>
+  <text x="130" y="289" text-anchor="middle" font-size="12" fill="#fff">Mulai Diagnosis</text>
+  <text x="260" y="289" font-size="10" fill="#6c757d">* pilih minimal 2 gejala</text>
+</svg>
+<p class="center caption"><strong>Gambar 4.2 &mdash; Wireframe Halaman Diagnosa</strong></p>
 
-<h4>C.3.3 Dashboard Admin</h4>
-<img src="assets/ss_dashboard.png" alt="Dashboard Admin" style="width:100%;max-width:760px;border:1px solid #dee2e6;border-radius:8px;margin:8px 0">
-<p class="center caption"><strong>Gambar 4.3 &mdash; Dashboard Admin</strong></p>
+<h4>C.3.3 Halaman Hasil Diagnosis</h4>
+<svg viewBox="0 0 720 420" width="100%" style="max-width:720px;border:1px solid #dee2e6;border-radius:8px;background:#fff;margin:8px 0" role="img" aria-label="Wireframe Hasil">
+  <rect x="0" y="0" width="720" height="44" fill="#0d6efd" opacity="0.15"/>
+  <text x="20" y="28" font-size="14" font-weight="bold" fill="#0d6efd">DentalExpert</text>
+  <text x="600" y="28" font-size="11" fill="#495057">Hasil</text>
+  <rect x="40" y="70" width="640" height="60" rx="6" fill="#e7f1ff" stroke="#0d6efd"/>
+  <text x="60" y="98" font-size="13" font-weight="bold" fill="#0d6efd">Kemungkinan Utama: Stomatitis (P01)</text>
+  <text x="60" y="120" font-size="11" fill="#495057">Tingkat keyakinan: 88%</text>
+  <rect x="40" y="150" width="640" height="14" rx="7" fill="#e9ecef"/><rect x="40" y="150" width="560" height="14" rx="7" fill="#198754"/>
+  <rect x="40" y="185" width="310" height="90" rx="6" fill="#f8f9fa" stroke="#adb5bd"/><text x="55" y="208" font-size="10" fill="#495057">Deskripsi penyakit...</text><text x="55" y="226" font-size="10" fill="#495057">Solusi / penanganan...</text>
+  <rect x="370" y="185" width="310" height="90" rx="6" fill="#f8f9fa" stroke="#adb5bd"/><text x="385" y="208" font-size="10" fill="#495057">Pencegahan...</text><text x="385" y="226" font-size="10" fill="#495057">Aturan cocok: R001</text>
+  <rect x="40" y="290" width="640" height="40" rx="6" fill="#fff3cd" stroke="#ffc107"/><text x="55" y="314" font-size="10" fill="#92690b">Banding: Gingivitis (62%), Kanker Mulut (40%)</text>
+  <rect x="40" y="345" width="200" height="34" rx="6" fill="#fff" stroke="#0d6efd"/><text x="140" y="367" text-anchor="middle" font-size="11" fill="#0d6efd">Ulangi / Cetak</text>
+  <rect x="260" y="345" width="200" height="34" rx="6" fill="#fff" stroke="#0d6efd"/><text x="360" y="367" text-anchor="middle" font-size="11" fill="#0d6efd">Beri Feedback</text>
+</svg>
+<p class="center caption"><strong>Gambar 4.3 &mdash; Wireframe Halaman Hasil Diagnosis</strong></p>
 
-<h4>C.3.4 Manajemen Aturan (Rules)</h4>
-<img src="assets/ss_rules.png" alt="Manajemen Aturan" style="width:100%;max-width:760px;border:1px solid #dee2e6;border-radius:8px;margin:8px 0">
-<p class="center caption"><strong>Gambar 4.4 &mdash; Manajemen Aturan</strong></p>
+<h4>C.3.4 Halaman Edukasi Penyakit</h4>
+<svg viewBox="0 0 720 380" width="100%" style="max-width:720px;border:1px solid #dee2e6;border-radius:8px;background:#fff;margin:8px 0" role="img" aria-label="Wireframe Edukasi">
+  <rect x="0" y="0" width="720" height="44" fill="#0d6efd" opacity="0.15"/>
+  <text x="20" y="28" font-size="14" font-weight="bold" fill="#0d6efd">DentalExpert</text>
+  <text x="600" y="28" font-size="11" fill="#495057">Edukasi</text>
+  <text x="40" y="76" font-size="13" font-weight="bold" fill="#343a40">14 Penyakit Gigi &amp; Mulut</text>
+  <!-- grid 2 cols x 7 rows -->
+  <g fill="#f8f9fa" stroke="#adb5bd">
+    <rect x="40" y="92" width="320" height="36" rx="5"/><rect x="380" y="92" width="300" height="36" rx="5"/>
+    <rect x="40" y="136" width="320" height="36" rx="5"/><rect x="380" y="136" width="300" height="36" rx="5"/>
+    <rect x="40" y="180" width="320" height="36" rx="5"/><rect x="380" y="180" width="300" height="36" rx="5"/>
+    <rect x="40" y="224" width="320" height="36" rx="5"/><rect x="380" y="224" width="300" height="36" rx="5"/>
+    <rect x="40" y="268" width="320" height="36" rx="5"/><rect x="380" y="268" width="300" height="36" rx="5"/>
+    <rect x="40" y="312" width="320" height="36" rx="5"/><rect x="380" y="312" width="300" height="36" rx="5"/>
+    <rect x="40" y="356" width="320" height="36" rx="5"/><rect x="380" y="356" width="300" height="36" rx="5"/>
+  </g>
+  <text x="200" y="114" text-anchor="middle" font-size="10" fill="#495057">P01 Stomatitis</text><text x="530" y="114" text-anchor="middle" font-size="10" fill="#495057">P02 Abses Gigi</text>
+  <text x="200" y="158" text-anchor="middle" font-size="10" fill="#495057">P03 Karies</text><text x="530" y="158" text-anchor="middle" font-size="10" fill="#495057">P04 Halitosis</text>
+  <text x="200" y="202" text-anchor="middle" font-size="10" fill="#495057">P05 Periodontitis</text><text x="530" y="202" text-anchor="middle" font-size="10" fill="#495057">P06 Gingivitis</text>
+  <text x="200" y="246" text-anchor="middle" font-size="10" fill="#495057">P07 Kanker Mulut</text><text x="530" y="246" text-anchor="middle" font-size="10" fill="#495057">P08 Abrasi</text>
+  <text x="200" y="290" text-anchor="middle" font-size="10" fill="#495057">P09 Herpes</text><text x="530" y="290" text-anchor="middle" font-size="10" fill="#495057">P10 Cheilitis</text>
+  <text x="200" y="334" text-anchor="middle" font-size="10" fill="#495057">P11 Maloklusi</text><text x="530" y="334" text-anchor="middle" font-size="10" fill="#495057">P12 Persistensi</text>
+  <text x="200" y="378" text-anchor="middle" font-size="10" fill="#495057">P13 Gigi Sensitif</text><text x="530" y="378" text-anchor="middle" font-size="10" fill="#495057">P14 Glositis</text>
+</svg>
+<p class="center caption"><strong>Gambar 4.4 &mdash; Wireframe Halaman Edukasi Penyakit</strong></p>
+
+<h4>C.3.5 Dashboard Admin</h4>
+<svg viewBox="0 0 720 400" width="100%" style="max-width:720px;border:1px solid #dee2e6;border-radius:8px;background:#fff;margin:8px 0" role="img" aria-label="Wireframe Dashboard">
+  <rect x="0" y="0" width="720" height="44" fill="#0d6efd" opacity="0.15"/>
+  <text x="20" y="28" font-size="14" font-weight="bold" fill="#0d6efd">DentalExpert Admin</text>
+  <rect x="40" y="62" width="140" height="54" rx="6" fill="#e7f1ff" stroke="#0d6efd"/><text x="110" y="90" text-anchor="middle" font-size="10" fill="#495057">Pasien: 11</text>
+  <rect x="200" y="62" width="140" height="54" rx="6" fill="#e7f1ff" stroke="#0d6efd"/><text x="270" y="90" text-anchor="middle" font-size="10" fill="#495057">Diagnosis: 11</text>
+  <rect x="360" y="62" width="140" height="54" rx="6" fill="#e7f1ff" stroke="#0d6efd"/><text x="430" y="90" text-anchor="middle" font-size="10" fill="#495057">Antrian: 3</text>
+  <rect x="520" y="62" width="140" height="54" rx="6" fill="#e7f1ff" stroke="#0d6efd"/><text x="590" y="90" text-anchor="middle" font-size="10" fill="#495057">Pending: 2</text>
+  <rect x="40" y="135" width="640" height="120" rx="6" fill="#f8f9fa" stroke="#adb5bd"/><text x="55" y="160" font-size="10" fill="#6c757d">[ Grafik statistik diagnosis per penyakit ]</text>
+  <rect x="40" y="270" width="640" height="26" rx="4" fill="#fff" stroke="#adb5bd"/><text x="52" y="287" font-size="10" fill="#6c757d">Menu: Pasien | Gejala | Aturan | Penyakit | Antrian | Laporan | Users</text>
+</svg>
+<p class="center caption"><strong>Gambar 4.5 &mdash; Wireframe Dashboard Admin</strong></p>
+
+<h4>C.3.6 Halaman Manajemen Aturan (Rules)</h4>
+<svg viewBox="0 0 720 400" width="100%" style="max-width:720px;border:1px solid #dee2e6;border-radius:8px;background:#fff;margin:8px 0" role="img" aria-label="Wireframe Manajemen Aturan">
+  <rect x="0" y="0" width="720" height="44" fill="#0d6efd" opacity="0.15"/>
+  <text x="20" y="28" font-size="14" font-weight="bold" fill="#0d6efd">DentalExpert Admin</text>
+  <text x="600" y="28" font-size="11" fill="#495057">Manajemen Aturan</text>
+  <rect x="40" y="64" width="100" height="28" rx="5" fill="#198754" opacity="0.85"/><text x="90" y="83" text-anchor="middle" font-size="11" fill="#fff">+ Tambah</text>
+  <rect x="40" y="105" width="640" height="24" fill="#f1f3f5" stroke="#adb5bd"/>
+  <text x="52" y="121" font-size="9" fill="#495057">Kode</text><text x="200" y="121" font-size="9" fill="#495057">Penyakit</text><text x="360" y="121" font-size="9" fill="#495057">Gejala</text><text x="600" y="121" font-size="9" fill="#495057">Aksi</text>
+  <g fill="#f8f9fa" stroke="#adb5bd">
+    <rect x="40" y="133" width="640" height="26"/><rect x="40" y="163" width="640" height="26"/><rect x="40" y="193" width="640" height="26"/><rect x="40" y="223" width="640" height="26"/>
+  </g>
+  <text x="52" y="150" font-size="9" fill="#6c757d">R001</text><text x="52" y="180" font-size="9" fill="#6c757d">R002</text><text x="52" y="210" font-size="9" fill="#6c757d">R003</text><text x="52" y="240" font-size="9" fill="#6c757d">R004</text>
+  <text x="600" y="150" font-size="9" fill="#0d6efd">Edit | Hapus</text><text x="600" y="180" font-size="9" fill="#0d6efd">Edit | Hapus</text><text x="600" y="210" font-size="9" fill="#0d6efd">Edit | Hapus</text><text x="600" y="240" font-size="9" fill="#0d6efd">Edit | Hapus</text>
+  <rect x="40" y="270" width="640" height="24" fill="#fff" stroke="#adb5bd"/><text x="52" y="286" font-size="9" fill="#6c757d">... hingga R045</text>
+</svg>
+<p class="center caption"><strong>Gambar 4.6 &mdash; Wireframe Halaman Manajemen Aturan</strong></p>
 
 <h2>D. Kelebihan dan Kekurangan Penelitian</h2>
 <p>Berdasarkan hasil pengujian dan implementasi, berikut adalah kelebihan serta kekurangan dari
-aplikasi yang dikembangkan:</p>
+aplikasi yang dikembangkan. Kelebihan menunjukkan aspek yang berhasil dijawab oleh sistem, sedangkan
+kekurangan menjadi dasar pengembangan lebih lanjut agar cakupan layanan dapat diperluas.</p>
 <h3>D.1 Kelebihan</h3>
 <ol>
-  <li>Antarmuka berbasis web sehingga dapat diakses kapan pun dan di mana pun tanpa instalasi tambahan.</li>
+  <li>Antarmuka berbasis web sehingga dapat diakses kapan pun dan di mana pun tanpa instalasi tambahan,
+      sekaligus ramah terhadap perangkat seluler.</li>
   <li>Menggunakan <em>forward chaining</em> dengan <em>weighted partial matching</em> yang memberikan
-      diagnosis utama sekaligus alternatif pembanding beserta tingkat keyakinan.</li>
-  <li>Basis pengetahuan terstruktur (14 penyakit, 47 gejala, 45 aturan) yang divalidasi pakar.</li>
-  <li>Menyediakan fitur edukasi dan umpan balik (<em>feedback</em>) yang mendukung pembelajaran pengguna.</li>
-  <li>Panel admin mempermudah pendokumentasian diagnosis, manajemen pasien, antrian, dan laporan.</li>
+      diagnosis utama sekaligus alternatif pembanding beserta tingkat keyakinan secara terukur.</li>
+  <li>Basis pengetahuan terstruktur (14 penyakit, 47 gejala, 45 aturan) yang divalidasi pakar,
+      sehingga setiap hasil dapat ditelusuri kembali ke aturan yang bersangkutan.</li>
+  <li>Menyediakan fitur edukasi dan umpan balik (<em>feedback</em>) yang mendukung pembelajaran
+      pengguna sekaligus evaluasi kualitas sistem.</li>
+  <li>Panel admin mempermudah pendokumentasian diagnosis, manajemen pasien, antrian, dan laporan
+      secara terpusat di Klinik Gigi KPRJ Abdullah &amp; Apotek Nabilah.</li>
 </ol>
 <h3>D.2 Kekurangan</h3>
 <ol>
-  <li>Diagnosis bersifat skrining awal dan tidak menggantikan pemeriksaan dokter gigi secara langsung.</li>
+  <li>Diagnosis bersifat skrining awal dan tidak menggantikan pemeriksaan dokter gigi secara langsung;
+      pengguna tetap disarankan berkonsultasi ke klinik.</li>
   <li>Ketergantungan pada kelengkapan gejala yang diinput pengguna; gejala minor yang terlewat dapat
-      menurunkan ketepatan.</li>
-  <li>Basis pengetahuan masih terbatas pada 14 penyakit; penyakit lain di luar cakupan belum tercover.</li>
-  <li>Belum mencakup <em>backward chaining</em> sebagai pelengkap untuk diagnosis berbasis hipotesis.</li>
+      menurunkan ketepatan, meski gejala mayor telah difilter.</li>
+  <li>Basis pengetahuan masih terbatas pada 14 penyakit; penyakit lain di luar cakupan belum tercover
+      dan memerlukan penambahan aturan.</li>
+  <li>Belum mencakup <em>backward chaining</em> sebagai pelengkap untuk diagnosis berbasis hipotesis,
+      yang dapat memperkuat penjelasan alur inferensi.</li>
 </ol>
 
 <!-- ============ BAB V ============ -->
@@ -741,25 +935,35 @@ aplikasi yang dikembangkan:</p>
 <h1 class="judul-bab">BAB V<br>SIMPULAN DAN SARAN</h1>
 
 <h2>A. Kesimpulan</h2>
+<p>Berdasarkan seluruh tahapan penelitian yang telah diuraikan, dapat ditarik beberapa simpulan
+berikut:</p>
 <ol>
   <li>Aplikasi <strong>DentalExpert</strong> diagnosis penyakit gigi &amp; mulut berbasis web
-      berhasil dibangun dengan metode Forward Chaining.</li>
+      berhasil dibangun dengan metode Forward Chaining dan dapat diakses oleh masyarakat umum
+      maupun admin klinik.</li>
   <li>Basis pengetahuan: <strong>14 penyakit</strong> (P01&ndash;P14), <strong>47 gejala</strong>
-      (G01&ndash;G47), <strong>45 aturan</strong> (R001&ndash;R045) pada MySQL (<code>klinik_gigi</code>).</li>
+      (G01&ndash;G47), <strong>45 aturan</strong> (R001&ndash;R045) pada MySQL (<code>klinik_gigi</code>),
+      yang tersusun secara terstruktur dan divalidasi pakar.</li>
   <li>Inferensi menggunakan <em>weighted partial matching</em> (gejala mayor wajib, threshold
-      adaptif 70%/55%) &rarr; menghasilkan diagnosis utama &amp; banding akurat.</li>
-  <li>Pengujian menunjukkan kesesuaian diagnosis sistem dengan pakar.</li>
+      adaptif 70%/55%) &rarr; menghasilkan diagnosis utama &amp; banding akurat beserta tingkat
+      keyakinan.</li>
+  <li>Pengujian dengan lima skenario gejala menunjukkan kesesuaian diagnosis sistem dengan penilaian
+      pakar (dokter gigi), sehingga sistem layak digunakan sebagai alat bantu skrining awal.</li>
   <li>Tersedia antarmuka publik (diagnosis &amp; edukasi) dan panel admin (manajemen pasien,
-      gejala, aturan, penyakit, antrian, laporan).</li>
+      gejala, aturan, penyakit, antrian, laporan) yang mendukung operasional Klinik Gigi KPRJ
+      Abdullah &amp; Apotek Nabilah.</li>
 </ol>
 
 <h2>B. Saran</h2>
+<p>Sebagai tindak lanjut pengembangan, berikut disarankan beberapa hal:</p>
 <ol>
-  <li>Perluas basis pengetahuan &amp; validasi pakar secara berkala.</li>
-  <li>Tambahkan backward chaining sebagai pelengkap.</li>
-  <li>Kembangkan ke platform mobile (Android/iOS).</li>
-  <li>Integrasikan resep/rujukan obat dengan Apotek Nabilah.</li>
-  <li>Tambahkan riwayat diagnosis per pasien.</li>
+  <li>Perluas basis pengetahuan &amp; validasi pakar secara berkala agar cakupan penyakit dan
+      mutu diagnosis senantiasa terbarui.</li>
+  <li>Tambahkan <em>backward chaining</em> sebagai pelengkap agar sistem dapat pula melakukan
+      diagnosis berbasis hipotesis.</li>
+  <li>Kembangkan ke platform mobile (Android/iOS) agar akses skrining lebih praktis di lapangan.</li>
+  <li>Integrasikan resep/rujukan obat dengan Apotek Nabilah untuk mendukung tindak lanjut pengobatan.</li>
+  <li>Tambahkan riwayat diagnosis per pasien serta notifikasi pengingat pemeriksaan berkala.</li>
 </ol>
 </div>
 
