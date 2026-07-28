@@ -7,9 +7,10 @@
 <style>
   :root{--brand:#0d6efd;--ink:#1f2d3d;--muted:#6c757d;--bg:#fff;--line:#dee2e6}
   *{box-sizing:border-box}
-  body{margin:0;font-family:"Times New Roman",Times,serif;color:var(--ink);background:var(--bg);
+  body{margin:0;font-family:"Times New Roman",Times,serif;color:var(--ink);background:#eef0f2;
        line-height:1.9;font-size:13pt}
-  .page{max-width:820px;margin:0 auto;padding:48px 56px}
+  .page{max-width:820px;margin:18px auto;padding:48px 56px 64px;position:relative;
+       background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.18);border:1px solid #e9ecef;min-height:1040px}
   .cover{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
          text-align:center;page-break-after:always}
   .cover .uni{font-size:13pt;margin-bottom:30px;line-height:1.6}
@@ -40,12 +41,16 @@
   .pg{text-align:center;font-size:11pt;color:var(--muted);margin-top:10px}
   @media print{body{font-size:11pt}.page{padding:24px}pre{white-space:pre-wrap;font-size:8pt}
        .cover,.toc,.judul-bab{page-break-before:always}}
+  /* ===== penomoran halaman (fallback JS di .pg-fallback) ===== */
+  .pg-fallback{position:absolute;bottom:22px;left:0;right:0;text-align:center;
+       font-size:11pt;color:var(--muted)}
+  .cover .pg-fallback{display:none}
 </style>
 </head>
 <body>
 
 <!-- ============ HALAMAN SAMPUL ============ -->
-<div class="page cover">
+<div class="page cover front">
   <div class="uni"><strong>UNIVERSITAS INDRAPRASTA PGRI</strong><br>
     FAKULTAS TEKNIK DAN ILMU KOMPUTER<br>
     PROGRAM STUDI TEKNIK INFORMATIKA</div>
@@ -62,7 +67,7 @@
 </div>
 
 <!-- ============ HALAMAN PENGESAHAN ============ -->
-<div class="page">
+<div class="page front">
   <h2 class="center" style="text-align:center">HALAMAN PENGESAHAN</h2>
   <p class="noind center">Tugas Akhir dengan judul:</p>
   <p class="noind center"><strong>"Aplikasi Sistem Pakar Untuk Mendiagnosa Penyakit Gigi dan Mulut
@@ -100,7 +105,7 @@
 </div>
 
 <!-- ============ HALAMAN PERNYATAAN ============ -->
-<div class="page">
+<div class="page front">
   <h2 class="center" style="text-align:center">PERNYATAAN KEASLIAN</h2>
   <p class="noind">Dengan ini saya menyatakan bahwa tugas akhir dengan judul <em>Aplikasi Sistem Pakar
     Untuk Mendiagnosa Penyakit Gigi dan Mulut Menggunakan Metode Forward Chaining Berbasis Web</em>
@@ -121,7 +126,7 @@
 </div>
 
 <!-- ============ KATA PENGANTAR ============ -->
-<div class="page">
+<div class="page front">
   <h2 class="center" style="text-align:center">KATA PENGANTAR</h2>
   <p class="noind">Puji syukur kehadirat Allah SWT atas rahmat, hidayah, dan karunia-Nya, shalawat
     serta salam penulis panjatkan kepada Nabi Muhammad SAW, sehingga laporan Tugas Akhir ini dapat
@@ -143,7 +148,7 @@
 </div>
 
 <!-- ============ DAFTAR ISI ============ -->
-<div class="page toc">
+<div class="page toc front">
   <h2 style="text-align:center">DAFTAR ISI</h2>
   <ol>
     <li><a href="#b1">BAB I &mdash; PENDAHULUAN</a>
@@ -184,7 +189,7 @@
 </div>
 
 <!-- ============ ABSTRAK ============ -->
-<div class="page">
+<div class="page front">
   <h2 class="center" style="text-align:center">ABSTRAK</h2>
   <p class="noind"><strong>Nama:</strong> Lulu Najmi Rumaisha, NPM: 202043501540</p>
   <p class="noind"><strong>Judul:</strong> Aplikasi Sistem Pakar Untuk Mendiagnosa Penyakit Gigi dan
@@ -209,7 +214,7 @@
 </div>
 
 <!-- ============ BAB I ============ -->
-<div class="page" id="b1">
+<div class="page bodysec" id="b1">
 <h1 class="judul-bab">BAB I<br>PENDAHULUAN</h1>
 
 <h2>A. Latar Belakang</h2>
@@ -327,7 +332,7 @@ penelitian ini:</p>
 </div>
 
 <!-- ============ BAB II ============ -->
-<div class="page" id="b2">
+<div class="page bodysec" id="b2">
 <h1 class="judul-bab">BAB II<br>TINJAUAN PUSTAKA</h1>
 
 <h2>A. Landasan Teori</h2>
@@ -438,7 +443,7 @@ langsung dengan operasional Klinik Gigi KPRJ Abdullah &amp; Apotek Nabilah.</p>
 </div>
 
 <!-- ============ BAB III ============ -->
-<div class="page" id="b3">
+<div class="page bodysec" id="b3">
 <h1 class="judul-bab">BAB III<br>METODE PENELITIAN</h1>
 
 <h2>A. Waktu dan Tempat Penelitian</h2>
@@ -509,7 +514,7 @@ karena diturunkan secara eksplisit dari aturan dan bobot yang telah divalidasi.<
 </div>
 
 <!-- ============ BAB IV ============ -->
-<div class="page" id="b4">
+<div class="page bodysec" id="b4">
 <h1 class="judul-bab">BAB IV<br>HASIL DAN PEMBAHASAN</h1>
 
 <h2>A. Definisi Masalah dan Penyelesaian</h2>
@@ -679,7 +684,7 @@ aplikasi yang dikembangkan:</p>
 </ol>
 
 <!-- ============ BAB V ============ -->
-<div class="page" id="b5">
+<div class="page bodysec" id="b5">
 <h1 class="judul-bab">BAB V<br>SIMPULAN DAN SARAN</h1>
 
 <h2>A. Kesimpulan</h2>
@@ -706,7 +711,7 @@ aplikasi yang dikembangkan:</p>
 </div>
 
 <!-- ============ DAFTAR PUSTAKA ============ -->
-<div class="page" id="ref">
+<div class="page bodysec" id="ref">
 <h1 class="judul-bab">DAFTAR PUSTAKA</h1>
 <ol>
   <li>Giarratano, J., &amp; Riley, G. (2005). <em>Expert Systems: Principles and Programming</em> (4th ed.). Boston: Thomson Course Technology.</li>
@@ -726,7 +731,7 @@ dalam tubuh skripsi.</p>
 </div>
 
 <!-- ============ LAMPIRAN ============ -->
-<div class="page" id="lap">
+<div class="page bodysec" id="lap">
 <h1 class="judul-bab">LAMPIRAN</h1>
 <h2>A. Struktur Tabel Basis Data (<code>klinik_gigi</code>)</h2>
 <table>
@@ -765,7 +770,18 @@ public function diagnose(array $symptomIds, array $anamnesis = []): array {
 }</pre>
 <p class="sub-note">Cuplikan di atas disederhanakan untuk keperluan lampiran; implementasi lengkap
 tersedia pada repositori sumber (modules/libraries/ExpertEngine.php).</p>
+<div class="pg-num" aria-hidden="true"></div>
 </div>
 
+<script>
+(function(){
+  // fallback penomoran halaman (romawi untuk depan, arab untuk isi)
+  var roman = function(n){var s='',d=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];for(var i=0;i<d.length;i++){while(n>=d[i][0]){s+=d[i][1];n-=d[i][0];}}return s;};
+  var rf=document.querySelectorAll('.front'), af=document.querySelectorAll('.bodysec');
+  rf.forEach(function(el,i){ if(el.classList.contains('cover'))return; var d=document.createElement('div'); d.className='pg-fallback'; d.textContent='\u2014 '+roman(i+1)+' \u2014'; el.appendChild(d); });
+  af.forEach(function(el,i){ var d=document.createElement('div'); d.className='pg-fallback'; d.textContent=(i+1); el.appendChild(d); });
+})();
+</script>
 </body>
 </html>
+
