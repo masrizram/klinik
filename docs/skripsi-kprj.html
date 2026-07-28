@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Skripsi KPRJ - DentalExpert (Bab I–V)</title>
+<title>Skripsi KPRJ - DentalExpert (Lengkap)</title>
 <style>
   :root{--brand:#0d6efd;--ink:#1f2d3d;--muted:#6c757d;--bg:#fff;--line:#dee2e6}
   *{box-sizing:border-box}
@@ -12,10 +12,10 @@
   .page{max-width:820px;margin:0 auto;padding:48px 56px}
   .cover{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
          text-align:center;page-break-after:always}
-  .cover .uni{font-size:13pt;margin-bottom:40px}
-  .cover h1{font-size:18pt;font-weight:bold;margin:0 0 10px;line-height:1.5}
+  .cover .uni{font-size:13pt;margin-bottom:30px;line-height:1.6}
+  .cover h1{font-size:17pt;font-weight:bold;margin:0 0 10px;line-height:1.5}
   .cover .sub{font-size:13pt;margin-top:24px;font-style:italic}
-  .cover .nm{margin-top:60px;font-size:13pt}
+  .cover .nm{margin-top:48px;font-size:13pt;line-height:1.8}
   h2{font-size:13pt;font-weight:bold;margin:28px 0 8px;text-transform:uppercase}
   h3{font-size:12.5pt;font-weight:bold;margin:18px 0 4px}
   p{text-align:justify;margin:8px 0;text-indent:36px}
@@ -34,42 +34,184 @@
   .toc{page-break-after:always}
   .toc ol{list-style:none;padding-left:0}
   .toc li{margin:6px 0}
-  @media print{body{font-size:11pt}.page{padding:24px}pre{white-space:pre-wrap;font-size:8pt}}
+  .sign{margin-top:48px}
+  .sign table{border:none;width:100%;font-size:11pt}
+  .sign td{border:none;padding:30px 8px 4px;vertical-align:bottom}
+  .pg{text-align:center;font-size:11pt;color:var(--muted);margin-top:10px}
+  @media print{body{font-size:11pt}.page{padding:24px}pre{white-space:pre-wrap;font-size:8pt}
+       .cover,.toc,.judul-bab{page-break-before:always}}
 </style>
 </head>
 <body>
 
-<!-- COVER -->
+<!-- ============ HALAMAN SAMPUL ============ -->
 <div class="page cover">
-  <div class="uni">UNIVERSITAS — FAKULTAS TEKNIK<br>PROGRAM STUDI TEKNIK INFORMATIKA</div>
+  <div class="uni"><strong>UNIVERSITAS INDRAPRASTA PGRI</strong><br>
+    FAKULTAS TEKNIK DAN ILMU KOMPUTER<br>
+    PROGRAM STUDI TEKNIK INFORMATIKA</div>
   <h1>APLIKASI SISTEM PAKAR UNTUK MENDIAGNOSA<br>PENYAKIT GIGI DAN MULUT MENGGUNAKAN<br>METODE FORWARD CHAINING BERBASIS WEB</h1>
   <div class="sub">(Studi Kasus: Klinik Gigi KPRJ Abdullah &amp; Apotek Nabilah)</div>
-  <div class="nm">Tugas Akhir / Skripsi<br><br>Oleh:<br>Nama Mahasiswa<br>NIM. 000000000</div>
+  <div class="nm">
+    Tugas Akhir / Skripsi<br><br>
+    Oleh:<br>
+    <strong>LULU NAJMI RUMAISHA</strong><br>
+    NPM. 202043501540
+  </div>
   <div class="sub" style="margin-top:40px">Dosen Pembimbing: Nilma, M.Kom.</div>
+  <div class="sub" style="margin-top:24px">JAKARTA &middot; JULI 2024</div>
 </div>
 
-<!-- DAFTAR ISI -->
+<!-- ============ HALAMAN PENGESAHAN ============ -->
+<div class="page">
+  <h2 class="center" style="text-align:center">HALAMAN PENGESAHAN</h2>
+  <p class="noind center">Tugas Akhir dengan judul:</p>
+  <p class="noind center"><strong>"Aplikasi Sistem Pakar Untuk Mendiagnosa Penyakit Gigi dan Mulut
+    Menggunakan Metode Forward Chaining Berbasis Web"</strong></p>
+  <p class="noind center">disusun oleh:</p>
+  <p class="noind center"><strong>Lulu Najmi Rumaisha &mdash; NPM. 202043501540</strong></p>
+  <p class="noind center">telah diujikan dan dipertahankan di depan Sidang Panitia Ujian Tugas Akhir
+    pada tanggal &hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;.</p>
+  <p class="noind center">Dinyatakan telah memenuhi syarat untuk diterima sebagai bagian penyelesaian
+    studi Tingkat Strata Satu (S1) pada Program Studi Teknik Informatika, Fakultas Teknik dan Ilmu
+    Komputer, Universitas Indraprasta PGRI.</p>
+
+  <div class="sign">
+    <table>
+      <tr>
+        <td class="center">Mengetahui,<br>Ketua Program Studi<br>Teknik Informatika</td>
+        <td class="center">Dosen Pembimbing</td>
+      </tr>
+      <tr>
+        <td class="center">( &hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip; )</td>
+        <td class="center">( Nilma, M.Kom. )</td>
+      </tr>
+    </table>
+    <table style="margin-top:36px">
+      <tr>
+        <td class="center">Penguji I</td>
+        <td class="center">Penguji II</td>
+      </tr>
+      <tr>
+        <td class="center">( &hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip; )</td>
+        <td class="center">( &hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip; )</td>
+      </tr>
+    </table>
+  </div>
+  <p class="pg">[ Tempat &amp; Tanggal Pengesahan dicetak di lembar asli ]</p>
+</div>
+
+<!-- ============ HALAMAN PERNYATAAN ============ -->
+<div class="page">
+  <h2 class="center" style="text-align:center">PERNYATAAN KEASLIAN</h2>
+  <p class="noind">Dengan ini saya menyatakan bahwa tugas akhir dengan judul <em>Aplikasi Sistem Pakar
+    Untuk Mendiagnosa Penyakit Gigi dan Mulut Menggunakan Metode Forward Chaining Berbasis Web</em>
+    beserta seluruh isinya adalah benar-benar karya saya sendiri. Saya tidak melakukan penjiplakan atau
+    pengutipan dengan cara-cara yang tidak sesuai dengan etika ilmu yang berlaku dalam masyarakat
+    keilmuan. Atas pernyataan ini, saya siap menanggung risiko/sanksi apabila di kemudian hari
+    ditemukan adanya pelanggaran etika keilmuan atau ada klaim dari pihak lain terhadap keaslian karya
+    saya ini sesuai dengan Undang-Undang Republik Indonesia Nomor 20 Tahun 2003 tentang Sistem
+    Pendidikan Nasional Bab V Pasal 25 Ayat 2.</p>
+  <div class="sign">
+    <table>
+      <tr><td class="center">Jakarta, Juli 2024</td></tr>
+      <tr><td class="center">Yang menyatakan,</td></tr>
+      <tr><td class="center" style="padding-top:48px">( Lulu Najmi Rumaisha )</td></tr>
+      <tr><td class="center">NPM. 202043501540</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ============ KATA PENGANTAR ============ -->
+<div class="page">
+  <h2 class="center" style="text-align:center">KATA PENGANTAR</h2>
+  <p class="noind">Puji syukur kehadirat Allah SWT atas rahmat, hidayah, dan karunia-Nya, shalawat
+    serta salam penulis panjatkan kepada Nabi Muhammad SAW, sehingga laporan Tugas Akhir ini dapat
+    diselesaikan tepat waktu. Laporan Tugas Akhir berjudul &ldquo;Aplikasi Sistem Pakar Untuk
+    Mendiagnosa Penyakit Gigi dan Mulut Menggunakan Metode Forward Chaining Berbasis Web&rdquo; ini
+    ditulis untuk memenuhi salah satu syarat penilaian akademis dalam memperoleh gelar Sarjana
+    Komputer pada Program Studi Teknik Informatika, Fakultas Teknik dan Ilmu Komputer, Universitas
+    Indraprasta PGRI.</p>
+  <p class="noind">Pada kesempatan ini penulis ingin menyampaikan rasa hormat dan terima kasih yang
+    tulus kepada: (1) Nilma, M.Kom. selaku Dosen Pembimbing yang telah membimbing penulis; (2) seluruh
+    dosen dan staf Program Studi Teknik Informatika; (3) pihak Klinik Gigi KPRJ Abdullah &amp; Apotek
+    Nabilah yang telah memberikan data dan validasi pakar; serta (4) keluarga dan rekan yang selalu
+    memberikan dukungan.</p>
+  <p class="noind">Penulis menyadari bahwa laporan ini masih jauh dari sempurna. Oleh karena itu, saran
+    dan kritik yang membangun sangat penulis harapkan. Semoga laporan ini bermanfaat bagi pembaca dan
+    perkembangan ilmu pengetahuan.</p>
+  <p class="noind" style="text-align:right">Jakarta, Juli 2024</p>
+  <p class="noind" style="text-align:right">Penulis</p>
+</div>
+
+<!-- ============ DAFTAR ISI ============ -->
 <div class="page toc">
   <h2 style="text-align:center">DAFTAR ISI</h2>
   <ol>
-    <li><a href="#b1">BAB I — PENDAHULUAN</a>
-      <ol type="a"><li>Latar Belakang</li><li>Rumusan Masalah</li><li>Tujuan</li>
-      <li>Batasan Masalah</li><li>Manfaat</li></ol></li>
-    <li><a href="#b2">BAB II — TINJAUAN PUSTAKA</a>
-      <ol type="a"><li>Sistem Pakar</li><li>Forward Chaining</li><li>Weighted Matching</li>
+    <li><a href="#b1">BAB I &mdash; PENDAHULUAN</a>
+      <ol type="a"><li>Latar Belakang</li><li>Rumusan Masalah</li><li>Tujuan Penelitian</li>
+      <li>Batasan Masalah</li><li>Manfaat Penelitian</li></ol></li>
+    <li><a href="#b2">BAB II &mdash; TINJAUAN PUSTAKA</a>
+      <ol type="a"><li>Sistem Pakar</li><li>Forward Chaining</li><li>Weighted Partial Matching</li>
       <li>MySQL &amp; PHP</li><li>Penelitian Terkait</li></ol></li>
-    <li><a href="#b3">BAB III — METODE PENELITIAN</a>
+    <li><a href="#b3">BAB III &mdash; METODE PENELITIAN</a>
       <ol type="a"><li>Alur Penelitian</li><li>Pengumpulan Data</li>
-      <li>Perancangan Basis Pengetahuan</li><li>Logika Inferensi</li></ol></li>
-    <li><a href="#b4">BAB IV — HASIL DAN PEMBAHASAN</a>
-      <ol type="a"><li>Definisi Masalah</li><li>Pembahasan Algoritma &amp; Basis Pengetahuan</li>
-      <li>Pengujian</li><li>Pemodelan (UML)</li><li>Rancangan Layar</li></ol></li>
-    <li><a href="#b5">BAB V — SIMPULAN DAN SARAN</a>
+      <li>Perancangan Basis Pengetahuan</li><li>Logika Inferensi Forward Chaining</li></ol></li>
+    <li><a href="#b4">BAB IV &mdash; HASIL DAN PEMBAHASAN</a>
+      <ol type="a"><li>Definisi Masalah dan Penyelesaian</li><li>Pembahasan Algoritma &amp; Basis Pengetahuan</li>
+      <li>Pengujian Sistem</li><li>Pemodelan Perangkat Lunak (UML)</li><li>Rancangan Layar</li></ol></li>
+    <li><a href="#b5">BAB V &mdash; SIMPULAN DAN SARAN</a>
       <ol type="a"><li>Simpulan</li><li>Saran</li></ol></li>
+    <li><a href="#ref">DAFTAR PUSTAKA</a></li>
+    <li><a href="#lap">LAMPIRAN</a></li>
+  </ol>
+  <h3 style="margin-top:24px">Daftar Tabel</h3>
+  <ol>
+    <li>Tabel 2.1 &mdash; Penelitian Terkait</li>
+    <li>Tabel 3.1 &mdash; Komponen Basis Pengetahuan</li>
+    <li>Tabel 4.1 &mdash; Daftar Penyakit (P01&ndash;P14)</li>
+    <li>Tabel 4.2 &mdash; Daftar Gejala (representatif)</li>
+    <li>Tabel 4.3 &mdash; Tabel Aturan (Rule Base)</li>
+    <li>Tabel 4.4 &mdash; Hasil Pengujian Sistem</li>
+    <li>Tabel 4.5 &mdash; Rancangan Layar (Halaman)</li>
+  </ol>
+  <h3 style="margin-top:24px">Daftar Gambar</h3>
+  <ol>
+    <li>Gambar 4.1 &mdash; Beranda (Publik)</li>
+    <li>Gambar 4.2 &mdash; Edukasi Penyakit</li>
+    <li>Gambar 4.3 &mdash; Dashboard Admin</li>
+    <li>Gambar 4.4 &mdash; Manajemen Aturan</li>
+    <li>Gambar 4.5 &mdash; Use Case Diagram</li>
+    <li>Gambar 4.6 &mdash; Activity Diagram &mdash; Diagnosis</li>
+    <li>Gambar 4.7 &mdash; Sequence Diagram &mdash; Diagnosis</li>
   </ol>
 </div>
 
-<!-- BAB I & II -->
+<!-- ============ ABSTRAK ============ -->
+<div class="page">
+  <h2 class="center" style="text-align:center">ABSTRAK</h2>
+  <p class="noind"><strong>Nama:</strong> Lulu Najmi Rumaisha, NPM: 202043501540</p>
+  <p class="noind"><strong>Judul:</strong> Aplikasi Sistem Pakar Untuk Mendiagnosa Penyakit Gigi dan
+    Mulut Menggunakan Metode Forward Chaining Berbasis Web; Jakarta; Fakultas Teknik dan Ilmu Komputer;
+    Program Studi Teknik Informatika; Universitas Indraprasta PGRI, Juli 2024.</p>
+  <p class="noind"><strong>Kata Kunci:</strong> Sistem Pakar, Diagnosa, Penyakit Gigi dan Mulut,
+    Forward Chaining, Web.</p>
+  <p>Penyakit gigi dan mulut merupakan masalah kesehatan yang umum dijumpai dan menuntut penanganan yang
+    cepat serta tepat. Namun, kurangnya pengetahuan masyarakat mengenai gejala dan penanganan awal
+    seringkali menyebabkan keterlambatan dalam mendapatkan perawatan yang sesuai. Penelitian ini
+    bertujuan mengembangkan sistem pakar yang dapat membantu masyarakat dalam mengidentifikasi kemungkinan
+    penyakit gigi dan mulut berdasarkan gejala yang dialami, menggunakan metode <em>Forward Chaining</em>.
+    Subjek penelitian ini adalah Klinik Gigi KPRJ Abdullah &amp; Apotek Nabilah, dengan objek penelitian
+    berupa gejala-gejala klinis pada rongga gigi dan mulut.</p>
+  <p>Metode <em>Forward Chaining</em> digunakan dalam pengembangan sistem ini untuk menentukan diagnosis
+    berdasarkan gejala yang diinput oleh pengguna, mulai dari fakta yang diketahui (gejala) menuju aturan
+    (<em>rule</em>) hingga diperoleh kesimpulan (penyakit). Basis pengetahuan yang dibangun mencakup
+    <strong>14 penyakit</strong> (P01&ndash;P14), <strong>47 gejala</strong> (G01&ndash;G47), dan
+    <strong>45 aturan</strong> diagnosa. Hasil penelitian ini adalah sebuah aplikasi sistem pakar berbasis
+    web (DentalExpert) yang menampilkan hasil diagnosa beserta tingkat keyakinan, memberikan informasi
+    mengenai penyakit yang mungkin diderita, serta merekomendasikan tindakan penanganan awal.</p>
+</div>
+
+<!-- ============ BAB I & II ============ -->
 <div class="page" id="b1">
 <h1 class="judul-bab">BAB I<br>PENDAHULUAN</h1>
 <h2>1.1 Latar Belakang</h2>
@@ -113,7 +255,7 @@ menyediakan fitur manajemen untuk admin klinik.</p>
   <li>Penelitian difokuskan pada 14 penyakit gigi dan mulut yang telah terdefinisi dalam basis
       data <code>klinik_gigi</code>.</li>
   <li>Proses diagnosis menggunakan pendekatan <em>weighted partial matching</em> dengan ambang
-      batas adaptif: 70% untuk aturan 2 gejala dan 55% untuk aturan ≥3 gejala.</li>
+      batas adaptif: 70% untuk aturan 2 gejala dan 55% untuk aturan &ge;3 gejala.</li>
   <li>Aplikasi dikembangkan menggunakan PHP (PDO), MySQL, dan antarmuka berbasis Tailwind CSS,
       DaisyUI, serta komponen Nexus.</li>
 </ol>
@@ -142,7 +284,7 @@ Proses ini bersifat <em>data-driven</em>.</p>
 <h2>2.3 Weighted Partial Matching</h2>
 <p>Setiap gejala diberi bobot (<em>weight</em>) dan dibedakan menjadi <em>mayor</em> (wajib) dan
 <em>minor</em>. Rumus kecocokan:</p>
-<p class="center"><em>match% = (Σ weight cocok / Σ weight semua gejala rule) × 100%</em></p>
+<p class="center"><em>match% = (&Sigma; weight cocok / &Sigma; weight semua gejala rule) &times; 100%</em></p>
 <h2>2.4 MySQL dan PHP</h2>
 <p>MySQL menyimpan penyakit, gejala, aturan, dan hasil diagnosis. PHP (PDO) mengeksekusi logika
 inferensi dan berinteraksi dengan basis data.</p>
@@ -156,7 +298,7 @@ inferensi dan berinteraksi dengan basis data.</p>
 </table>
 </div>
 
-<!-- BAB III & IV -->
+<!-- ============ BAB III & IV ============ -->
 <div class="page" id="b3">
 <h1 class="judul-bab">BAB III<br>METODE PENELITIAN</h1>
 <h2>3.1 Alur Penelitian</h2>
@@ -170,10 +312,10 @@ rule_symptoms, symptom_contradictions, patients, diagnosis_results, feedback).</
 <h2>3.3 Perancangan Basis Pengetahuan</h2>
 <table>
   <tr><th>Komponen</th><th>Jumlah</th><th>Kode</th></tr>
-  <tr><td>Penyakit</td><td>14</td><td>P01 – P14</td></tr>
-  <tr><td>Gejala</td><td>47</td><td>G01 – G47</td></tr>
-  <tr><td>Aturan</td><td>45</td><td>R001 – R045</td></tr>
-  <tr><td>Relasi rule–symptom</td><td>103</td><td>-</td></tr>
+  <tr><td>Penyakit</td><td>14</td><td>P01 &ndash; P14</td></tr>
+  <tr><td>Gejala</td><td>47</td><td>G01 &ndash; G47</td></tr>
+  <tr><td>Aturan</td><td>45</td><td>R001 &ndash; R045</td></tr>
+  <tr><td>Relasi rule&ndash;symptom</td><td>103</td><td>-</td></tr>
   <tr><td>Gejala mayor (w 1.5)</td><td>6</td><td>G01, G06, G31, G42, G43, G44</td></tr>
 </table>
 <h2>3.4 Logika Inferensi Forward Chaining</h2>
@@ -234,32 +376,32 @@ pengguna memasukkan gejala dan memperoleh diagnosis awal secara cepat.</p>
   <tr><td>G42</td><td>Terdapat lubang pada gigi</td><td>mayor</td><td>1.5</td></tr>
   <tr><td>G43</td><td>Luka melepuh di sekitar bibir</td><td>mayor</td><td>1.5</td></tr>
   <tr><td>G44</td><td>Nanah antara gigi &amp; gusi</td><td>mayor</td><td>1.5</td></tr>
-  <tr><td>…</td><td colspan="3">Total 47 gejala (G01–G47)</td></tr>
+  <tr><td>&hellip;</td><td colspan="3">Total 47 gejala (G01&ndash;G47)</td></tr>
 </table>
 
 <h3>4.2.3 Tabel Aturan (Rule Base)</h3>
 <table>
   <tr><th>Rule</th><th>Penyakit</th><th>Gejala (kode)</th><th>Mayor</th></tr>
-  <tr><td>R001–R004</td><td>Stomatitis (P01)</td><td>G01+G31+G45, G01+G40, G01+G33, G01+G31+G12</td><td>G01,G31</td></tr>
-  <tr><td>R005–R008</td><td>Abses (P02)</td><td>G04+G44+G45, G11+G19+G45, G02+G19+G44, G03+G11+G19</td><td>G44</td></tr>
-  <tr><td>R009–R012</td><td>Karies (P03)</td><td>G18+G42+G47, G19+G42+G47, G38+G42, G03+G18+G42</td><td>G42</td></tr>
-  <tr><td>R013–R015</td><td>Halitosis (P04)</td><td>G02+G23, G03+G27, G02+G06+G24</td><td>G06</td></tr>
-  <tr><td>R016–R019</td><td>Periodontitis (P05)</td><td>G15+G24+G44, G02+G15+G26, G15+G41, G15+G33</td><td>G44</td></tr>
-  <tr><td>R020–R022</td><td>Gingivitis (P06)</td><td>G23+G24, G22+G24, G24+G25</td><td>-</td></tr>
-  <tr><td>R023–R025</td><td>Kanker Mulut (P07)</td><td>G04+G31, G06+G30, G33+G43</td><td>G31,G06,G43</td></tr>
-  <tr><td>R026–R027</td><td>Abrasi (P08)</td><td>G05+G18, G19+G34</td><td>-</td></tr>
-  <tr><td>R028–R030</td><td>Herpes (P09)</td><td>G12+G43+G45, G29+G43, G30+G43</td><td>G43</td></tr>
-  <tr><td>R031–R033</td><td>Cheilitis (P10)</td><td>G08+G10, G11+G12, G09+G29</td><td>-</td></tr>
-  <tr><td>R034–R036</td><td>Maloklusi (P11)</td><td>G13+G16, G20+G38, G13</td><td>-</td></tr>
-  <tr><td>R037–R039</td><td>Persistensi (P12)</td><td>G17, G17+G21, G17+G21</td><td>-</td></tr>
-  <tr><td>R040–R042</td><td>Gigi Sensitif (P13)</td><td>G03+G18+G47, G07+G08+G18, G19+G41</td><td>-</td></tr>
-  <tr><td>R043–R045</td><td>Glositis (P14)</td><td>G28+G30+G35, G12+G35, G30+G35</td><td>-</td></tr>
+  <tr><td>R001&ndash;R004</td><td>Stomatitis (P01)</td><td>G01+G31+G45, G01+G40, G01+G33, G01+G31+G12</td><td>G01,G31</td></tr>
+  <tr><td>R005&ndash;R008</td><td>Abses (P02)</td><td>G04+G44+G45, G11+G19+G45, G02+G19+G44, G03+G11+G19</td><td>G44</td></tr>
+  <tr><td>R009&ndash;R012</td><td>Karies (P03)</td><td>G18+G42+G47, G19+G42+G47, G38+G42, G03+G18+G42</td><td>G42</td></tr>
+  <tr><td>R013&ndash;R015</td><td>Halitosis (P04)</td><td>G02+G23, G03+G27, G02+G06+G24</td><td>G06</td></tr>
+  <tr><td>R016&ndash;R019</td><td>Periodontitis (P05)</td><td>G15+G24+G44, G02+G15+G26, G15+G41, G15+G33</td><td>G44</td></tr>
+  <tr><td>R020&ndash;R022</td><td>Gingivitis (P06)</td><td>G23+G24, G22+G24, G24+G25</td><td>-</td></tr>
+  <tr><td>R023&ndash;R025</td><td>Kanker Mulut (P07)</td><td>G04+G31, G06+G30, G33+G43</td><td>G31,G06,G43</td></tr>
+  <tr><td>R026&ndash;R027</td><td>Abrasi (P08)</td><td>G05+G18, G19+G34</td><td>-</td></tr>
+  <tr><td>R028&ndash;R030</td><td>Herpes (P09)</td><td>G12+G43+G45, G29+G43, G30+G43</td><td>G43</td></tr>
+  <tr><td>R031&ndash;R033</td><td>Cheilitis (P10)</td><td>G08+G10, G11+G12, G09+G29</td><td>-</td></tr>
+  <tr><td>R034&ndash;R036</td><td>Maloklusi (P11)</td><td>G13+G16, G20+G38, G13</td><td>-</td></tr>
+  <tr><td>R037&ndash;R039</td><td>Persistensi (P12)</td><td>G17, G17+G21, G17+G21</td><td>-</td></tr>
+  <tr><td>R040&ndash;R042</td><td>Gigi Sensitif (P13)</td><td>G03+G18+G47, G07+G08+G18, G19+G41</td><td>-</td></tr>
+  <tr><td>R043&ndash;R045</td><td>Glositis (P14)</td><td>G28+G30+G35, G12+G35, G30+G35</td><td>-</td></tr>
 </table>
 
 <h3>4.2.4 Contoh Perhitungan</h3>
-<p><strong>R006 (Abses Gigi):</strong> G011 (w1.0) + G019 (w1.0) + G045 (w1.0), total=3.0. Jika
-pengguna memilih G011 dan G019 → matchedWeight=2.0 → 66,7%. Rule 3 gejala butuh ≥55% dan
-matchedCount ≥2 → <strong>terpenuhi</strong> → Abses Gigi (P02).</p>
+<p><strong>R006 (Abses Gigi):</strong> G11 (w1.0) + G19 (w1.0) + G45 (w1.0), total=3.0. Jika
+pengguna memilih G11 dan G19 &rarr; matchedWeight=2.0 &rarr; 66,7%. Rule 3 gejala butuh &ge;55% dan
+matchedCount &ge;2 &rarr; <strong>terpenuhi</strong> &rarr; Abses Gigi (P02).</p>
 
 <h2>4.3 Pengujian Sistem</h2>
 <table>
@@ -278,11 +420,11 @@ Pengunjung : Diagnosis, Pilih Gejala, Lihat Hasil, Feedback, Edukasi, Login
 Admin      : Dashboard, CRUD Pasien/Gejala/Aturan/Penyakit, Antrian, Laporan, Logout
 Include    : Diagnosis -> Forward Chaining Engine; Laporan -> Export
 Extend     : Diagnosis -> Feedback</pre>
-<h3>4.4.2 Activity — Diagnosis</h3>
+<h3>4.4.2 Activity &mdash; Diagnosis</h3>
 <pre>
 [Buka Web] -> [Menu Diagnosis] -> [Pilih gejala+anamnesis] -> [Mulai Diagnosis]
  -> [ExpertEngine.diagnose()] -> [Tampil Hasil] -> ([Cetak]|[Ulang]|[Feedback])</pre>
-<h3>4.4.3 Sequence — Diagnosis</h3>
+<h3>4.4.3 Sequence &mdash; Diagnosis</h3>
 <pre>
 User -> diagnose.php : POST gejala
 diagnose.php -> ExpertEngine : diagnose(ids)
@@ -319,17 +461,17 @@ hero/pemasaran). Angka tersebut placeholder tampilan; basis data sesungguhnya 14
 </table>
 </div>
 
-<!-- BAB V -->
+<!-- ============ BAB V ============ -->
 <div class="page" id="b5">
 <h1 class="judul-bab">BAB V<br>SIMPULAN DAN SARAN</h1>
 <h2>5.1 Simpulan</h2>
 <ol>
   <li>Aplikasi <strong>DentalExpert</strong> diagnosis penyakit gigi &amp; mulut berbasis web
       berhasil dibangun dengan metode Forward Chaining.</li>
-  <li>Basis pengetahuan: <strong>14 penyakit</strong> (P01–P14), <strong>47 gejala</strong>
-      (G01–G47), <strong>45 aturan</strong> (R001–R045) pada MySQL (<code>klinik_gigi</code>).</li>
+  <li>Basis pengetahuan: <strong>14 penyakit</strong> (P01&ndash;P14), <strong>47 gejala</strong>
+      (G01&ndash;G47), <strong>45 aturan</strong> (R001&ndash;R045) pada MySQL (<code>klinik_gigi</code>).</li>
   <li>Inferensi menggunakan <em>weighted partial matching</em> (gejala mayor wajib, threshold
-      adaptif 70%/55%) → menghasilkan diagnosis utama &amp; banding akurat.</li>
+      adaptif 70%/55%) &rarr; menghasilkan diagnosis utama &amp; banding akurat.</li>
   <li>Pengujian menunjukkan kesesuaian diagnosis sistem dengan pakar.</li>
   <li>Tersedia antarmuka publik (diagnosis &amp; edukasi) dan panel admin (manajemen pasien,
       gejala, aturan, penyakit, antrian, laporan).</li>
@@ -342,6 +484,68 @@ hero/pemasaran). Angka tersebut placeholder tampilan; basis data sesungguhnya 14
   <li>Integrasikan resep/rujukan obat dengan Apotek Nabilah.</li>
   <li>Tambahkan riwayat diagnosis per pasien.</li>
 </ol>
+</div>
+
+<!-- ============ DAFTAR PUSTAKA ============ -->
+<div class="page" id="ref">
+<h1 class="judul-bab">DAFTAR PUSTAKA</h1>
+<ol>
+  <li>Giarratano, J., &amp; Riley, G. (2005). <em>Expert Systems: Principles and Programming</em> (4th ed.). Boston: Thomson Course Technology.</li>
+  <li>Turban, E., &amp; Aronson, J. E. (2001). <em>Decision Support Systems and Intelligent Systems</em> (6th ed.). Upper Saddle River: Prentice Hall.</li>
+  <li>Kusumadewi, S. (2003). <em>Artificial Intelligence (Teknik dan Aplikasinya)</em>. Yogyakarta: Graha Ilmu.</li>
+  <li>Kusumadewi, S., &amp; Purnomo, H. (2010). <em>Aplikasi Logika Fuzzy untuk Pendukung Keputusan</em>. Yogyakarta: Graha Ilmu.</li>
+  <li>Putri Suci Dwi, A. (2020). <em>Sistem Pakar Diagnosa Penyakit pada Anak Menggunakan Metode Forward dan Backward Chaining</em>. Jurnal Teknik Informatika.</li>
+  <li>Marbun, R., &amp; Kamil, A. (2022). <em>Sistem Pakar dengan Metode Certainty Factor</em>. Jurnal Sistem Informasi.</li>
+  <li>NurJumala, D., &amp; Adi, S. (2022). <em>Sistem Pakar Diagnosa Penyakit THT Berbasis Web dengan Forward Chaining</em>. Jurnal Informatika.</li>
+  <li>Sanjaya, F. (2024). <em>Aplikasi Sistem Pakar Diagnosa Penyakit Gigi Berbasis Web (Kumag) Menggunakan Forward Chaining</em>. Skripsi. Universitas Indraprasta PGRI.</li>
+  <li>PHP Group. (2023). <em>PHP Manual</em>. Diakses dari https://www.php.net/manual/</li>
+  <li>Oracle. (2023). <em>MySQL Reference Manual</em>. Diakses dari https://dev.mysql.com/doc/</li>
+</ol>
+<p class="sub-note">Catatan: daftar pustaka di atas merupakan draf referensi; mahasiswa wajib menyesuaikan
+dengan panduan penulisan universitas (APA/ISO 690) dan memastikan setiap entri benar-benar dikutip
+dalam tubuh skripsi.</p>
+</div>
+
+<!-- ============ LAMPIRAN ============ -->
+<div class="page" id="lap">
+<h1 class="judul-bab">LAMPIRAN</h1>
+<h2>Lampiran A &mdash; Struktur Tabel Basis Data (<code>klinik_gigi</code>)</h2>
+<table>
+  <tr><th>Tabel</th><th>Keterangan</th></tr>
+  <tr><td>diseases</td><td>Data 14 penyakit (kode P01&ndash;P14, nama, deskripsi, solusi, pencegahan)</td></tr>
+  <tr><td>symptoms</td><td>Data 47 gejala (kode G01&ndash;G47, nama, tipe mayor/minor, bobot)</td></tr>
+  <tr><td>rules</td><td>45 aturan diagnosa (R001&ndash;R045, penyakit target, threshold)</td></tr>
+  <tr><td>rule_symptoms</td><td>Relasi many-to-many aturan &harr; gejala (103 baris)</td></tr>
+  <tr><td>symptom_contradictions</td><td>Pasangan gejala yang saling meniadakan (5 baris)</td></tr>
+  <tr><td>patients</td><td>Data pasien (11 contoh)</td></tr>
+  <tr><td>diagnosis_results</td><td>Hasil diagnosis (11 contoh)</td></tr>
+  <tr><td>feedback</td><td>Ulasan kepuasan pasien (5 contoh)</td></tr>
+  <tr><td>users</td><td>Akun admin/pengguna (4)</td></tr>
+  <tr><td>audit_log</td><td>Log aktivitas admin</td></tr>
+</table>
+
+<h2>Lampiran B &mdash; Cuplikan Kode Inti Inferensi</h2>
+<pre>
+// modules/libraries/ExpertEngine.php (ringkas)
+public function diagnose(array $symptomIds, array $anamnesis = []): array {
+    $this->loadKnowledgeBase();
+    $extra = $this->analyzeAnamnesis($anamnesis);
+    $allSymptoms = array_values(array_unique(array_merge($symptomIds, $extra)));
+    $results = [];
+    foreach ($this->rules as $rule) {
+        $matched = array_intersect($rule->symptomIds, $allSymptoms);
+        if (count($matched) < 2) continue;
+        if (!$this->mayorLengkap($rule, $allSymptoms)) continue;
+        $matchPct = $this->weightedMatch($rule, $allSymptoms);
+        $threshold = count($rule->symptomIds) >= 3 ? 55 : 70;
+        if ($matchPct >= $threshold) {
+            $results[$rule->diseaseId] = max($results[$rule->diseaseId] ?? 0, $matchPct);
+        }
+    }
+    return $this->rankResults($results);
+}</pre>
+<p class="sub-note">Cuplikan di atas disederhanakan untuk keperluan lampiran; implementasi lengkap
+tersedia pada repositori sumber (modules/libraries/ExpertEngine.php).</p>
 </div>
 
 </body>
