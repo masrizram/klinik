@@ -20,7 +20,8 @@ class Database {
                 ]
             );
         } catch (PDOException $e) {
-            die("Koneksi database gagal: " . $e->getMessage());
+            error_log('[' . date('Y-m-d H:i:s') . "] Koneksi database gagal: " . $e->getMessage());
+            die("Koneksi database gagal. Periksa konfigurasi DB di config/config.php.");
         }
     }
     

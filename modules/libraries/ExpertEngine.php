@@ -21,12 +21,6 @@ class ExpertEngine {
         $stmt = $this->db->query("SELECT * FROM symptoms WHERE is_active = 1");
         $this->symptoms = $stmt->fetchAll();
         
-        // Build symptom lookup by ID for quick access
-        $this->symptomLookup = [];
-        foreach ($this->symptoms as $s) {
-            $this->symptomLookup[$s['id']] = $s;
-        }
-        
         // Load diseases
         $stmt = $this->db->query("SELECT * FROM diseases WHERE is_active = 1");
         $this->diseases = $stmt->fetchAll();
@@ -84,9 +78,6 @@ class ExpertEngine {
         $anamnesisSymptomIds = [];
         if (!empty(trim($anamnesis))) {
             $anamnesisSymptomIds = $this->analyzeAnamnesis($anamnesis);
-            
-            // Build contradiction lookup
-            $contradictionMap = $this->buildContradictionMap();
             
             // Filter anamnesis symptoms: only add those that don't contradict selected symptoms
             foreach ($anamnesisSymptomIds as $symptomId) {
@@ -362,7 +353,7 @@ class ExpertEngine {
         $text = strtolower($anamnesis);
         
         // Prioritaskan keyword yang lebih spesifik (multi-word) diproses duluan.
-        // ID gejala merujuk pada tabel `symptoms` (G01=1 .. G47=47) di klinik_gigi.sql.
+        // ID gejala merujuk pada tabel `symptoms` (G01=1 .. G47=47) di database.sql.
         $keywordMap = require __DIR__ . '/../../config/keywords.php';
         
         // Periksa keyword spesifik dulu (multi-word), baru keyword tunggal

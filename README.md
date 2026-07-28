@@ -94,5 +94,5 @@ Daftar isi dokumentasi (juga tersedia di `docs/index.html`):
 
 - **Bahasa**: PHP 8.2, MySQL/MariaDB (PDO).
 - **Keamanan**: CSRF token, password bcrypt, prepared statement, `htmlspecialchars` pada output.
-- **Front-end**: Tailwind CSS + DaisyUI + Font Awesome (via CDN — butuh internet saat demo).
+- **Front-end**: Tailwind CSS + DaisyUI + Font Awesome (**vendored lokal** di `assets/vendor/` — jalan **offline**, tanpa internet saat demo).
 - **Tidak** memakai Composer/framework — sengaja agar mudah dipahami untuk skripsi.
