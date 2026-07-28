@@ -215,22 +215,53 @@
 <div class="page" id="b1">
 <h1 class="judul-bab">BAB I<br>PENDAHULUAN</h1>
 <h2>1.1 Latar Belakang</h2>
-<p>Kesehatan gigi dan mulut merupakan bagian penting dari kesehatan tubuh secara keseluruhan.
-Namun, berdasarkan observasi di Klinik Gigi KPRJ Abdullah, masih banyak masyarakat yang baru
-datang berobat ketika rasa sakit sudah dirasakan atau bahkan ketika kondisi telah memburuk.
-Hal ini disebabkan oleh rendahnya pemahaman masyarakat dalam mengenali gejala awal penyakit
-gigi dan mulut, serta terbatasnya akses informasi konsultasi pertama sebelum menemui dokter gigi.</p>
-<p>Penyakit gigi dan mulut memiliki beragam jenis dengan gejala yang sering tumpang tindih,
-seperti nyeri, pembengkakan gusi, lubang pada gigi, hingga bau mulut. Kesulitan masyarakat dalam
-membedakan gejala-gejala tersebut menyebabkan keterlambatan penanganan. Oleh karena itu,
-diperlukan sebuah sistem perangkat lunak yang mampu membantu masyarakat mengenali jenis penyakit
-gigi dan mulut secara dini melalui gejala yang dialami.</p>
-<p>Salah satu solusi yang dapat diberikan adalah aplikasi sistem pakar (expert system) berbasis
-web yang menggunakan metode <em>Forward Chaining</em>. Metode ini melakukan penalaran dari fakta
-(gejala) menuju kesimpulan (penyakit), sehingga cocok untuk proses diagnosis berbasis gejala.
-Aplikasi ini diberi nama <strong>DentalExpert</strong> (pada Klinik Gigi KPRJ Abdullah &amp;
-Apotek Nabilah) dan dirancang agar dapat diakses secara publik untuk diagnosis awal, sekaligus
-menyediakan fitur manajemen untuk admin klinik.</p>
+<p>Perkembangan teknologi informasi semakin pesat seiring dengan bertambahnya kebutuhan setiap
+individu di berbagai bidang, seperti pendidikan, bisnis, perbankan, komunikasi, dan tentunya
+kedokteran. Dengan perkembangan teknologi saat ini, siapapun dapat berkomunikasi serta menerima
+dan mengirimkan berbagai informasi yang diperlukan dengan cepat, akurat, dan relatif murah,
+dimanapun dan kapanpun. Fenomena ini kemudian mendorong para ahli untuk lebih mengembangkan
+penggunaan komputer agar dapat menunjang sekaligus mempermudah pekerjaan manusia, termasuk dalam
+bidang pelayanan kesehatan.</p>
+<p>Kini teknologi mampu mengambil alih sebagian proses dan cara berpikir seorang pakar melalui
+cabang ilmu yang dikenal sebagai kecerdasan buatan (<em>Artificial Intelligence</em>). Salah satu
+produk nyata dari kecerdasan buatan tersebut adalah sistem pakar (<em>expert system</em>), yaitu
+suatu sistem berbasis komputer yang mengandung pengetahuan serta pengalaman satu atau lebih pakar
+pada bidang tertentu, sehingga orang awam dapat menggunakannya untuk membantu memecahkan masalah
+yang sebelumnya hanya dapat ditangani oleh pakar. Dalam konteks kesehatan, sistem pakar banyak
+diaplikasikan untuk membantu proses diagnosis penyakit, termasuk diagnosis penyakit gigi dan mulut.</p>
+<p>Kesehatan gigi dan mulut merupakan bagian yang tidak terpisahkan dari kesehatan tubuh secara
+keseluruhan. Berbagai gangguan pada rongga mulut seperti sariawan (<em>stomatitis</em>), karies
+(gigi berlubang), radang gusi (<em>gingivitis</em>), periodontitis, hingga kondisi yang lebih
+serius seperti kanker mulut, masih sering terdeteksi terlambat oleh masyarakat awam. Hal ini
+disebabkan oleh rendahnya pemahaman masyarakat dalam mengenali gejala awal, padahal penanganan
+sejak dini dapat mencegah kondisi memburuk menjadi infeksi yang lebih berat dan berbiaya mahal.
+Berdasarkan observasi di Klinik Gigi KPRJ Abdullah, masih banyak masyarakat yang baru datang
+berobat ketika rasa sakit sudah dirasakan atau bahkan ketika kondisi telah memburuk.</p>
+<p>Penyakit gigi dan mulut memiliki ragam jenis dengan gejala yang sering tumpang tindih, seperti
+nyeri, pembengkakan gusi, lubang pada gigi, hingga bau mulut (<em>halitosis</em>). Kesulitan
+masyarakat dalam membedakan gejala-gejala tersebut menyebabkan keterlambatan penanganan. Selain
+itu, tidak semua orang memiliki akses konsultasi pertama yang mudah sebelum menemui dokter gigi,
+baik karena faktor jarak tempat tinggal yang jauh dari fasilitas kesehatan, biaya, maupun jadwal
+rutinitas yang padat. Terkadang, ketika berkonsultasi pun, informasi hasil diagnosis yang
+disampaikan dokter tidak sepenuhnya terpapar secara mendetail kepada pasien.</p>
+<p>Sistem pakar merupakan sistem berbasis komputer yang menggunakan pengetahuan, fakta, dan teknik
+penalaran dalam memecahkan masalah yang biasanya hanya dapat dipecahkan oleh seorang pakar pada
+bidangnya (Martin dan Oxman, 1988). Sistem pakar dapat diterapkan di berbagai bidang, termasuk
+kedokteran gigi, untuk membantu mendiagnosis suatu penyakit. Dari fenomena tersebut, dapat
+disimpulkan bahwa dibutuhkan sebuah aplikasi sistem pakar berbasis web agar dapat diakses kapan
+pun dan di mana pun sebagai alternatif penyajian informasi serta konsultasi dini yang lebih
+ekonomis, guna membantu masyarakat mengenali gejala, penyebab, dan cara penanganan penyakit gigi
+dan mulut secara dini.</p>
+<p>Salah satu pendekatan yang sesuai untuk diagnosis berbasis gejala adalah metode
+<em>Forward Chaining</em>. Metode ini melakukan penalaran dari fakta (gejala yang diinput
+pengguna) menuju kesimpulan (penyakit), sehingga cocok untuk proses inferensi maju
+(<em>data-driven</em>). Oleh karena itu, penulis mengembangkan aplikasi sistem pakar diagnosis
+penyakit gigi dan mulut berbasis web dengan nama <strong>DentalExpert</strong> pada Klinik Gigi
+KPRJ Abdullah &amp; Apotek Nabilah. Aplikasi ini dirancang agar dapat diakses secara publik untuk
+diagnosis awal sekaligus menyediakan fitur manajemen untuk admin klinik. Berdasarkan latar
+belakang masalah tersebut, penulis tertarik untuk mengambil pokok bahasan skripsi dengan judul
+&ldquo;Aplikasi Sistem Pakar Untuk Mendiagnosa Penyakit Gigi dan Mulut Menggunakan Metode
+Forward Chaining Berbasis Web&rdquo;.</p>
 
 <h2>1.2 Rumusan Masalah</h2>
 <ol>
