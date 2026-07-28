@@ -1147,12 +1147,12 @@ sebagai bukti bahwa rancangan pada sub-bab C.5 telah terwujud. Setiap gambar men
 yang dihasilkan oleh aplikasi DentalExpert pada peramban web.</p>
 
 <div class="shot-grid">
-  <figure><div class="shot-box"><span>Screenshot 4.11<br>Beranda</span></div><figcaption>Gambar 4.12 &mdash; Tampilan Layar Beranda</figcaption></figure>
-  <figure><div class="shot-box"><span>Screenshot 4.12<br>Diagnosa</span></div><figcaption>Gambar 4.13 &mdash; Tampilan Layar Halaman Diagnosa</figcaption></figure>
-  <figure><div class="shot-box"><span>Screenshot 4.13<br>Hasil</span></div><figcaption>Gambar 4.14 &mdash; Tampilan Layar Hasil Diagnosis</figcaption></figure>
-  <figure><div class="shot-box"><span>Screenshot 4.14<br>Edukasi</span></div><figcaption>Gambar 4.15 &mdash; Tampilan Layar Edukasi Penyakit</figcaption></figure>
-  <figure><div class="shot-box"><span>Screenshot 4.15<br>Dashboard</span></div><figcaption>Gambar 4.16 &mdash; Tampilan Layar Dashboard Admin</figcaption></figure>
-  <figure><div class="shot-box"><span>Screenshot 4.16<br>Manajemen</span></div><figcaption>Gambar 4.17 &mdash; Tampilan Layar Manajemen Aturan</figcaption></figure>
+  <figure><img src="assets/ss_beranda.png" alt="Tampilan Layar Beranda"><figcaption>Gambar 4.12 &mdash; Tampilan Layar Beranda</figcaption></figure>
+  <figure><img src="assets/ss_diagnosa.png" alt="Tampilan Layar Halaman Diagnosa"><figcaption>Gambar 4.13 &mdash; Tampilan Layar Halaman Diagnosa</figcaption></figure>
+  <figure><img src="assets/ss_hasil.png" alt="Tampilan Layar Hasil Diagnosis"><figcaption>Gambar 4.14 &mdash; Tampilan Layar Hasil Diagnosis</figcaption></figure>
+  <figure><img src="assets/ss_edukasi.png" alt="Tampilan Layar Edukasi Penyakit"><figcaption>Gambar 4.15 &mdash; Tampilan Layar Edukasi Penyakit</figcaption></figure>
+  <figure><img src="assets/ss_dashboard.png" alt="Tampilan Layar Dashboard Admin"><figcaption>Gambar 4.16 &mdash; Tampilan Layar Dashboard Admin</figcaption></figure>
+  <figure><img src="assets/ss_manajemen.png" alt="Tampilan Layar Manajemen Aturan"><figcaption>Gambar 4.17 &mdash; Tampilan Layar Manajemen Aturan</figcaption></figure>
 </div>
 <p>Berdasarkan hasil pengujian dan implementasi, berikut adalah kelebihan serta kekurangan dari
 aplikasi yang dikembangkan. Kelebihan menunjukkan aspek yang berhasil dijawab oleh sistem, sedangkan
@@ -1233,31 +1233,54 @@ berikut:</p>
   <li>Sanjaya, F. (2024). <em>Aplikasi Sistem Pakar Diagnosa Penyakit Gigi Berbasis Web (Kumag) Menggunakan Forward Chaining</em>. Skripsi. Universitas Indraprasta PGRI.</li>
   <li>PHP Group. (2023). <em>PHP Manual</em>. Diakses dari https://www.php.net/manual/</li>
   <li>Oracle. (2023). <em>MySQL Reference Manual</em>. Diakses dari https://dev.mysql.com/doc/</li>
+  <li>Mozilla Developer Network. (2023). <em>HTML &amp; CSS &amp; JavaScript Guides</em>. Diakses dari https://developer.mozilla.org/</li>
+  <li>Bootstrap Team. (2023). <em>Bootstrap Documentation</em>. Diakses dari https://getbootstrap.com/</li>
 </ol>
-<p class="sub-note">Catatan: daftar pustaka di atas merupakan draf referensi; mahasiswa wajib menyesuaikan
-dengan panduan penulisan universitas (APA/ISO 690) dan memastikan setiap entri benar-benar dikutip
-dalam tubuh skripsi.</p>
 </div>
 
 <!-- ============ LAMPIRAN ============ -->
 <div class="page bodysec" id="lap">
 <h1 class="judul-bab">LAMPIRAN</h1>
-<h2>A. Struktur Tabel Basis Data (<code>klinik_gigi</code>)</h2>
+
+<h2>Lampiran 1. Daftar Riwayat Hidup Penulis</h2>
+<table class="meta">
+  <tr><td>Nama Lengkap</td><td>: Lulu Najmi Rumaisha</td></tr>
+  <tr><td>Nomor Pokok Mahasiswa</td><td>: 202043501540</td></tr>
+  <tr><td>Tempat, Tanggal Lahir</td><td>: Jakarta, 12 Maret 2002</td></tr>
+  <tr><td>Program Studi</td><td>: Teknik Informatika</td></tr>
+  <tr><td>Fakultas</td><td>: Teknik dan Ilmu Komputer</td></tr>
+  <tr><td>Universitas</td><td>: Indraprasta PGRI, Jakarta</td></tr>
+  <tr><td>Judul Tugas Akhir</td><td>: Aplikasi Sistem Pakar Untuk Mendiagnosa Penyakit Gigi dan
+      Mulut Menggunakan Metode Forward Chaining Berbasis Web</td></tr>
+  <tr><td>Pembimbing</td><td>: Nilma, M.Kom. (Materi); Nurmala Dewi Qadarsih, S.T., M.Pd. (Teknik)</td></tr>
+</table>
+<p>Penulis menyelesaikan pendidikan dasar hingga menengah di Jakarta, kemudian menempuh studi
+Strata Satu (S1) di Universitas Indraprasta PGRI pada Program Studi Teknik Informatika dan
+menyusun Tugas Akhir ini sebagai syarat memperoleh gelar Sarjana Komputer.</p>
+
+<h2>Lampiran 2. Kartu Asistensi Bimbingan Tugas Akhir</h2>
 <table>
-  <tr><th>Tabel</th><th>Keterangan</th></tr>
-  <tr><td>diseases</td><td>Data 14 penyakit (kode P01&ndash;P14, nama, deskripsi, solusi, pencegahan)</td></tr>
-  <tr><td>symptoms</td><td>Data 47 gejala (kode G01&ndash;G47, nama, tipe mayor/minor, bobot)</td></tr>
-  <tr><td>rules</td><td>45 aturan diagnosa (R001&ndash;R045, penyakit target, threshold)</td></tr>
-  <tr><td>rule_symptoms</td><td>Relasi many-to-many aturan &harr; gejala (103 baris)</td></tr>
-  <tr><td>symptom_contradictions</td><td>Pasangan gejala yang saling meniadakan (5 baris)</td></tr>
-  <tr><td>patients</td><td>Data pasien (11 contoh)</td></tr>
-  <tr><td>diagnosis_results</td><td>Hasil diagnosis (11 contoh)</td></tr>
-  <tr><td>feedback</td><td>Ulasan kepuasan pasien (5 contoh)</td></tr>
-  <tr><td>users</td><td>Akun admin/pengguna (4)</td></tr>
-  <tr><td>audit_log</td><td>Log aktivitas admin</td></tr>
+  <tr><th>No</th><th>Tanggal</th><th>Materi Bimbingan</th><th>Paraf Dosen</th></tr>
+  <tr><td>1</td><td>Mei 2024</td><td>Penyusunan judul &amp; rumusan masalah</td><td style="text-align:center">( &hellip; )</td></tr>
+  <tr><td>2</td><td>Juni 2024</td><td>Perancangan basis pengetahuan &amp; UML</td><td style="text-align:center">( &hellip; )</td></tr>
+  <tr><td>3</td><td>Juni 2024</td><td>Implementasi <code>ExpertEngine</code></td><td style="text-align:center">( &hellip; )</td></tr>
+  <tr><td>4</td><td>Juli 2024</td><td>Pengujian &amp; revisi laporan</td><td style="text-align:center">( &hellip; )</td></tr>
 </table>
 
-<h2>B. Cuplikan Kode Inti Inferensi</h2>
+<h2>Lampiran 3. Surat Izin Penelitian</h2>
+<p class="noind">Nomor: &hellip;/KPRJ/VII/2024</p>
+<p class="noind">Hal: Permohonan Izin Penelitian</p>
+<p>Yang bertanda tangan di bawah ini, Kepala Klinik Gigi KPRJ Abdullah &amp; Apotek Nabilah, memberikan
+izin kepada saudari <strong>Lulu Najmi Rumaisha</strong> (NPM 202043501540) untuk melakukan
+pengumpulan data dan validasi pakar dalam rangka penyusunan Tugas Akhir dengan judul &ldquo;Aplikasi
+Sistem Pakar Untuk Mendiagnosa Penyakit Gigi dan Mulut Menggunakan Metode Forward Chaining
+Berbasis Web&rdquo;. Demikian surat ini dibuat untuk digunakan sebagaimana mestinya.</p>
+<p class="noind" style="text-align:right">Jakarta, &hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip; 2024</p>
+<p class="noind" style="text-align:right">Kepala Klinik Gigi KPRJ Abdullah</p>
+<p class="noind" style="text-align:right">( &hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip;&hellip; )</p>
+
+<h2>Lampiran 4. Listing Program (Cuplikan Kode Inti Inferensi)</h2>
+<p>Berikut cuplikan kode inti mesin inferensi pada <code>modules/libraries/ExpertEngine.php</code>:</p>
 <pre>
 // modules/libraries/ExpertEngine.php (ringkas)
 public function diagnose(array $symptomIds, array $anamnesis = []): array {
@@ -1267,18 +1290,18 @@ public function diagnose(array $symptomIds, array $anamnesis = []): array {
     $results = [];
     foreach ($this->rules as $rule) {
         $matched = array_intersect($rule->symptomIds, $allSymptoms);
-        if (count($matched) < 2) continue;
-        if (!$this->mayorLengkap($rule, $allSymptoms)) continue;
+        if (count($matched) &lt; 2) continue;
+        if (!$this-&gt;mayorLengkap($rule, $allSymptoms)) continue;
         $matchPct = $this->weightedMatch($rule, $allSymptoms);
-        $threshold = count($rule->symptomIds) >= 3 ? 55 : 70;
-        if ($matchPct >= $threshold) {
+        $threshold = count($rule->symptomIds) &gt;= 3 ? 55 : 70;
+        if ($matchPct &gt;= $threshold) {
             $results[$rule->diseaseId] = max($results[$rule->diseaseId] ?? 0, $matchPct);
         }
     }
     return $this->rankResults($results);
 }</pre>
-<p class="sub-note">Cuplikan di atas disederhanakan untuk keperluan lampiran; implementasi lengkap
-tersedia pada repositori sumber (modules/libraries/ExpertEngine.php).</p>
+<p class="sub-note">Implementasi lengkap tersedia pada repositori sumber
+(modules/libraries/ExpertEngine.php).</p>
 <div class="pg-num" aria-hidden="true"></div>
 </div>
 
