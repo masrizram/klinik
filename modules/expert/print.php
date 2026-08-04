@@ -216,7 +216,11 @@ $statusIcon = $diagnosis['approval_status'] == 'approved' ? 'check' : ($diagnosi
 
 <div class="print-only" style="text-align: center; font-size: 0.7rem; margin-top: 1rem; opacity: 0.6; border-top: 1px solid var(--color-base-300); padding-top: 0.5rem;">
     <p style="margin: 0;">Dicetak pada: <?php echo date('d/m/Y H:i:s'); ?> | <?php echo htmlspecialchars($clinic_name); ?></p>
-    <p style="margin: 0;">Dokumen ini adalah hasil cetakan sistem, tidak memerlukan tanda tangan.</p>
+    <div style="text-align: right; margin-top: 16px;">
+        <p style="margin: 0;"><?php echo htmlspecialchars(get_clinic_city($clinic_address)); ?>, <?php echo format_tanggal_indo(time()); ?></p>
+        <p style="margin: 0 0 40px;">Penanggung Jawab,</p>
+        <p style="margin: 0;"><u>Kepala Klinik</u></p>
+    </div>
 </div>
 
 </body>

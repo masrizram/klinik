@@ -148,7 +148,11 @@ $clinic_phone = get_setting('clinic_phone', '');
 
 <div class="footer print-only">
     <p>Dicetak pada: <?php echo date('d/m/Y H:i:s'); ?> | <?php echo htmlspecialchars($clinic_name); ?></p>
-    <p>Dokumen ini adalah hasil cetakan sistem, tidak memerlukan tanda tangan.</p>
+    <div style="text-align: right; margin-top: 24px;">
+        <p style="margin: 0;"><?php echo htmlspecialchars(get_clinic_city($clinic_address)); ?>, <?php echo format_tanggal_indo(time()); ?></p>
+        <p style="margin: 0 0 48px;">Penanggung Jawab,</p>
+        <p style="margin: 0;"><u>Kepala Klinik</u></p>
+    </div>
 </div>
 
 <?php require_once __DIR__ . '/../../../includes/footer.php'; ?>

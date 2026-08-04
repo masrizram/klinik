@@ -174,7 +174,7 @@ $download_filename = 'Laporan_Data_Pasien_' . $date_now;
             margin: { top: 54 },
         });
 
-        // Footer
+        // Footer (info cetak di setiap halaman)
         const pageCount = doc.internal.getNumberOfPages();
         for (let i = 1; i <= pageCount; i++) {
             doc.setPage(i);
@@ -186,13 +186,20 @@ $download_filename = 'Laporan_Data_Pasien_' . $date_now;
                 doc.internal.pageSize.height - 10,
                 { align: 'center' }
             );
-            doc.text(
-                'Dokumen ini adalah hasil cetakan sistem, tidak memerlukan tanda tangan.',
-                doc.internal.pageSize.width / 2,
-                doc.internal.pageSize.height - 5,
-                { align: 'center' }
-            );
         }
+
+        // Blok tanda tangan di halaman terakhir
+        doc.setPage(pageCount);
+        let signY = (doc.lastAutoTable ? doc.lastAutoTable.finalY : 60) + 28;
+        if (signY > doc.internal.pageSize.height - 55) {
+            signY = doc.internal.pageSize.height - 55;
+        }
+        const signX = doc.internal.pageSize.width - 14;
+        doc.setFontSize(10);
+        doc.setTextColor(textColor[0], textColor[1], textColor[2]);
+        doc.text('<?php echo htmlspecialchars(get_clinic_city($clinic_address)); ?>, <?php echo format_tanggal_indo(time()); ?>', signX, signY, { align: 'right' });
+        doc.text('Penanggung Jawab,', signX, signY + 5, { align: 'right' });
+        doc.text('Kepala Klinik', signX, signY + 32, { align: 'right' });
 
         // Download with unique filename
         doc.save(filename + '.pdf');
@@ -255,7 +262,11 @@ $download_filename = 'Laporan_Data_Pasien_' . $date_now;
 
         <div class="footer">
             <p>Dicetak pada: <?php echo date('d/m/Y H:i:s'); ?> | <?php echo htmlspecialchars($clinic_name); ?></p>
-            <p>Dokumen ini adalah hasil cetakan sistem, tidak memerlukan tanda tangan.</p>
+            <div style="text-align: right; margin-top: 24px;">
+                <p style="margin: 0;"><?php echo htmlspecialchars(get_clinic_city($clinic_address)); ?>, <?php echo format_tanggal_indo(time()); ?></p>
+                <p style="margin: 0 0 48px;">Penanggung Jawab,</p>
+                <p style="margin: 0;"><u>Kepala Klinik</u></p>
+            </div>
         </div>
     </div>
 </body>

@@ -123,7 +123,12 @@ if (!empty($diagnosis['doctor_notes'])) {
 }
 $lines[] = str_repeat('=', 60);
 $lines[] = 'Dicetak pada: ' . date('d/m/Y H:i:s') . ' | ' . $clinic_name;
-$lines[] = 'Dokumen ini adalah hasil cetakan sistem.';
+$lines[] = '';
+$lines[] = str_repeat(' ', 30) . get_clinic_city($clinic_address) . ', ' . format_tanggal_indo(time());
+$lines[] = str_repeat(' ', 30) . 'Penanggung Jawab,';
+$lines[] = '';
+$lines[] = '';
+$lines[] = str_repeat(' ', 30) . '( Kepala Klinik )';
 
 $text = implode("\n", $lines);
 

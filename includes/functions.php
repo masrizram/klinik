@@ -61,6 +61,36 @@ function format_date($date, $format = 'd/m/Y H:i') {
     return date($format, strtotime($date));
 }
 
+/**
+ * Format tanggal menjadi huruf Indonesia, mis. "4 Agustus 2026".
+ */
+function format_tanggal_indo($date) {
+    $bulan = [
+        1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+    $ts = is_numeric($date) ? (int)$date : strtotime($date);
+    if ($ts === false || $ts === null) {
+        return $date;
+    }
+    return date('d', $ts) . ' ' . $bulan[(int)date('n', $ts)] . ' ' . date('Y', $ts);
+}
+
+/**
+ * Ambil nama kota/kabupaten dari alamat klinik untuk blok tanda tangan.
+ * Contoh: "Jl. ... Kota Depok, Jawa Barat" -> "Kota Depok".
+ * Jika tidak ditemukan, fallback ke $default.
+ */
+function get_clinic_city($address = null, $default = 'Depok') {
+    if ($address === null) {
+        $address = get_setting('clinic_address', '');
+    }
+    if (preg_match('/(Kota|Kabupaten)\s+([^,]+)/i', $address, $m)) {
+        return trim($m[1] . ' ' . $m[2]);
+    }
+    return $default;
+}
+
 function format_currency($amount) {
     return 'Rp ' . number_format($amount, 0, ',', '.');
 }
